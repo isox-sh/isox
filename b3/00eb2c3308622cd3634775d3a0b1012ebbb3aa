@@ -1,0 +1,40 @@
+packages/core/src/workspace/dependencies.ts
+  s_d9e342b56af0e3::t_298c64f98b3150 5
+packages/core/src/workspace/dependency-cache.ts
+  s_d9e342b56af0e3::t_298c64f98b3150 5
+packages/core/package.json
+  s_d9e342b56af0e3::t_298c64f98b3150 20
+packages/core/src/utils/source-dependencies.ts
+  s_d9e342b56af0e3::t_298c64f98b3150 3
+pnpm-lock.yaml
+  s_615ed33dfb2213::t_db4990b296433d 254-256
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b300eb2c3308622cd3634775d3a0b1012ebbb3aa",
+  "prompts": {},
+  "humans": {
+    "h_b13471b77746e9": {
+      "author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  },
+  "sessions": {
+    "s_615ed33dfb2213": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1fe79-f524-7c40-8d80-6c0bdcec2abf",
+        "model": "unknown"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    },
+    "s_d9e342b56af0e3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1fa07-26c0-7f02-9144-e6195b0badda",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
