@@ -251,6 +251,9 @@ importers:
 
   packages/core:
     dependencies:
+      '@typescript/typescript6':
+        specifier: ^6.0.2
+        version: 6.0.2
       ajv:
         specifier: ^8.20.0
         version: 8.20.0
@@ -269,9 +272,6 @@ importers:
       semver:
         specifier: ^7.8.5
         version: 7.8.5
-      typescript:
-        specifier: npm:@typescript/typescript6@^6.0.2
-        version: '@typescript/typescript6@6.0.2'
     devDependencies:
       '@types/semver':
         specifier: ^7.8.0

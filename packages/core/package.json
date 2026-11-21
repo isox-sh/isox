@@ -17,7 +17,7 @@
     "ignore": "^7.0.14",
     "minimatch": "^11.0.1",
     "semver": "^7.8.5",
-    "typescript": "npm:@typescript/typescript6@^6.0.2"
+    "@typescript/typescript6": "^6.0.2"
   },
   "description": "Workspace discovery, command execution, and logging for Isox.",
   "repository": {

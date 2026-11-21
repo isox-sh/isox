@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises'
 
-import ts from 'typescript'
+import ts from '@typescript/typescript6'
 
 interface SourceDependencyOptions {
   includeTypes?: boolean
