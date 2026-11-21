@@ -1,0 +1,61 @@
+packages/core/src/executor/cancellation.ts
+  s_615ed33dfb2213::t_e40b7cf1721423 69,77-90
+  s_615ed33dfb2213::t_283b8ff92ca8cd 91
+packages/js/package.json
+  s_615ed33dfb2213::t_e40b7cf1721423 5,16
+packages/js/executors.json
+  s_615ed33dfb2213::t_e40b7cf1721423 3-7
+packages/core/src/executor/runner.ts
+  s_615ed33dfb2213::t_e40b7cf1721423 22-26,70,118-119,129-135,195-196
+packages/js/src/executors/node/node.executor.ts
+  s_615ed33dfb2213::t_1fc40715be8501 1-2,4-38,40-43,48-96,101-106,111-115
+  s_615ed33dfb2213::t_4bf6bac0be427a 44-47,97-100,107-110
+  s_615ed33dfb2213::t_af1e377eb6c6c4 3,39
+packages/js/README.md
+  s_615ed33dfb2213::t_af1e377eb6c6c4 3,19-39
+  s_705bd365c5e26d::t_40ad2fa3705271 40
+packages/js/src/executors/node/entry-point.ts
+  s_615ed33dfb2213::t_af1e377eb6c6c4 1,6,64,69
+  s_615ed33dfb2213::t_1fc40715be8501 2-5,7-63,65-68,70
+website/docs/typescript.md
+  s_615ed33dfb2213::t_af1e377eb6c6c4 139-172
+packages/js/src/executors/node/node.schema.json
+  s_615ed33dfb2213::t_1fc40715be8501 1-41
+packages/js/tests/node.test.mjs
+  s_615ed33dfb2213::t_5b6c93ac617d16 48
+  s_615ed33dfb2213::t_4bf6bac0be427a 1-47,49-170
+scripts/bootstrap.cjs
+  s_615ed33dfb2213::t_e40b7cf1721423 104-107,135-136
+  s_615ed33dfb2213::t_14f71128e680e4 9
+pnpm-lock.yaml
+  s_615ed33dfb2213::t_766b7de96350e7 303-305
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9a9a65d94b555d3d44ffb1760e02e42e22eb213a",
+  "prompts": {},
+  "humans": {
+    "h_b13471b77746e9": {
+      "author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  },
+  "sessions": {
+    "s_615ed33dfb2213": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1fe79-f524-7c40-8d80-6c0bdcec2abf",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    },
+    "s_705bd365c5e26d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1fe2f-2cde-7452-981b-b0307b468804",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
