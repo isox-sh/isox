@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "title": "Node.js runner",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["buildTarget"],
+  "properties": {
+    "buildTarget": {
+      "type": "string",
+      "pattern": "^[^\\s:]+(:[^\\s:]+){0,2}$",
+      "description": "Build target in target or project:target[:configuration] form."
+    },
+    "buildTargetOptions": {
+      "type": "object",
+      "default": {},
+      "description": "Additional options for the build target."
+    },
+    "watch": {
+      "type": "boolean",
+      "default": true,
+      "description": "Rebuild on input changes and restart Node.js after each successful build."
+    },
+    "entryPoint": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Workspace-relative or absolute path to the compiled entry file."
+    },
+    "args": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": [],
+      "description": "Arguments for the application."
+    },
+    "runtimeArgs": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": [],
+      "description": "Arguments for the Node.js runtime."
+    }
+  }
+}

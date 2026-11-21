@@ -6,7 +6,7 @@ const { linkDependency, recordSeedOwnership } = require('./bootstrap-files.cjs')
 
 const root = resolve(__dirname, '..')
 const seededFiles = new Map()
-const packageNames = ['core', 'js', 'plugin', 'cli', 'eslint', 'vitest', 'rspack', 'next', 'playwright', 'semver', 'nx', 'e2e']
+const packageNames = ['core', 'plugin', 'js', 'cli', 'eslint', 'vitest', 'rspack', 'next', 'playwright', 'semver', 'nx', 'e2e']
 const compilerPackage = require.resolve('@typescript/native/package.json')
 const compiler = require(compilerPackage)
 const executable = resolve(dirname(compilerPackage), compiler.bin.tsc)
@@ -101,7 +101,10 @@ function compileSeed(name) {
     writeFileSync(seedConfig, JSON.stringify({
       extends: configPath,
       compilerOptions: {
-        paths: name === 'js' ? { '@isox-sh/core': [resolve(root, 'dist/core/index.d.ts')] } : {},
+        paths: {
+          '@isox-sh/core': [resolve(root, 'dist/core/index.d.ts')],
+          '@isox-sh/plugin': [resolve(root, 'dist/plugin/index.d.ts')],
+        },
       },
     }))
     result = spawnSync(process.execPath, [executable, '--project', seedConfig], {
@@ -129,8 +132,8 @@ async function bootstrap() {
     seed(name)
   }
 
-  // Core and JS must exist before Isox can execute its own package builds.
-  for (const name of ['core', 'js']) {
+  // Seed the compiler plugin and its own imports before Isox can run builds.
+  for (const name of ['core', 'plugin', 'js']) {
     compileSeed(name)
   }
 

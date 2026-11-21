@@ -136,6 +136,40 @@ See [Generated packages](/docs/typescript-packages#generated-packages).
 
 See [Watch mode](/docs/typescript-builds#watch-mode).
 
+## Run compiled JavaScript
+
+Add a `serve` target alongside your `js:tsc` build target.
+
+```json
+{
+  "executor": "js:node",
+  "cache": false,
+  "options": {
+    "buildTarget": "build",
+    "watch": true
+  }
+}
+```
+
+Run `isox serve web` to build and start Node.js in the build project's directory.
+Watch is enabled by default. The executor waits for the first successful build,
+restarts Node.js after each successful rebuild, and keeps the current process
+running if a build fails. Set `watch: false` or pass `--watch=false` to build and
+run once.
+
+- `buildTarget` accepts a local target name or `project:target[:configuration]`.
+  `buildTargetOptions` overrides build options such as `tsConfig` or `pollInterval`.
+  Configure `serve.dependsOn` for any tasks that must run before the serve executor.
+- `js:node` uses the configured TypeScript `outDir` for a `js:tsc` build. For
+  other build executors, it uses `outputPath` or a single declared output directory.
+  Watch mode uses the build executor's native continuous build results.
+- The output `package.json` can specify `main`. Otherwise, Isox looks for
+  `index` or `main` with a `.js`, `.mjs`, or `.cjs` extension in the output
+  directory or its `src` subdirectory. Use `entryPoint` to select a different
+  compiled file with a workspace-relative or absolute path.
+- `args` passes arguments to the application. `runtimeArgs` passes flags to
+  Node.js, such as `--enable-source-maps`.
+
 ## Reusing package generation in plugins
 
 See [Reusing package generation in plugins](/docs/typescript-packages#reusing-package-generation-in-plugins).

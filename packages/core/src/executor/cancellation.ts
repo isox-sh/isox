@@ -66,12 +66,26 @@ export function handleProcessCancellation(
 
   const cleanup = () => {
     signal?.removeEventListener('abort', abort)
-    // A closed launcher does not mean its descendants finished cancellation.
-    if (!signal?.aborted) {
+    if (!signal?.aborted || processGroupExited(child)) {
       clearTimeout(timer)
       finish()
     }
   }
 
   return Object.assign(cleanup, { finished })
+}
+
+function processGroupExited(child: ChildProcess): boolean {
+  if (process.platform === 'win32' || !child.pid) {
+    return false
+  }
+
+  // The launcher can close before its descendants exit. Keep the kill timer while any remain.
+  try {
+    process.kill(-child.pid, 0)
+  } catch (error) {
+    return (error as NodeJS.ErrnoException).code === 'ESRCH'
+  }
+
+  return false
 }

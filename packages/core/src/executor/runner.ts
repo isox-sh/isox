@@ -19,6 +19,11 @@ interface NxExecutorModule {
   runNxExecutor: (options: Record<string, unknown>, context: ExecutorContext, pluginPackagePath: string) => Promise<ExecutorOutput>
 }
 
+export interface TaskExecutionOptions extends TaskCacheOptions {
+  /** Observe native watch results while the target is still running. */
+  onContinuousResult?: (result: ExecutorResult) => void | Promise<void>
+}
+
 export async function runExecutor(
   workspace: WorkspaceGraph,
   projectName: string,
@@ -62,7 +67,7 @@ export async function runExecutorTask(
   requestedConfiguration?: string,
   signal?: AbortSignal,
   optionOverrides: Record<string, unknown> = {},
-  cacheOptions: TaskCacheOptions = {},
+  executionOptions: TaskExecutionOptions = {},
   requireCompletion = false,
 ): Promise<void> {
   const root = resolve(workspaceRoot)
@@ -110,8 +115,8 @@ export async function runExecutorTask(
       : loadNativeExecutor(pkg, pkgJsonPath, executorName, taskLogger)
 
     const preparedOptions = executorFn.prepareOptions?.(effectiveOptions, context) ?? effectiveOptions
-    await runCachedTask(context, preparedOptions, pkgJsonPath, isNxExecutor, cacheOptions, async () => {
-      const completed = await executeExecutor(executorFn, context, preparedOptions, isNxExecutor)
+    await runCachedTask(context, preparedOptions, pkgJsonPath, isNxExecutor, executionOptions, async () => {
+      const completed = await executeExecutor(executorFn, context, preparedOptions, isNxExecutor, executionOptions.onContinuousResult)
       if (requireCompletion && !completed && !signal?.aborted) {
         throw new Error(`Prerequisite ${projectName}:${commandName} did not finish successfully. Continuous prerequisites are not supported.`)
       }
@@ -121,7 +126,13 @@ export async function runExecutorTask(
   })
 }
 
-async function executeExecutor(executorFn: Executor, context: ExecutorContext, options: Record<string, unknown>, isNxExecutor: boolean): Promise<boolean> {
+async function executeExecutor(
+  executorFn: Executor,
+  context: ExecutorContext,
+  options: Record<string, unknown>,
+  isNxExecutor: boolean,
+  onContinuousResult?: TaskExecutionOptions['onContinuousResult'],
+): Promise<boolean> {
   const { logger: taskLogger, projectName, signal } = context
   const executorName = context.command.executor
   const compact = compactTaskOutput(context)
@@ -181,6 +192,8 @@ async function executeExecutor(executorFn: Executor, context: ExecutorContext, o
           } else {
             report('error', `Build failed for ${projectName}. Watching for changes...`)
           }
+
+          await onContinuousResult?.(output)
         } else {
           assertSuccess(output)
         }
