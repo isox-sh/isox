@@ -5,23 +5,18 @@ inputs:
   node-version:
     description: Node.js version to use.
     default: '24'
+  cacheDependencies:
+    description: Cache workspace dependency downloads.
+    default: 'true'
 
 runs:
   using: composite
   steps:
-    - name: Set up Node.js
-      uses: actions/setup-node@v7
+    - name: Set up the workspace
+      uses: ./actions/setup-workspace
       with:
-        node-version: ${{ inputs.node-version }}
-
-    - name: Set up pnpm
-      uses: pnpm/action-setup@v6
-      with:
-        cache: true
-
-    - name: Install dependencies
-      shell: bash
-      run: pnpm install --frozen-lockfile
+        nodeVersion: ${{ inputs.node-version }}
+        cacheDependencies: ${{ inputs.cacheDependencies }}
 
     - name: Restore shared Isox state
       uses: ./actions/cache

@@ -1,8 +1,10 @@
 # Isox run-many action
 
 Run exactly one matrix row from the Isox plan action. Install the same workspace
-dependencies, including `@isox-sh/cli`. Targets with `dependsOn` expand prerequisites
-in the worker; prepare any other required build outputs before invoking it.
+dependencies and use the same `isoxVersion` as the planning job when using a
+published CLI. If omitted, the action uses the workspace's installed
+`@isox-sh/cli`. Targets with `dependsOn` expand prerequisites in the worker.
+Prepare any other required build outputs before invoking it.
 
 ```yaml
 - uses: isox-sh/isox/actions/run-many@main

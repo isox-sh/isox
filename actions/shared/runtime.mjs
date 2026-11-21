@@ -4,6 +4,8 @@ import { createRequire } from 'node:module'
 import { dirname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
+import { detectPackageManager } from './package-manager.mjs'
+
 const require = createRequire(import.meta.url)
 
 export function input(name, fallback = '') {
@@ -28,14 +30,64 @@ export function readJson(value, label) {
   }
 }
 
-export function cliContext() {
-  const cwd = resolve(process.env.GITHUB_WORKSPACE || process.cwd(), input('workingDirectory', '.'))
+export function packageManagerCommand(command, args) {
+  // GitHub's Windows runners provide Git Bash, which can launch npm and Corepack shims.
+  if (process.platform === 'win32') {
+    return {
+      command: 'bash',
+      args: ['-c', 'MSYS2_ARG_CONV_EXCL="*" exec "$@"', '_', command, ...args]
+    }
+  }
+
+  return {
+    command,
+    args
+  }
+}
+
+function registryCli(cwd, version) {
+  if (!/^\w[\w.+-]*$/.test(version)) {
+    throw new Error('isoxVersion must be an npm version or distribution tag.')
+  }
+
+  const pkg = `@isox-sh/cli@${version}`
+  const { name } = detectPackageManager(cwd)
+
+  if (name === 'pnpm') {
+    return packageManagerCommand('pnpm', ['--silent', 'dlx', pkg])
+  }
+
+  if (name === 'yarn') {
+    const yarn = packageManagerCommand('yarn', ['--version'])
+    const yarnVersion = execFileSync(yarn.command, yarn.args, {
+      cwd,
+      encoding: 'utf8'
+    }).trim()
+
+    if (!yarnVersion.startsWith('1.')) {
+      return packageManagerCommand('yarn', ['dlx', '--quiet', '--package', pkg, 'isox'])
+    }
+  }
+
+  return packageManagerCommand('npx', ['--yes', '--loglevel=error', pkg])
+}
+
+export function cliContext(cwd = resolve(process.env.GITHUB_WORKSPACE || process.cwd(), input('workingDirectory', '.'))) {
   const customCli = input('cliPath')
+  const version = input('isoxVersion')
 
   if (customCli) {
     return {
       cwd,
-      cli: resolve(cwd, customCli)
+      command: process.execPath,
+      args: [resolve(cwd, customCli)]
+    }
+  }
+
+  if (version) {
+    return {
+      cwd,
+      ...registryCli(cwd, version)
     }
   }
 
@@ -44,7 +96,7 @@ export function cliContext() {
   try {
     manifest = require.resolve('@isox-sh/cli/package.json', { paths: [cwd] })
   } catch {
-    throw new Error('Install @isox-sh/cli in the workspace before using this action, or provide cliPath to a built CLI entry point.')
+    throw new Error('Install @isox-sh/cli in the workspace, set isoxVersion, or provide cliPath to a built CLI entry point.')
   }
 
   const pkg = JSON.parse(readFileSync(manifest, 'utf8'))
@@ -56,12 +108,13 @@ export function cliContext() {
 
   return {
     cwd,
-    cli: resolve(dirname(manifest), bin)
+    command: process.execPath,
+    args: [resolve(dirname(manifest), bin)]
   }
 }
 
 export function captureCli(context, args) {
-  return execFileSync(process.execPath, [context.cli, ...args], {
+  return execFileSync(context.command, [...context.args, ...args], {
     cwd: context.cwd,
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'inherit'],
@@ -70,15 +123,28 @@ export function captureCli(context, args) {
 }
 
 export async function runCli(context, args) {
-  const child = spawn(process.execPath, [context.cli, ...args], {
+  // The package manager can sit between this action and Isox. Signal its whole process group.
+  const processGroup = process.platform !== 'win32' && context.command !== process.execPath
+  const child = spawn(context.command, [...context.args, ...args], {
     cwd: context.cwd,
-    stdio: 'inherit'
+    stdio: 'inherit',
+    detached: processGroup
   })
   let cancelling = false
   let cancellationError
   const cancel = signal => {
     if (process.platform !== 'win32') {
-      child.kill(signal)
+      if (processGroup && child.pid) {
+        try {
+          process.kill(-child.pid, signal)
+        } catch (error) {
+          if (error.code !== 'ESRCH') {
+            child.kill(signal)
+          }
+        }
+      } else {
+        child.kill(signal)
+      }
 
       return
     }

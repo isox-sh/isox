@@ -1,0 +1,116 @@
+name: Release Isox workspace
+
+on:
+  workflow_call:
+    inputs:
+      channel:
+        description: Release channel. Use alpha, beta, or stable.
+        type: string
+        default: alpha
+      dryRun:
+        description: Preview the version and changelog without publishing or changing Git.
+        type: boolean
+        default: true
+      nodeVersion:
+        type: string
+        default: '24'
+      isoxVersion:
+        description: npm version or distribution tag of @isox-sh/cli.
+        type: string
+        default: latest
+      workingDirectory:
+        description: Workspace directory relative to the caller checkout.
+        type: string
+        default: '.'
+      cliPath:
+        description: Optional CLI entry point relative to workingDirectory.
+        type: string
+      versionTarget:
+        type: string
+        default: 'workspace:version'
+      configuration:
+        type: string
+        default: production
+      bootstrapIsox:
+        description: Build Isox when releasing the Isox source repository itself.
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  id-token: write
+
+# Release channels share versions and tags in the caller repository.
+concurrency:
+  group: isox-workspace-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release ${{ inputs.channel }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ISOX_SKIP_CACHE: '1'
+    steps:
+      - name: Require a branch
+        run: |
+          if [[ "$GITHUB_REF_TYPE" != branch ]]; then
+            echo "::error::Select a branch when dispatching a release."
+            exit 1
+          fi
+
+      - name: Check out the caller repository
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+          path: caller
+          fetch-depth: 0
+          persist-credentials: ${{ !inputs.dryRun }}
+
+      - name: Check out the release implementation
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .isox/release-workflow
+          sparse-checkout: |
+            actions
+            scripts
+          persist-credentials: false
+
+      - name: Set up caller workspace
+        uses: ./.isox/release-workflow/actions/setup-workspace
+        with:
+          nodeVersion: ${{ inputs.nodeVersion }}
+          workingDirectory: caller/${{ inputs.workingDirectory }}
+          registryUrl: https://registry.npmjs.org/
+          cacheDependencies: 'false'
+
+      - name: Bootstrap Isox
+        if: inputs.bootstrapIsox
+        working-directory: caller/${{ inputs.workingDirectory }}
+        run: pnpm bootstrap
+
+      - name: Install npm with trusted publishing support
+        if: '!inputs.dryRun'
+        run: npm install --global npm@latest
+
+      - name: Configure Git author
+        if: '!inputs.dryRun'
+        working-directory: caller/${{ inputs.workingDirectory }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+      - name: Release workspace
+        env:
+          INPUT_CHANNEL: ${{ inputs.channel }}
+          INPUT_DRYRUN: ${{ inputs.dryRun }}
+          INPUT_WORKINGDIRECTORY: caller/${{ inputs.workingDirectory }}
+          INPUT_CLIPATH: ${{ inputs.cliPath }}
+          INPUT_ISOXVERSION: ${{ inputs.isoxVersion }}
+          INPUT_VERSIONTARGET: ${{ inputs.versionTarget }}
+          INPUT_CONFIGURATION: ${{ inputs.configuration }}
+          GH_TOKEN: ${{ github.token }}
+        run: node "$GITHUB_WORKSPACE/.isox/release-workflow/actions/release/index.mjs"

@@ -4,6 +4,8 @@ import { isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 
+import { cliContext } from '../actions/shared/runtime.mjs'
+
 const registry = 'https://registry.npmjs.org/'
 const workspaceRoot = resolve(import.meta.dirname, '..')
 
@@ -140,12 +142,18 @@ export function assertReleaseAllowed(tag, dryRun, env = process.env) {
 }
 
 export async function release(options, run = runCommand, env = process.env) {
-  const { root = workspaceRoot, tag, version, dryRun = false } = options
+  const { root = workspaceRoot, tag, version, dryRun = false, buildTarget } = options
 
   assertReleaseAllowed(tag, dryRun, env)
 
   // Rebuild release artifacts with the new versions, without trusting cached task results.
-  run('pnpm', ['bootstrap'], root, { ISOX_SKIP_CACHE: '1' })
+  if (buildTarget) {
+    const { command, args } = cliContext(root)
+
+    run(command, [...args, 'run-many', '--target', buildTarget, '--skip-cache'], root, { ISOX_SKIP_CACHE: '1' })
+  } else {
+    run('pnpm', ['bootstrap'], root, { ISOX_SKIP_CACHE: '1' })
+  }
 
   const packages = await releasePackages(root, version)
 
@@ -178,6 +186,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
       options: {
         'tag': { type: 'string' },
         'version': { type: 'string' },
+        'root': { type: 'string' },
+        'build-target': { type: 'string' },
         'dry-run': {
           type: 'boolean',
           default: false
@@ -186,6 +196,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     })
 
     await release({
+      root: values.root === undefined ? undefined : resolve(values.root),
+      buildTarget: values['build-target'],
       tag: values.tag,
       version: values.version,
       dryRun: values['dry-run']

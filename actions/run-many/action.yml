@@ -10,7 +10,9 @@ inputs:
     description: Workspace directory relative to GITHUB_WORKSPACE.
     default: '.'
   cliPath:
-    description: Optional built CLI JavaScript path relative to workingDirectory. Defaults to the workspace's installed isox binary.
+    description: Optional built CLI JavaScript path relative to workingDirectory.
+  isoxVersion:
+    description: npm version or distribution tag of @isox-sh/cli. Defaults to the workspace's installed CLI when omitted.
 runs:
   using: node24
   main: index.mjs

@@ -1,7 +1,9 @@
 # Isox plan action
 
 Select affected projects and distribute their exact names into weighted matrix
-shards. Install `@isox-sh/cli` in the workspace first and check out full Git history.
+shards. Check out full Git history. Set `isoxVersion` to run a published CLI
+version via the detected package manager. If omitted, the action uses the
+workspace's installed `@isox-sh/cli`.
 
 ```yaml
 - uses: isox-sh/isox/actions/plan@main

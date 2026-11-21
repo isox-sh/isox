@@ -31,6 +31,35 @@ on:
         type: string
         required: false
 
+      nodeVersion:
+        description: Node.js version for the caller workspace.
+        type: string
+        default: '24'
+
+      workingDirectory:
+        description: Workspace directory relative to the caller checkout.
+        type: string
+        default: '.'
+
+      cacheDependencies:
+        description: Cache workspace dependency downloads.
+        type: boolean
+        default: true
+
+      isoxVersion:
+        description: npm version or distribution tag of @isox-sh/cli.
+        type: string
+        default: latest
+
+      cliPath:
+        description: Optional CLI entry point relative to workingDirectory.
+        type: string
+
+      bootstrapIsox:
+        description: Bootstrap the caller checkout when running shards in the Isox source repository itself.
+        type: boolean
+        default: false
+
 jobs:
   shard:
     name: Shard ${{ inputs.target }} ${{ inputs.index }}/${{ inputs.count }} (weight ${{ inputs.weight }})
@@ -41,14 +70,48 @@ jobs:
         uses: actions/checkout@v7
         with:
           persist-credentials: false
+          ref: ${{ inputs.head }}
 
-      # Each isolated worker needs compiled plugins and package dependencies before testing.
-      - name: Set up Isox
+      - name: Set up the Isox source repository
+        if: inputs.bootstrapIsox
         uses: ./.github/actions/setup-isox
+        with:
+          node-version: ${{ inputs.nodeVersion }}
+          cacheDependencies: ${{ inputs.cacheDependencies }}
 
-      - name: Run planned ${{ inputs.target }}
+      - name: Check out the shard actions
+        if: '!inputs.bootstrapIsox'
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .isox/shard-workflow
+          sparse-checkout: actions
+          persist-credentials: false
+
+      - name: Set up caller workspace
+        if: '!inputs.bootstrapIsox'
+        uses: ./.isox/shard-workflow/actions/setup-workspace
+        with:
+          nodeVersion: ${{ inputs.nodeVersion }}
+          workingDirectory: ${{ inputs.workingDirectory }}
+          cacheDependencies: ${{ inputs.cacheDependencies }}
+
+      - name: Run planned ${{ inputs.target }} in caller workspace
+        if: '!inputs.bootstrapIsox'
+        uses: ./.isox/shard-workflow/actions/run-many
+        with:
+          cliPath: ${{ inputs.cliPath }}
+          isoxVersion: ${{ inputs.isoxVersion }}
+          workingDirectory: ${{ inputs.workingDirectory }}
+          plan: ${{ inputs.plan }}
+          head: ${{ inputs.head }}
+
+      - name: Run planned ${{ inputs.target }} in Isox
+        if: inputs.bootstrapIsox
         uses: ./actions/run-many
         with:
-          cliPath: dist/cli/index.js
+          cliPath: ${{ inputs.cliPath || 'dist/cli/index.js' }}
+          workingDirectory: ${{ inputs.workingDirectory }}
           plan: ${{ inputs.plan }}
           head: ${{ inputs.head }}

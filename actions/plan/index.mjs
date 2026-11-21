@@ -50,7 +50,7 @@ export async function main() {
   const matrix = readJson(captureCli(context, args), 'Isox plan')
 
   if (!matrix || !Array.isArray(matrix.include)) {
-    throw new Error('Isox did not return a matrix include array. Update the installed CLI.')
+    throw new Error('Isox did not return a matrix include array. Check the CLI version.')
   }
 
   setOutput('matrix', matrix)
