@@ -109,8 +109,9 @@ export async function runExecutorTask(
       ? loadNxExecutor(root, pkgJsonPath)
       : loadNativeExecutor(pkg, pkgJsonPath, executorName, taskLogger)
 
-    await runCachedTask(context, effectiveOptions, pkgJsonPath, isNxExecutor, cacheOptions, async () => {
-      const completed = await executeExecutor(executorFn, context, effectiveOptions, isNxExecutor)
+    const preparedOptions = executorFn.prepareOptions?.(effectiveOptions, context) ?? effectiveOptions
+    await runCachedTask(context, preparedOptions, pkgJsonPath, isNxExecutor, cacheOptions, async () => {
+      const completed = await executeExecutor(executorFn, context, preparedOptions, isNxExecutor)
       if (requireCompletion && !completed && !signal?.aborted) {
         throw new Error(`Prerequisite ${projectName}:${commandName} did not finish successfully. Continuous prerequisites are not supported.`)
       }

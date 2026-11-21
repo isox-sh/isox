@@ -187,10 +187,11 @@ test('reports invalid options and missing framework dependencies', async t => {
   const { run } = await fixture(t)
 
   for (const [args, error] of [
-    [['serve', 'web', '--port=65536'], /port must be an integer/],
-    [['serve', 'web', '--mode=invalid'], /serve mode must be/],
-    [['serve', 'web', '--configuration=production', '--bundler=webpack'], /Select the production bundler on the Next.js build target/],
-    [['build', 'web', '--bundler=invalid'], /bundler must be/],
+    [['serve', 'web', '--port=65536'], /Invalid options for next:serve: options\/port/],
+    [['serve', 'web', '--mode=invalid'], /Invalid options for next:serve: options\/mode/],
+    [['serve', 'web', '--configuration=production', '--bundler=webpack'], /Invalid options for next:serve: options\/bundler/],
+    [['build', 'web', '--bundler=invalid'], /Invalid options for next:build: options\/bundler/],
+    [['build', 'web', '--unknown'], /must NOT have additional properties/],
     [['serve', 'web'], /Next\.js is missing/],
   ]) {
     const result = run(...args)

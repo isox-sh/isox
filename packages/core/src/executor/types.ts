@@ -24,10 +24,11 @@ export interface ExecutorResult {
 
 export type ExecutorOutput = ExecutorResult | AsyncIterable<ExecutorResult>
 
-export type Executor<Options = Record<string, unknown>> = (
-  options: Options,
-  context: ExecutorContext,
-) => ExecutorOutput | Promise<ExecutorOutput>
+export interface Executor<Options = Record<string, unknown>> {
+  (options: Options, context: ExecutorContext): ExecutorOutput | Promise<ExecutorOutput>
+  /** Normalize effective options before execution and cache lookup. */
+  prepareOptions?: (options: Record<string, unknown>, context: ExecutorContext) => Record<string, unknown>
+}
 
 export interface ExecutorPlannerContext {
   workspaceRoot: string

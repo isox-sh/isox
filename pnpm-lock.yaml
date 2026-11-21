@@ -190,6 +190,9 @@ importers:
       '@isox-sh/playwright':
         specifier: workspace:*
         version: link:dist/playwright
+      '@isox-sh/plugin':
+        specifier: workspace:*
+        version: link:dist/plugin
       '@isox-sh/rspack':
         specifier: workspace:*
         version: link:dist/rspack
@@ -320,6 +323,16 @@ importers:
         specifier: ^1.65.1
         version: 1.65.1
     publishDirectory: ../../dist/playwright
+
+  packages/plugin:
+    dependencies:
+      '@isox-sh/core':
+        specifier: workspace:*
+        version: link:../../dist/core
+      ajv:
+        specifier: ^8.20.0
+        version: 8.20.0
+    publishDirectory: ../../dist/plugin
 
   packages/rspack:
     dependencies:

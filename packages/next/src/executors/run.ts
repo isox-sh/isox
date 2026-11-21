@@ -1,7 +1,4 @@
-import { readFile } from 'node:fs/promises'
-import { dirname, resolve } from 'node:path'
-
-import { resolvePackageJson, runProcess } from '@isox-sh/core'
+import { runPackageBin } from '@isox-sh/plugin'
 
 import type { ExecutorContext, ExecutorResult } from '@isox-sh/core'
 
@@ -15,33 +12,17 @@ export interface ServerOptions {
 }
 
 export function bundlerArgs({ bundler }: BuildOptions): string[] {
-  if (bundler === undefined) {
-    return []
-  }
-
-  if (bundler !== 'turbopack' && bundler !== 'webpack') {
-    throw new Error('Next.js bundler must be turbopack or webpack.')
-  }
-
-  return [`--${bundler}`]
+  return bundler === undefined ? [] : [`--${bundler}`]
 }
 
 export function serverArgs({ hostname, port }: ServerOptions): string[] {
   const args: string[] = []
 
   if (hostname !== undefined) {
-    if (typeof hostname !== 'string' || !hostname.trim()) {
-      throw new Error('Next.js hostname must be a non-empty string.')
-    }
-
     args.push('--hostname', hostname)
   }
 
   if (port !== undefined) {
-    if (!Number.isInteger(port) || port < 0 || port > 65535) {
-      throw new Error('Next.js port must be an integer between 0 and 65535.')
-    }
-
     args.push('--port', String(port))
   }
 
@@ -53,24 +34,18 @@ export async function runNext(
   args: string[],
   context: ExecutorContext,
 ): Promise<ExecutorResult> {
-  let manifestPath: string
-
   try {
-    manifestPath = resolvePackageJson('next', context.projectRoot)
+    return await runPackageBin('next', [command, ...args], {
+      cwd: context.projectRoot,
+      signal: context.signal,
+      output: 'pipe'
+    })
   } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== 'MODULE_NOT_FOUND') {
+    const cause = (error as Error).cause as NodeJS.ErrnoException | undefined
+    if (cause?.code !== 'MODULE_NOT_FOUND') {
       throw error
     }
 
     throw new Error('Next.js is missing. Install next, react, and react-dom in the project or workspace.', { cause: error })
   }
-
-  const manifest = JSON.parse(await readFile(manifestPath, 'utf8'))
-  const executable = resolve(dirname(manifestPath), manifest.bin.next)
-
-  return runProcess(process.execPath, [executable, command, ...args], {
-    cwd: context.projectRoot,
-    signal: context.signal,
-    output: 'pipe'
-  })
 }

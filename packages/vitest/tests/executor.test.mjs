@@ -125,7 +125,7 @@ test('rejects invalid options and process launch failures', async t => {
   const { context } = await fixture(t)
 
   for (const configFile of ['', ' ', null, 42, []]) {
-    await assert.rejects(runVitest({ configFile }, context), /configFile must be a non-empty string/)
+    await assert.rejects(runVitest({ configFile }, context), /Invalid options for Vitest test runner: options\/configFile/)
   }
 
   await assert.rejects(runVitest({}, {

@@ -1,0 +1,20 @@
+{
+  "$schema": "../core/schemas/project.schema.json",
+  "name": "plugin",
+  "targets": {
+    "build": {
+      "executor": "js:tsc",
+      "options": {
+        "tsConfig": "packages/plugin/tsconfig.build.json",
+        "generatePackageJson": true
+      },
+      "outputs": [
+        "{workspaceRoot}/dist/plugin"
+      ]
+    },
+    "lint": {
+      "executor": "eslint:lint"
+    }
+  },
+  "tags": []
+}

@@ -1,4 +1,5 @@
-import { resolveCommandOptions, runExecutor } from '@isox-sh/core'
+import { runExecutor } from '@isox-sh/core'
+import { resolveTarget } from '@isox-sh/plugin'
 
 import type { PostTarget } from '../executors/version/options'
 import type { ExecutorContext } from '@isox-sh/core'
@@ -47,32 +48,38 @@ function interpolate(value: unknown, values: ReleaseValues): unknown {
 }
 
 export function preparePostTargets(entries: (string | PostTarget)[], context: ExecutorContext, values: ReleaseValues): PreparedTarget[] {
+  const { workspace, workspaceRoot, projectName } = context
+  const lookupContext = {
+    workspace,
+    workspaceRoot,
+    projectName
+  }
+
   return entries.map(entry => {
     const specification = typeof entry === 'string' ? { target: entry } : entry
-    const parts = specification.target.split(':')
-    const [projectName, targetName, configuration] = parts.length === 1 ? [context.projectName, parts[0]] : parts
-    const project = Object.hasOwn(context.workspace.projects, projectName) ? context.workspace.projects[projectName] : undefined
-    const target = project?.targets && Object.hasOwn(project.targets, targetName) ? project.targets[targetName] : undefined
+    let resolved
 
-    if (!target || parts.length > 3 || parts.some(part => !part.trim())) {
-      throw new Error(`Invalid release post target: ${specification.target}`)
+    try {
+      resolved = resolveTarget(specification.target, lookupContext, { includeOutputs: false })
+    } catch (error) {
+      throw new Error(`Invalid release post target: ${specification.target}. ${(error as Error).message}`, { cause: error })
     }
 
-    if ((projectName === context.projectName && targetName === context.commandName)
+    const { project, targetName, target, configurationName } = resolved
+    if ((project.name === projectName && targetName === context.commandName)
       || ['semver:version', '@isox-sh/semver:version'].includes(target.executor)) {
       throw new Error('A release post target cannot start another version release.')
     }
 
-    const resolved = resolveCommandOptions(target, projectName, targetName, configuration)
     const options = interpolate({
       ...resolved.options,
       ...specification.options
     }, values) as Record<string, unknown>
 
     return {
-      project: projectName,
+      project: project.name,
       target: targetName,
-      configuration: resolved.configurationName,
+      configuration: configurationName,
       options
     }
   })

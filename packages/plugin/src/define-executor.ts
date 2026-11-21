@@ -1,0 +1,66 @@
+import { readFileSync } from 'node:fs'
+
+import { Ajv } from 'ajv'
+
+import type { Executor, ExecutorContext } from '@isox-sh/core'
+import type { AnySchemaObject } from 'ajv'
+
+export interface ExecutorDefinition<Options> {
+  /** A JSON Schema object or the path to a JSON Schema file. */
+  schema: AnySchemaObject | string
+  execute: Executor<Options>
+}
+
+/** Define a native executor whose JSON Schema is applied before the task cache is consulted. */
+export function defineExecutor<Options>({ schema: source, execute }: ExecutorDefinition<Options>): Executor<Options> {
+  const schema: AnySchemaObject = typeof source === 'string' ? JSON.parse(readFileSync(source, 'utf8')) : source
+  // Use a fresh validator for each definition so independent plugins may use the same schema ID.
+  const ajv = new Ajv({
+    allErrors: true,
+    useDefaults: true
+  })
+
+  const validate = ajv.compile(schema)
+
+  function validateOptions(options: unknown, context: ExecutorContext): void {
+    if (!validate(options)) {
+      const name = context?.command?.executor ?? schema.title ?? 'executor'
+      const errors = ajv.errorsText(validate.errors, { dataVar: 'options' })
+      throw new Error(`Invalid options for ${name}: ${errors}`)
+    }
+  }
+
+  const executor: Executor<Options> = (options, context) => {
+    let validated: Options
+
+    try {
+      validated = structuredClone(options)
+      validateOptions(validated, context)
+    } catch (error) {
+      return Promise.reject(error)
+    }
+
+    return execute(validated, context)
+  }
+
+  executor.prepareOptions = (options, context) => {
+    const normalized = structuredClone(options)
+    for (const [key, value] of Object.entries(normalized)) {
+      const type = schema.properties?.[key]?.type
+
+      if (typeof value === 'string' && ['boolean', 'number', 'integer'].includes(type)) {
+        try {
+          normalized[key] = JSON.parse(value)
+        } catch {
+          // Let JSON Schema report the invalid option.
+        }
+      }
+    }
+
+    validateOptions(normalized, context)
+
+    return normalized
+  }
+
+  return executor
+}

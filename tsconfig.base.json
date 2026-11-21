@@ -24,6 +24,7 @@
       "@isox-sh/nx/*": ["./packages/nx/src/*"],
       "@isox-sh/playwright": ["./packages/playwright/src"],
       "@isox-sh/playwright/*": ["./packages/playwright/src/*"],
+      "@isox-sh/plugin": ["./packages/plugin/src/index.ts"],
       "@isox-sh/rspack": ["./packages/rspack/src"],
       "@isox-sh/rspack/*": ["./packages/rspack/src/*"],
       "@isox-sh/semver": ["./packages/semver/src"],

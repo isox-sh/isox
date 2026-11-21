@@ -31,6 +31,7 @@ test('post targets run in order after tagging, with resolved options and typed r
   const f = await fixture(t)
 
   await recorder(f)
+  f.context.configurationName = 'release'
   f.context.project.targets.publish = {
     executor: 'recorder:record',
     options: {
@@ -40,8 +41,12 @@ test('post targets run in order after tagging, with resolved options and typed r
       project: '{projectName}',
       nested: ['{version}', '{previousTag}']
     },
+    outputs: ['../outside'],
     defaultConfiguration: 'acc',
-    configurations: { acc: { environment: 'acc' } }
+    configurations: {
+      acc: { environment: 'acc' },
+      release: { environment: 'release' }
+    }
   }
   f.context.workspace.projects.other = {
     name: 'other',
@@ -50,7 +55,11 @@ test('post targets run in order after tagging, with resolved options and typed r
       github: {
         executor: 'recorder:record',
         options: { tag: '{tag}' },
-        configurations: { acc: { label: 'Release {version}' } }
+        defaultConfiguration: 'release',
+        configurations: {
+          acc: { label: 'Release {version}' },
+          release: { label: 'Default' }
+        }
       }
     }
   }
