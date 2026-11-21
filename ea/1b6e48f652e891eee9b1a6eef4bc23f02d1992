@@ -1,0 +1,19 @@
+UP_NEXT.md
+  s_705bd365c5e26d::t_d214be64e57aaf 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ea1b6e48f652e891eee9b1a6eef4bc23f02d1992",
+  "prompts": {},
+  "sessions": {
+    "s_705bd365c5e26d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1fe2f-2cde-7452-981b-b0307b468804",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
