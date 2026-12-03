@@ -1,4 +1,4 @@
-import { readJson, writeJson } from '@isox-sh/core'
+import { addTargetDefaults, readJson, readWorkspaceSettings, writeJson } from '@isox-sh/core'
 
 import { setupWorkspace } from './workspace'
 
@@ -19,6 +19,13 @@ const add: ProjectAdder = async (_options, context) => {
   }
 
   await setupWorkspace(context)
+  const { targetDefaults } = await readWorkspaceSettings(context.workspaceRoot)
+
+  // Executor defaults take precedence over defaults keyed by the target name.
+  await addTargetDefaults('eslint:lint', {
+    ...(targetDefaults?.lint?.cache === undefined ? { cache: true } : {}),
+    ...(targetDefaults?.lint?.inputs === undefined ? { inputs: ['default', '{workspaceRoot}/eslint.config.*'] } : {}),
+  }, context)
 
   if (target !== undefined) {
     context.logger.info(`ESLint lint target already configured for ${context.projectName}.`)

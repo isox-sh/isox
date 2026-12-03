@@ -90,6 +90,10 @@ test('init creates a buildable JS project and adds its import alias to a new bas
       cache: true,
       outputs: ['{workspaceRoot}/dist/{projectRoot}']
     },
+    'eslint:lint': {
+      cache: true,
+      inputs: ['default', '{workspaceRoot}/eslint.config.*']
+    },
   })
   const build = run(root, 'build', 'test')
 

@@ -98,7 +98,7 @@ output without declaring any build artifacts:
   "targetDefaults": {
     "eslint:lint": {
       "cache": true,
-      "inputs": ["{projectRoot}/**/*", "{workspaceRoot}/eslint.config.*"]
+      "inputs": ["default", "{workspaceRoot}/eslint.config.*"]
     }
   }
 }
