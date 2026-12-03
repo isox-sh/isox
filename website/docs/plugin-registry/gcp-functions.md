@@ -11,16 +11,17 @@ Use `@isox-sh/gcp-functions` to develop Gen 2 Node.js functions in an
 ## Scaffold and run a function
 
 ```sh
-npm install --save-dev @isox-sh/gcp-functions @isox-sh/js
+npm install --save-dev @isox-sh/gcp-functions
 npx isox init @isox-sh/gcp-functions apps/hello --project=my-gcp-project --region=us-central1
 npm install --prefix apps/hello
 npx isox serve hello
 ```
 
 If `apps/hello` is part of your package manager's workspace, install its
-dependencies from the workspace root instead. The generated HTTP function
-listens on port 8080. Open `http://localhost:8080` to call it, or use
-`npx isox serve hello --port=8081` to choose another port.
+dependencies from the workspace root instead. The generated `serve` target
+uses `@isox-sh/gcp-functions:serve` to build the function and start the
+Functions Framework. Open `http://localhost:8080` to call the HTTP function,
+or run `npx isox serve hello --port=8081` to choose another port.
 
 ## Build and deploy
 
@@ -29,12 +30,36 @@ npx isox build hello
 npx isox deploy hello
 ```
 
-The generated build uses [`js:tsc`](/docs/typescript) with
-`generatePackageJson: true` to compile `src/index.ts` and write the deployment
-manifest to `apps/hello/dist`. Both `gcp-functions:serve` and
-`gcp-functions:deploy` run the build first. They use the build target's
-`options.outputPath` or its single declared output directory unless you set
-their `source` option.
+The initializer adds this entry under `targets` in `apps/hello/project.json`.
+
+```json
+{
+  "build": {
+    "executor": "@isox-sh/gcp-functions:build",
+    "outputs": ["{projectRoot}/dist"],
+    "cache": true,
+    "options": {
+      "main": "apps/hello/src/index.ts",
+      "outputPath": "apps/hello/dist"
+    }
+  }
+}
+```
+
+The build executor uses [`js:tsc`](/docs/typescript) with the project's
+`tsconfig.build.json`. It writes an installable package to `apps/hello/dist`
+with the compiled modules and their runtime dependencies. The generated
+`package.json` points `main` to the compiled entry module. The deploy target's
+`entryPoint` selects the exported handler. Set `tsConfig` on the build target
+to use a different compiler configuration.
+
+The generated build enables [local task caching](/docs/task-caching) by default.
+Isox can restore `apps/hello/dist` when the build inputs match. Use
+`npx isox build hello --skip-cache` to force a fresh build.
+
+Both serve and deploy depend on the build target and run even when Isox
+restores its output from cache. They use the build target's `options.outputPath`
+or its single declared output directory unless you set their `source` option.
 
 The generated deploy target uses `nodejs24` and an HTTP trigger. Set
 `allowUnauthenticated: true` to enable public HTTP invocation or

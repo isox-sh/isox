@@ -12,18 +12,42 @@ with access to the project and region you deploy to.
 ## Scaffold a service
 
 ```sh
-npm install --save-dev @isox-sh/gcp-cloud-run @isox-sh/js @types/node@24
+npm install --save-dev @isox-sh/gcp-cloud-run @types/node@24
 npx isox init @isox-sh/gcp-cloud-run apps/api --project=my-gcp-project --region=europe-west1
 npx isox serve api
 ```
 
-The initializer adds `build`, `serve`, and `deploy` targets. The build writes
-compiled JavaScript, a deployment manifest, and a `Procfile` to `apps/api/dist`.
-The `Procfile` tells Google Cloud’s buildpack to start the service with
-`node index.js`. [Google Cloud’s Procfile documentation](https://docs.cloud.google.com/docs/buildpacks/about-procfile)
+The generated `serve` target uses `@isox-sh/gcp-cloud-run:serve` to watch the
+build target and restart the Node.js service after each successful rebuild.
+The local server defaults to port 8080. Set `PORT` in the local environment to
+change it, or pass `--watch=false` to build and start once.
 
-The local server listens on port 8080 by default and restarts after each
-successful rebuild. Run `npx isox deploy api` to build and deploy that directory.
+## Build and deploy
+
+Run `npx isox build api` to build locally, or `npx isox deploy api` to build
+and deploy the service. The initializer adds this entry under `targets` in
+`apps/api/project.json`.
+
+```json
+{
+  "build": {
+    "executor": "@isox-sh/gcp-cloud-run:build",
+    "cache": true,
+    "outputs": ["{projectRoot}/dist"]
+  }
+}
+```
+
+The build executor uses [`js:tsc`](/docs/typescript) with the project's
+`tsconfig.build.json`. It writes the compiled JavaScript and a `package.json`
+with `"main": "./index.js"` to `apps/api/dist`. Cloud Run's npm buildpack can
+use that entry point to start the service.
+[Cloud Run Node.js startup entrypoints](https://docs.cloud.google.com/run/docs/troubleshooting)
+
+The generated build enables [local task caching](/docs/task-caching) by default.
+Isox can restore `apps/api/dist` when the build inputs match. Run
+`npx isox build api --skip-cache` to force a fresh build. The deploy target still
+runs when its build prerequisite is restored from cache.
 
 ## Deploy an existing service
 
@@ -51,10 +75,14 @@ Run `npx isox deploy api`. Local `source` paths resolve from the workspace
 root. Google Cloud uses the source directory’s Dockerfile when present or
 buildpacks otherwise. `source` also accepts a `gs://` archive.
 
-To deploy the output of an Isox target, replace `source` with `buildTarget` and
-add the build target to `dependsOn`. The plugin uses its `options.outputPath`
-or its single declared output directory. If you already have a container image,
-use `image` in place of `source`.
+To deploy build output, omit `source` and add the build target to `dependsOn`.
+Cloud Run looks for `build` by default. Set `buildTarget` to select a different
+target. The plugin uses the target's `options.outputPath` or its single declared
+output directory. If a wrapper target has neither, Cloud Run follows its
+`options.buildTarget` to find the output. Each bare target name resolves within
+the project that declares the reference.
+
+If you already have a container image, set `image` to deploy it directly.
 
 `project` and `region` are required. The service name defaults to the Isox
 project name. Set `allowUnauthenticated` to `true` for public invocation or
