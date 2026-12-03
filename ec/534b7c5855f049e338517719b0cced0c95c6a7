@@ -1,0 +1,21 @@
+packages/core/src/cache/files.ts
+  s_0a1c0be10408d1::t_d0159bf39e0e31 106,140,145,147-148
+packages/core/tests/task-cache.test.mjs
+  s_0a1c0be10408d1::t_d0159bf39e0e31 132-134,144
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ec534b7c5855f049e338517719b0cced0c95c6a7",
+  "prompts": {},
+  "sessions": {
+    "s_0a1c0be10408d1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23c50-5049-7111-8fa4-9bdbff9ab222",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
