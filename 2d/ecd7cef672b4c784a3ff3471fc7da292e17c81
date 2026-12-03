@@ -1,0 +1,27 @@
+website/docs/configuration.md
+  s_cf42658bca07f9::t_03ada4c1b41949 187
+website/docs/plugin-registry.mdx
+  s_cf42658bca07f9::t_03ada4c1b41949 13
+website/docs/custom-plugins.md
+  s_cf42658bca07f9::t_03ada4c1b41949 25
+website/docs/cli.md
+  s_cf42658bca07f9::t_03ada4c1b41949 17
+website/docs/affected-and-ci.md
+  s_cf42658bca07f9::t_03ada4c1b41949 166
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2decd7cef672b4c784a3ff3471fc7da292e17c81",
+  "prompts": {},
+  "sessions": {
+    "s_cf42658bca07f9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23c0b-26b9-7f01-b931-cbd7a2cf7c4e",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
