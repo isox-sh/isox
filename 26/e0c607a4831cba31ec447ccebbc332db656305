@@ -1,0 +1,22 @@
+packages/eslint/src/executors/lint/lint.executor.ts
+  s_0a1c0be10408d1::t_ebaec6606e5cfe 17,19-26
+packages/plugin/src/define-executor.ts
+  s_0a1c0be10408d1::t_ebaec6606e5cfe 11,16,77-78
+  s_0a1c0be10408d1::t_4ac8116e0e53f9 79-80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "26e0c607a4831cba31ec447ccebbc332db656305",
+  "prompts": {},
+  "sessions": {
+    "s_0a1c0be10408d1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23c50-5049-7111-8fa4-9bdbff9ab222",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
