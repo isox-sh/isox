@@ -19,13 +19,15 @@ npx isox serve api
 
 The initializer adds `build`, `serve`, and `deploy` targets. The build writes
 compiled JavaScript, a deployment manifest, and a `Procfile` to `apps/api/dist`.
+The `Procfile` tells Google Cloud’s buildpack to start the service with
+`node index.js`. [Google Cloud’s Procfile documentation](https://docs.cloud.google.com/docs/buildpacks/about-procfile)
 The local server listens on port 8080 by default and restarts after each
 successful rebuild. Run `npx isox deploy api` to build and deploy that directory.
 
 ## Deploy an existing service
 
 For an existing Isox project, install `@isox-sh/gcp-cloud-run@alpha`. This
-`project.json` defines an image-based `deploy` target.
+`project.json` deploys the service from its source directory.
 
 ```json
 {
@@ -36,7 +38,7 @@ For an existing Isox project, install `@isox-sh/gcp-cloud-run@alpha`. This
       "options": {
         "project": "my-gcp-project",
         "region": "europe-west1",
-        "image": "europe-west1-docker.pkg.dev/my-gcp-project/services/api:latest",
+        "source": "apps/api",
         "allowUnauthenticated": false
       }
     }
@@ -44,10 +46,14 @@ For an existing Isox project, install `@isox-sh/gcp-cloud-run@alpha`. This
 }
 ```
 
-Set `source` in place of `image` to build from a workspace-relative directory
-or a `gs://` archive. To use the output of an Isox target, omit both options,
-set `buildTarget` to that target, and declare it in `dependsOn`. The plugin
-uses its `options.outputPath` or its single declared output directory.
+Run `npx isox deploy api`. For a local directory, Google Cloud builds from
+the project’s Dockerfile when present or uses buildpacks. `source` also accepts
+a `gs://` archive.
+
+To deploy the output of an Isox target, replace `source` with `buildTarget` and
+add the build target to `dependsOn`. The plugin uses its `options.outputPath`
+or its single declared output directory. If you already have a container image,
+use `image` in place of `source`.
 
 `project` and `region` are required. The service name defaults to the Isox
 project name. Set `allowUnauthenticated` to `true` for public invocation or
