@@ -1,0 +1,19 @@
+packages/core/tests/executor-lifecycle.test.mjs
+  s_ec57ce747e10e0::t_525c2af081fbcd 490-491,499-501,503,508-509,513-526,531-535
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3f81e2fc3289457353cf8dc249a1abd18af5aa56",
+  "prompts": {},
+  "sessions": {
+    "s_ec57ce747e10e0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23ba4-2799-79f2-8719-6e766fdd1e5a",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
