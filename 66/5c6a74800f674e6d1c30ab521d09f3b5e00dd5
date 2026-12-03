@@ -1,0 +1,26 @@
+actions/shared/package-manager.mjs
+  s_ec57ce747e10e0::t_b685c75742e1f1 17-25,29-34
+tests/action-runtime.test.mjs
+  s_ec57ce747e10e0::t_525c2af081fbcd 66-94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "665c6a74800f674e6d1c30ab521d09f3b5e00dd5",
+  "prompts": {},
+  "humans": {
+    "h_b13471b77746e9": {
+      "author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  },
+  "sessions": {
+    "s_ec57ce747e10e0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23ba4-2799-79f2-8719-6e766fdd1e5a",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
