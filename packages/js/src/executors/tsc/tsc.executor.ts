@@ -21,15 +21,23 @@ import {
   statePath,
 } from './files'
 import { validateOptions } from './options'
+import { withRuntimePackage } from './runtime-package/with-runtime-package'
 import { watchBuilds } from './watch'
 
 import type { OutputState } from './files'
 import type { TscOptions } from './options'
+import type { RuntimePackageOutput } from './runtime-package/with-runtime-package'
 import type { ExecutorContext, ExecutorOutput, ExecutorResult } from '@isox-sh/core'
 
 export type { AssetPattern, TscOptions } from './options'
 
-async function build(options: TscOptions, context: ExecutorContext, tsConfig: string, signal?: AbortSignal): Promise<ExecutorResult> {
+async function build(
+  options: TscOptions,
+  context: ExecutorContext,
+  tsConfig: string,
+  signal?: AbortSignal,
+  runtimePackage?: RuntimePackageOutput,
+): Promise<ExecutorResult> {
   const parsed = await readConfig(tsConfig, context.workspaceRoot, signal)
 
   if (!parsed.config) {
@@ -46,7 +54,7 @@ async function build(options: TscOptions, context: ExecutorContext, tsConfig: st
 
   const config = parsed.config
   const roots = config.compilerOptions.noEmit ? [] : await outputRoots(config, tsConfig, context)
-  const stateFile = statePath(context)
+  const stateFile = runtimePackage?.stateFile ?? statePath(context)
 
   if (await canonical(dirname(stateFile)) !== dirname(stateFile)) {
     throw new Error('Symlink in TypeScript output-state directory.')
@@ -103,10 +111,12 @@ async function build(options: TscOptions, context: ExecutorContext, tsConfig: st
     }
 
     const outDir = config.compilerOptions.outDir ? resolve(dirname(tsConfig), config.compilerOptions.outDir) : undefined
-    const assets = outDir ? await collectAssets(options, context, outDir, roots) : new Map<string, Buffer>()
-    const compilation = await withBuildConfig(tsConfig, context, stateFile, buildConfig =>
-      compile(buildConfig, context.workspaceRoot, stateFile, config, signal),
-    )
+    const assets = runtimePackage?.assets ?? (outDir ? await collectAssets(options, context, outDir, roots) : new Map<string, Buffer>())
+    const compileConfig = (file: string) => compile(file, context.workspaceRoot, stateFile, config, signal)
+    // Runtime packages emit workspace dependencies from source.
+    const compilation = runtimePackage
+      ? await compileConfig(tsConfig)
+      : await withBuildConfig(tsConfig, context, stateFile, compileConfig)
 
     if (!compilation.success || signal?.aborted) {
       return { success: false }
@@ -139,13 +149,15 @@ async function build(options: TscOptions, context: ExecutorContext, tsConfig: st
     const declarationDir = config.compilerOptions.declarationDir
       ? resolve(dirname(tsConfig), config.compilerOptions.declarationDir)
       : undefined
-    const generated = options.generatePackageJson && outDir
-      ? await generatePackageJson({
-        ...options,
-        tsConfig,
-        sourceFiles: config.files?.map(file => resolve(dirname(tsConfig), file)),
-      }, context, outDir, emitted, assets, declarationDir)
-      : new Map<string, Buffer>()
+    const generated = runtimePackage
+      ? await runtimePackage.generate(emitted)
+      : options.generatePackageJson && outDir
+        ? await generatePackageJson({
+          ...options,
+          tsConfig,
+          sourceFiles: config.files?.map(file => resolve(dirname(tsConfig), file)),
+        }, context, outDir, emitted, assets, declarationDir)
+        : new Map<string, Buffer>()
     const additions = new Map(assets)
 
     for (const [file, content] of generated) {
@@ -240,6 +252,12 @@ export default async function tsc(options: TscOptions, originalContext: Executor
   const tsConfig = await canonical(options.tsConfig === undefined
     ? resolve(context.projectRoot, 'tsconfig.json')
     : resolve(context.workspaceRoot, options.tsConfig))
+
+  if (options.runtimePackage) {
+    return withRuntimePackage(options.runtimePackage, context, tsConfig, options.assets, (config, runtimePackage) =>
+      build(options, context, config, context.signal, runtimePackage),
+    )
+  }
 
   if (options.watch) {
     return watchBuilds(tsConfig, options, context, signal => build(options, context, tsConfig, signal))

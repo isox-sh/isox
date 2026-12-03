@@ -63,6 +63,7 @@ files, so new declarations trigger a rebuild after dependencies are compiled.
 | `clean` | `true` | Remove stale, unchanged files recorded by previous compilations |
 | `assets` | `[]` | Asset patterns with `input`, `glob`, optional `output`, and `ignore` |
 | `generatePackageJson` | `false` | Generate a distributable manifest in `outDir` |
+| `runtimePackage` | None | Emit an installable CommonJS package from an entry and its workspace imports |
 | `removePackageManager` | `false` | Omit `packageManager` from the generated manifest |
 | `generateExportsField` | `false` | Add inferred root and configured subpath exports |
 | `additionalEntryPoints` | None | Map export subpaths to output-relative paths or condition maps. Requires `generateExportsField` and `generatePackageJson`. |
@@ -72,6 +73,33 @@ files, so new declarations trigger a rebuild after dependencies are compiled.
 Unknown options fail with a migration error. Nx `main`, `outputPath`, `rootDir`,
 and transformer options are not accepted as executor options: move compiler
 settings into tsconfig and explicitly migrate packaging requirements.
+
+### Runtime packages
+
+Use `runtimePackage` for a Node.js deployment artifact. TypeScript emits the
+entry and the workspace sources it imports. Isox rewrites workspace aliases to
+relative paths, writes `package.json` with the emitted entry as `main`, and
+includes the required runtime dependencies. Use `dependencies` inside
+`runtimePackage` for packages loaded by the hosting platform.
+
+```json
+{
+  "executor": "js:tsc",
+  "options": {
+    "tsConfig": "apps/worker/tsconfig.build.json",
+    "runtimePackage": {
+      "main": "apps/worker/src/index.ts",
+      "outputPath": "dist/worker"
+    }
+  },
+  "outputs": ["{workspaceRoot}/dist/worker"]
+}
+```
+
+The package uses CommonJS and replaces the declared output directory after a
+successful build. In Yarn 4 workspaces using the `node-modules` linker, Isox
+prunes the workspace lockfile and includes it with the package. Run
+`yarn install --immutable` in a fresh copy to check the artifact.
 
 ### Output cleanup
 

@@ -49,6 +49,29 @@
       "type": "boolean",
       "default": false
     },
+    "runtimePackage": {
+      "type": "object",
+      "description": "Assemble an installable CommonJS package from the entry and its workspace imports.",
+      "required": ["main", "outputPath"],
+      "additionalProperties": false,
+      "properties": {
+        "main": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Workspace-relative or absolute TypeScript entry file."
+        },
+        "outputPath": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Deployment directory, declared in the target outputs."
+        },
+        "dependencies": {
+          "type": "object",
+          "description": "Additional packages loaded by the hosting runtime.",
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
     "removePackageManager": {
       "type": "boolean",
       "default": false,
