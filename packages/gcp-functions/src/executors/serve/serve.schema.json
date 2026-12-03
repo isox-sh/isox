@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "title": "Serve a Cloud function locally",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "source": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Workspace-relative function directory. Defaults to the build target's outputPath or its single declared output directory."
+    },
+    "entryPoint": { "type": "string", "pattern": "\\S" },
+    "signatureType": { "enum": ["http", "cloudevent"] },
+    "port": { "type": "integer", "minimum": 1, "maximum": 65535 }
+  }
+}

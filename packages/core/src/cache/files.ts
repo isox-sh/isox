@@ -96,9 +96,14 @@ export async function noSymlinks(root: string, path: string): Promise<void> {
 }
 
 /** Sorted snapshots include modes and empty directories; never follow symlinks. */
-export async function snapshot(root: string, exclude: (path: string) => boolean = () => false, include: (path: string) => boolean = () => true): Promise<FileEntry[]> {
+export async function snapshot(
+  root: string,
+  exclude: (path: string) => boolean = () => false,
+  include: (path: string) => boolean = () => true,
+  descend?: (path: string) => boolean,
+): Promise<FileEntry[]> {
   const entries: FileEntry[] = []
-  const visit = async (path: string): Promise<void> => {
+  const visit = async (path: string, scanChildren?: boolean): Promise<void> => {
     if (exclude(path)) {
       return
     }
@@ -109,7 +114,8 @@ export async function snapshot(root: string, exclude: (path: string) => boolean 
       return
     }
 
-    if (!info.isDirectory() && !include(path)) {
+    const included = include(path)
+    if (!info.isDirectory() && !included) {
       return
     }
 
@@ -127,13 +133,20 @@ export async function snapshot(root: string, exclude: (path: string) => boolean 
       entry.digest = digest(await readFile(path))
     }
 
-    if (include(path)) {
+    if (included) {
       entries.push(entry)
     }
 
-    if (info.isDirectory()) {
-      for (const name of (await readdir(path)).sort()) {
-        await visit(join(path, name))
+    if (info.isDirectory() && (scanChildren ?? descend?.(path) ?? true)) {
+      const children = await readdir(path, { withFileTypes: true })
+
+      for (const child of children.sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0)) {
+        const childPath = join(path, child.name)
+        const scan = child.isDirectory() ? descend?.(childPath) ?? true : undefined
+
+        if (scan || include(childPath)) {
+          await visit(childPath, scan)
+        }
       }
     }
   }

@@ -86,6 +86,12 @@ test('adds the shorthand lint target once and preserves metadata', async t => {
   assert.deepEqual(await f.read('isox.json'), {
     version: '1',
     custom: { owner: 'team' },
+    targetDefaults: {
+      'eslint:lint': {
+        cache: true,
+        inputs: ['default', '{workspaceRoot}/eslint.config.*']
+      }
+    }
   })
   const project = await readFile(join(f.projectRoot, 'project.json'), 'utf8')
   const settings = await readFile(join(f.root, 'isox.json'), 'utf8')
@@ -130,6 +136,24 @@ test('a different lint executor fails without modifying either file', async t =>
   assert.deepEqual(await f.read('isox.json'), settings)
   await assert.rejects(readFile(join(f.root, 'eslint.config.mjs')), { code: 'ENOENT' })
   await assert.rejects(readFile(join(f.root, 'package.json')), { code: 'ENOENT' })
+})
+
+test('preserves cache settings keyed by the lint target name', async t => {
+  const f = await fixture(t)
+  const lint = {
+    cache: false,
+    inputs: []
+  }
+
+  await f.write('isox.json', { targetDefaults: { lint } })
+  await add({}, f.context)
+
+  const workspace = await parseWorkspace(f.root, { logger: f.context.logger })
+
+  assert.deepEqual(workspace.projects.demo.targets.lint, {
+    ...lint,
+    executor: 'eslint:lint'
+  })
 })
 
 for (const extension of ['js', 'mjs', 'cjs', 'ts', 'mts', 'cts']) {
@@ -188,6 +212,10 @@ test('generated config lints TypeScript and ignores generated output', async t =
   const clean = run()
 
   assert.equal(clean.status, 0, clean.stdout + clean.stderr)
+  const cached = run()
+
+  assert.equal(cached.status, 0, cached.stdout + cached.stderr)
+  assert.match(cached.stdout, /Cache hit for demo:lint/)
   await writeFile(join(f.projectRoot, 'src/index.ts'), 'const unused: number = 42\n')
   const invalid = run()
 
@@ -213,7 +241,9 @@ test('the CLI loads the packaged generator by project name and invalidates stale
   const workspace = await parseWorkspace(f.root, { logger: f.context.logger })
 
   assert.deepEqual(workspace.projects.demo.targets.lint, {
-    executor: 'eslint:lint'
+    executor: 'eslint:lint',
+    cache: true,
+    inputs: ['default', '{workspaceRoot}/eslint.config.*']
   })
 })
 

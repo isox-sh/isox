@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Build a Google Cloud function",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "tsConfig": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Workspace-relative or absolute TypeScript config path. Defaults to the project's tsconfig.build.json."
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["input", "glob"],
+        "additionalProperties": false,
+        "properties": {
+          "input": { "type": "string", "minLength": 1 },
+          "glob": { "type": "string", "minLength": 1 },
+          "output": { "type": "string" },
+          "ignore": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "description": "Files to copy into the deployment directory."
+    },
+    "main": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Workspace-relative or absolute path to the TypeScript entry file."
+    },
+    "outputPath": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Workspace-relative or absolute deployment directory. Also declare it in the target's outputs."
+    }
+  },
+  "if": {
+    "anyOf": [
+      { "required": ["main"] },
+      { "required": ["outputPath"] }
+    ]
+  },
+  "then": { "required": ["main", "outputPath"] }
+}

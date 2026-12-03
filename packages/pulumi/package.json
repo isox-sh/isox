@@ -1,0 +1,53 @@
+{
+  "name": "@isox-sh/pulumi",
+  "version": "0.0.1",
+  "description": "Pulumi infrastructure executors, project initialization, and Google Cloud resources for Isox.",
+  "license": "MIT",
+  "main": "../../dist/pulumi/index.js",
+  "types": "../../dist/pulumi/index.d.ts",
+  "executors": "./executors.json",
+  "generators": "./generators.json",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isox-sh/isox.git",
+    "directory": "packages/pulumi"
+  },
+  "homepage": "https://isox.sh",
+  "bugs": {
+    "url": "https://github.com/isox-sh/isox/issues"
+  },
+  "engines": {
+    "node": "^24.0.0 || >=26.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "directory": "../../dist/pulumi",
+    "linkDirectory": true,
+    "exports": {
+      ".": {
+        "types": "./index.d.ts",
+        "default": "./index.js"
+      },
+      "./gcp": {
+        "types": "./gcp/index.d.ts",
+        "default": "./gcp/index.js"
+      },
+      "./executors.json": "./executors.json",
+      "./generators.json": "./generators.json",
+      "./package.json": "./package.json"
+    }
+  },
+  "peerDependencies": {
+    "@pulumi/gcp": "^10.2.0",
+    "@pulumi/pulumi": "^3.142.0"
+  },
+  "peerDependenciesMeta": {
+    "@pulumi/gcp": {
+      "optional": true
+    },
+    "@pulumi/pulumi": {
+      "optional": true
+    }
+  }
+}

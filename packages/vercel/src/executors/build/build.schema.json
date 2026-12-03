@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Build for Vercel",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "projectId": { "type": "string", "pattern": "\\S", "description": "Vercel project ID." },
+    "orgId": { "type": "string", "pattern": "\\S", "description": "Vercel organization ID." },
+    "deployment": { "enum": ["preview", "production"], "description": "Environment for the prebuilt deployment." },
+    "config": { "type": "string", "pattern": "\\S", "description": "Workspace-relative path to a Vercel JSON configuration file." },
+    "debug": { "type": "boolean", "description": "Enable Vercel CLI debug output." },
+    "buildTarget": { "type": "string", "pattern": "\\S", "description": "Isox application build target to run inside the Vercel build." },
+    "framework": { "type": "string", "pattern": "\\S", "description": "Vercel framework preset slug, or other for a custom build." },
+    "outputPath": { "type": "string", "pattern": "\\S", "description": "Workspace-relative framework output directory." },
+    "envVars": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Environment variables passed to the Vercel build process." },
+    "pull": { "type": "boolean", "description": "Refresh cached project settings and environment variables before building. Enabled by default when IDs are set." }
+  }
+}

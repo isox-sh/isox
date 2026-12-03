@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "title": "Create a TypeScript Cloud function",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "functionName": { "type": "string", "pattern": "^[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$" },
+    "region": { "type": "string", "minLength": 1 },
+    "project": { "type": "string", "minLength": 1 },
+    "runtime": { "type": "string", "minLength": 1, "description": "Google Cloud runtime ID, such as nodejs24 or nodejs26 (Preview)." },
+    "port": { "type": "integer", "minimum": 1, "maximum": 65535, "default": 8080 }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "generators": {
+    "init": {
+      "implementation": "../../dist/gcp-cloud-run/generators/init.js",
+      "schema": "./src/generators/init.schema.json",
+      "description": "Create a TypeScript service with build, serve, and deploy targets."
+    }
+  }
+}

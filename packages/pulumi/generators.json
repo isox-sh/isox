@@ -1,0 +1,9 @@
+{
+  "generators": {
+    "init": {
+      "implementation": "../../dist/pulumi/generators/init.js",
+      "schema": "./src/generators/init.schema.json",
+      "description": "Create a Pulumi TypeScript project and its Isox targets."
+    }
+  }
+}

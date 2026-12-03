@@ -1,0 +1,31 @@
+{
+  "$schema": "../core/schemas/project.schema.json",
+  "name": "gcp-functions",
+  "targets": {
+    "build": {
+      "executor": "js:tsc",
+      "options": {
+        "tsConfig": "packages/gcp-functions/tsconfig.build.json",
+        "assets": [
+          {
+            "input": ".",
+            "glob": "LICENSE"
+          },
+          {
+            "input": "packages/gcp-functions/src",
+            "glob": "executors/**/*.schema.json"
+          }
+        ],
+        "generatePackageJson": true
+      },
+      "inputs": [
+        "default",
+        "{workspaceRoot}/LICENSE"
+      ]
+    },
+    "lint": {
+      "executor": "eslint:lint"
+    }
+  },
+  "tags": []
+}

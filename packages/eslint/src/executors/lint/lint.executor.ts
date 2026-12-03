@@ -2,6 +2,8 @@ import { join, resolve } from 'node:path'
 
 import { defineExecutor, runPackageBin } from '@isox-sh/plugin'
 
+import { defaultLintInputs } from '../../cache-inputs'
+
 export interface EslintOptions {
   /** Files, directories, or globs relative to the workspace root. Defaults to the project root. */
   lintFilePatterns?: string[]
@@ -14,6 +16,14 @@ export interface EslintOptions {
 
 export default defineExecutor<EslintOptions>({
   schema: join(__dirname, 'lint.schema.json'),
+  shouldCache(options, { command }) {
+    if (options.configFile === undefined && options.lintFilePatterns === undefined) {
+      return true
+    }
+
+    return command.inputs?.some(input => typeof input === 'string'
+      && !input.startsWith('!') && !input.startsWith('^') && !defaultLintInputs.includes(input)) ?? false
+  },
   async execute(options, context) {
     const args = [`--max-warnings=${options.maxWarnings}`]
 

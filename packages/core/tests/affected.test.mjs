@@ -39,7 +39,8 @@ async function repository(t) {
 
   t.onTestFinished(() => rm(root, {
     recursive: true,
-    force: true
+    force: true,
+    maxRetries: 3
   }))
   const git = (...args) => execFileSync('git', args, {
     cwd: root,

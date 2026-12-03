@@ -19,7 +19,8 @@ export async function fixture(t, initialVersion = '1.0.0') {
 
   t.onTestFinished(() => rm(root, {
     recursive: true,
-    force: true
+    force: true,
+    maxRetries: 3
   }))
   const git = (...args) => execFileSync('git', args, {
     cwd: root,

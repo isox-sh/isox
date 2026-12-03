@@ -10,7 +10,7 @@ Use `@isox-sh/vercel` to run `vercel build` and deploy the resulting
 ## Add build and deploy targets
 
 ```sh
-npm install --save-dev @isox-sh/vercel vercel
+npm install --save-dev @isox-sh/vercel@alpha vercel
 npx isox add @isox-sh/vercel web
 ```
 
@@ -57,5 +57,5 @@ uses the Vercel target’s selected configuration when the build defines it. The
 uses the build target's `outputPath` if you omit the override. Paths are
 workspace-relative.
 
-See the [package README](https://github.com/isox-sh/plugins/tree/main/packages/vercel)
+See the [package README](https://github.com/isox-sh/isox/tree/main/packages/vercel)
 for additional options.
