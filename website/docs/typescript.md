@@ -5,7 +5,9 @@ sidebarTitle: "TypeScript"
 icon: "code"
 ---
 
-Native TypeScript 7 compiler executor for Isox. Requires Node.js 24+.
+Use `@isox-sh/js` to scaffold TypeScript libraries, compile them with the
+included TypeScript 7 compiler, and run compiled Node.js applications. Requires
+Node.js 24+.
 
 ## Install
 
@@ -20,17 +22,16 @@ needed for your own `tsc` invocations or other tools that import TypeScript.
 
 ## Usage
 
-Create a project inside an existing Isox workspace:
+Create a project inside an existing Isox workspace.
 
 ```sh
-isox init @isox-sh/js packages/test --importPath=@org/test
+isox init @isox-sh/js packages/test --import-path=@org/test
 isox build test
 ```
 
-The initializer creates `project.json` with a build target, an ESLint lint target
-by default, and a `$schema`
-reference (local when core is installed directly, otherwise a versioned unpkg URL),
-`tsconfig.build.json` for compilation, and `src/index.ts` in the project.
+The initializer creates `src/index.ts`, `tsconfig.build.json`, and a
+`project.json` with a build target. The `$schema` in `project.json` points
+to an installed copy of core when available or to a versioned unpkg URL.
 The linter defaults to `--linter=eslint`, which adds a `lint` target using
 `eslint:lint` through [the ESLint add generator](/docs/eslint). It creates a root
 flat config when missing and declares the required dev dependencies. Run your
@@ -72,7 +73,7 @@ Projects with another `outDir` must override `outputs` to match, including any
 separate `declarationDir`. Defaults do not change TypeScript compiler settings.
 See [target defaults](/docs/configuration#target-defaults) and [task caching](/docs/task-caching).
 
-The optional `--importPath` adds `compilerOptions.paths["@org/test"]` pointing to
+The optional `--import-path` adds `compilerOptions.paths["@org/test"]` pointing to
 the new entry point, preserving existing settings, aliases, and JSONC comments.
 An existing `baseUrl` is respected when computing the mapping.
 
@@ -118,23 +119,29 @@ Named Isox configurations can override `tsConfig`.
 
 ## Build behavior and options
 
-See [Build behavior and options](/docs/typescript-builds#build-behavior-and-options).
+Configure compiler emit in your tsconfig and executor behavior on the build
+target. See the [build options](/docs/typescript-builds#executor-options).
 
 ### TypeScript state files
 
-See [TypeScript state files](/docs/typescript-builds#typescript-state-files).
+Isox tracks build outputs and locks under `.isox/tsc/`. See
+[TypeScript state files](/docs/typescript-builds#typescript-state-files).
 
 ### Assets
 
-See [Assets](/docs/typescript-builds#assets).
+Use [`assets`](/docs/typescript-builds#assets) to copy non-code files into the
+build output.
 
 ## Generated packages
 
-See [Generated packages](/docs/typescript-packages#generated-packages).
+Set `generatePackageJson: true` to build a distributable npm package. Follow the
+[package generation example](/docs/typescript-packages) to build one and
+inspect its tarball.
 
 ## Watch mode
 
-See [Watch mode](/docs/typescript-builds#watch-mode).
+Use `isox build web --watch` for continuous compilation. See
+[watch behavior and configuration](/docs/typescript-builds#watch-mode).
 
 ## Run compiled JavaScript
 
@@ -172,4 +179,5 @@ run once.
 
 ## Reusing package generation in plugins
 
-See [Reusing package generation in plugins](/docs/typescript-packages#reusing-package-generation-in-plugins).
+Native plugins can [reuse the package generation helper](/docs/typescript-packages#reusing-package-generation-in-plugins)
+from `@isox-sh/js/helpers`.

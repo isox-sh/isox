@@ -65,7 +65,7 @@ files, so new declarations trigger a rebuild after dependencies are compiled.
 | `generatePackageJson` | `false` | Generate a distributable manifest in `outDir` |
 | `removePackageManager` | `false` | Omit `packageManager` from the generated manifest |
 | `generateExportsField` | `false` | Add inferred root and configured subpath exports |
-| `additionalEntryPoints` | None | Map export subpaths to output-relative paths or condition maps |
+| `additionalEntryPoints` | None | Map export subpaths to output-relative paths or condition maps. Requires `generateExportsField` and `generatePackageJson`. |
 | `watch` | `false` | Keep rebuilding after input changes |
 | `pollInterval` | `500` | Watch snapshot interval in milliseconds, from 100 to 60000 |
 
@@ -125,12 +125,7 @@ asset discovery. `noEmit` cannot be combined with assets or package generation.
     "tsConfig": "packages/web/tsconfig.build.json",
     "assets": [
       { "input": "packages/web/assets", "glob": "**/*", "output": "assets", "ignore": ["**/*.draft"] }
-    ],
-    "generatePackageJson": true,
-    "generateExportsField": true,
-    "additionalEntryPoints": {
-      "./feature": { "types": "./feature.d.ts", "default": "./feature.js" }
-    }
+    ]
   },
   "configurations": {
     "watch": { "watch": true }

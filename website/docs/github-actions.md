@@ -42,7 +42,7 @@ jobs:
       - uses: isox-sh/isox/actions/plan@main
         id: plan
         with:
-          isoxVersion: '1.0.0-alpha.9'
+          isoxVersion: '1.0.0-alpha.11'
           targets: test
           targetOptions: '{"test":{"maxJobs":3,"parallel":2}}'
 
@@ -60,13 +60,13 @@ jobs:
       weight: ${{ matrix.weight }}
       plan: ${{ toJSON(matrix) }}
       head: ${{ needs.setup.outputs.head }}
-      isoxVersion: '1.0.0-alpha.9'
+      isoxVersion: '1.0.0-alpha.11'
 ```
 
 The reusable shard checks out the planned caller commit and defaults
-`isoxVersion` to `latest`. The standalone plan and run-many actions use the
-workspace's installed CLI when `isoxVersion` is omitted. The setup action and
-reusable workflows default `nodeVersion` to `24`.
+`isoxVersion` to `latest`. Set it explicitly to use a prerelease. The standalone
+plan and run-many actions use the workspace's installed CLI when `isoxVersion`
+is omitted. The setup action and reusable workflows default `nodeVersion` to `24`.
 
 The setup action and reusable shard enable dependency caching by default. The
 cache uses the detected package manager's download directory and a key derived
@@ -140,7 +140,7 @@ jobs:
     with:
       channel: alpha
       dryRun: true
-      isoxVersion: '1.0.0-alpha.9'
+      isoxVersion: '1.0.0-alpha.11'
 ```
 
 The release workflow detects the package manager and defaults `isoxVersion` to
