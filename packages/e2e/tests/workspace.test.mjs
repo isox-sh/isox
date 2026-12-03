@@ -11,7 +11,7 @@ import { createWorkspace } from '../../../dist/e2e/index.js'
 const require = createRequire(import.meta.url)
 
 async function owner(t) {
-  const repository = await findWorkspaceRoot(import.meta.dirname)
+  const repository = findWorkspaceRoot(import.meta.dirname)
 
   await mkdir(join(repository, 'tmp'), { recursive: true })
   const root = await mkdtemp(join(repository, 'tmp/e2e-owner-'))

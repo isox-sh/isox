@@ -9,7 +9,7 @@ import { loadGenerator } from '../../shared/generators'
 import type { CAC } from 'cac'
 
 async function addToProject(packageName: string, projectName: string, options: Record<string, unknown>): Promise<void> {
-  const workspaceRoot = await realpath(await findWorkspaceRoot())
+  const workspaceRoot = await realpath(findWorkspaceRoot())
   const cacheDirectory = join(workspaceRoot, '.isox')
   const cacheEntry = await lstat(cacheDirectory).catch((error: NodeJS.ErrnoException) => {
     if (error.code !== 'ENOENT') {

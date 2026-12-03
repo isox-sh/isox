@@ -25,7 +25,7 @@ export function registerRunManyAction(cli: CAC): void {
         throw new Error('--projects-json is an exact plan and cannot be combined with --tag.')
       }
 
-      const root = await findWorkspaceRoot()
+      const root = findWorkspaceRoot()
       const workspace = await parseWorkspace(root, {
         cache: false,
         logger: createLogger({

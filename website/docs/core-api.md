@@ -36,7 +36,7 @@ cancellation behavior.
 import { findWorkspaceRoot, logger, parseWorkspace, runExecutor } from '@isox-sh/core'
 
 async function main() {
-  const root = await findWorkspaceRoot()
+  const root = findWorkspaceRoot()
   const workspace = await parseWorkspace(root)
   await runExecutor(workspace, 'web', 'build', root, logger)
 }

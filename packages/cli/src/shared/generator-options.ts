@@ -8,7 +8,7 @@ import { generatorSchema } from './generators'
 import type { CAC } from 'cac'
 
 /** Register plugin flags before CAC decides which tokens are positional arguments. */
-export async function registerGeneratorOptions(cli: CAC, argv: string[]): Promise<void> {
+export function registerGeneratorOptions(cli: CAC, argv: string[]): void {
   const { positionals, tokens } = parseArgs({
     args: argv.slice(2),
     options: {
@@ -29,7 +29,7 @@ export async function registerGeneratorOptions(cli: CAC, argv: string[]): Promis
   let workspaceRoot: string
 
   try {
-    workspaceRoot = await findWorkspaceRoot()
+    workspaceRoot = findWorkspaceRoot()
   } catch {
     // Plain init and commands outside a workspace retain their existing errors.
     return
