@@ -84,5 +84,6 @@ The Cloud Run migration applies to projects with a Cloud Run deploy or deploy-jo
 target. The Cloud Functions migration applies to projects with a Functions deploy
 or serve target. The migrations retain explicit cache settings and enable caching
 for compatible builds whose only declared output is `{projectRoot}/dist`.
-For a migrated Functions build, set `main` and `outputPath` to enable standalone
-deployment packaging. See the [build configuration](/docs/plugin-registry/gcp-functions#build-and-deploy).
+For a migrated Functions build, set `main` in the function's package manifest
+and align the declared build output with the TypeScript `outDir`.
+See the [build configuration](/docs/plugin-registry/gcp-functions#build-and-deploy).

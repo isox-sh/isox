@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict'
+import { writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
+import { join } from 'node:path'
 
+import { createWorkspace } from '@isox-sh/e2e'
 import { test } from 'vitest'
 
 const require = createRequire(import.meta.url)
@@ -56,4 +59,25 @@ test('the Google Cloud plugins ship their build dependencies and migration entri
       assert.equal(typeof require(`../dist/${name}/${implementation}`).default, 'function', name)
     }
   }
+})
+
+test('a scaffolded Cloud Function builds multiple modules using the entry in its package manifest', async t => {
+  const workspace = await createWorkspace({
+    cliDirectory: 'dist/cli',
+    plugins: { '@isox-sh/gcp-functions': 'dist/gcp-functions' }
+  })
+  t.onTestFinished(workspace.cleanup)
+
+  await writeFile(join(workspace.root, 'isox.json'), '{"version":"0.0.1"}')
+  await workspace.runIsox(['init', '@isox-sh/gcp-functions', 'apps/hello', '--project=fixture', '--region=us-central1'])
+  const project = join(workspace.root, 'apps/hello')
+  await writeFile(join(project, 'src/message.ts'), "export const message = 'Hello from a second module'\n")
+  await writeFile(join(project, 'src/index.ts'), "import { message } from './message.js'; export const handler = () => message\n")
+  await workspace.runIsox(['build', 'hello'])
+
+  const output = join(project, 'dist')
+  const manifest = require(join(output, 'package.json'))
+  assert.equal(manifest.main, './index.js')
+  assert.ok(manifest.dependencies['@google-cloud/functions-framework'])
+  assert.equal(require(join(output, manifest.main)).handler(), 'Hello from a second module')
 })

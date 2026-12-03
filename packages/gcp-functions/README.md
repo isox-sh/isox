@@ -20,7 +20,7 @@ functions together.
 
 | Executor | Options |
 | --- | --- |
-| `gcp-functions:build` | Set `main` and `outputPath` for a deployment package. Use `tsConfig` and `assets` to configure the build. |
+| `gcp-functions:build` | Uses `tsconfig.build.json` and generates a deployment manifest. Set `tsConfig` or `assets` to customize the build. |
 | `gcp-functions:serve` | Set `port`, `source`, `entryPoint`, or `signatureType` as needed. The handler and trigger default to the deploy target's settings. |
 | `gcp-functions:deploy` | Set `region` and optionally `project` and `source`. The function name defaults to the Isox project name. |
 
@@ -31,41 +31,33 @@ serve and deploy targets run the build first and use its output directory.
 
 ## Build an existing function
 
-For an existing function, set `main` to the workspace-relative TypeScript
-entry and `outputPath` to the deployment directory. Declare the same directory
-under the target's `outputs`. The executor uses the project's
-`tsconfig.build.json` unless you set `tsConfig`.
+Set `outDir` in the function's TypeScript configuration and declare the same
+directory under the build target's `outputs`. In the function's source
+`package.json`, set `main` to the emitted JavaScript entry, relative to that
+manifest. For example, use `"./dist/main.js"` when the function builds to its
+own `dist` directory. Add `@google-cloud/functions-framework` and any dependencies
+loaded at runtime to the function package.
 
 ```json
 {
   "executor": "@isox-sh/gcp-functions:build",
   "options": {
-    "tsConfig": "apps/hello/tsconfig.app.json",
-    "main": "apps/hello/src/main.ts",
-    "outputPath": "dist/apps/hello",
+    "tsConfig": "apps/hello/tsconfig.build.json",
     "assets": [{ "input": "apps/hello", "glob": "assets/**/*" }]
   },
-  "outputs": ["{workspaceRoot}/dist/apps/hello"]
+  "outputs": ["{projectRoot}/dist"]
 }
 ```
 
-`js:tsc` uses NodeNext resolution to emit CommonJS for Node.js 24. It compiles
-imported workspace sources, including exact and wildcard TypeScript path
-aliases, and rewrites their imports to ordinary relative paths. The generated
-`package.json` includes the Functions Framework and other runtime dependencies.
-Its `main` points to the emitted module. The deploy target's `entryPoint` names
-the handler exported by that module.
+The build uses `js:tsc` and writes the compiled modules, assets, and generated
+`package.json` into `outDir`. The generated `main` points to the emitted entry
+relative to the output directory. Set the deploy target's `entryPoint` to the
+handler exported by that module.
 
-Use `assets` to copy files into the deployment package. For templates that need
-compiling, add a workspace-owned generator as a `dependsOn` prerequisite and
-configure TypeScript to resolve the generated modules. The function build
-compiles and packages those modules with the rest of the source.
-
-For Yarn builds, pin Yarn 4 in `packageManager`, use the `node-modules` linker,
-and install the workspace dependencies before building. The artifact includes a pruned
-`yarn.lock` and its Yarn configuration. To verify the package, copy it outside
-the workspace and run `yarn install --immutable` there. Include the workspace
-Yarn configuration and shared assets in the inputs of cached builds.
+Use normal package dependencies for shared code that is available to the
+deployment install. Keep any application-specific bundling or template
+generation in a workspace target. Point serve and deploy at that target's
+output when it produces the deployment package.
 
 Serve and deploy use the build target's `options.outputPath` or its single
 declared output directory. Set `source` to select a different directory.

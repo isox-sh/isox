@@ -37,21 +37,18 @@ The initializer adds this entry under `targets` in `apps/hello/project.json`.
   "build": {
     "executor": "@isox-sh/gcp-functions:build",
     "outputs": ["{projectRoot}/dist"],
-    "cache": true,
-    "options": {
-      "main": "apps/hello/src/index.ts",
-      "outputPath": "apps/hello/dist"
-    }
+    "cache": true
   }
 }
 ```
 
 The build executor uses [`js:tsc`](/docs/typescript) with the project's
 `tsconfig.build.json`. It writes an installable package to `apps/hello/dist`
-with the compiled modules and their runtime dependencies. The generated
-`package.json` points `main` to the compiled entry module. The deploy target's
-`entryPoint` selects the exported handler. Set `tsConfig` on the build target
-to use a different compiler configuration.
+with the compiled modules and a generated `package.json`. The initializer sets
+`main` to the emitted module, and the deploy target's `entryPoint` selects the
+exported handler. To configure an existing function, set `main` in the function
+package and declare its TypeScript `outDir` under the build target's `outputs`.
+Set `tsConfig` on the build target to use a different compiler configuration.
 
 The generated build enables [local task caching](/docs/task-caching) by default.
 Isox can restore `apps/hello/dist` when the build inputs match. Use

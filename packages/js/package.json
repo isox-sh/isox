@@ -16,8 +16,7 @@
     "@isox-sh/plugin": "workspace:*",
     "jsonc-parser": "^3.3.1",
     "fast-glob": "^3.3.3",
-    "ajv": "^8.20.0",
-    "yaml": "^2.9.1"
+    "ajv": "^8.20.0"
   },
   "peerDependencies": {
     "@isox-sh/eslint": "workspace:*"
@@ -26,9 +25,6 @@
     "@isox-sh/eslint": {
       "optional": true
     }
-  },
-  "devDependencies": {
-    "@yarnpkg/cli-dist": "4.18.0"
   },
   "repository": {
     "type": "git",

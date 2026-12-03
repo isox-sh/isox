@@ -24,23 +24,6 @@
         }
       },
       "description": "Files to copy into the deployment directory."
-    },
-    "main": {
-      "type": "string",
-      "pattern": "\\S",
-      "description": "Workspace-relative or absolute path to the TypeScript entry file."
-    },
-    "outputPath": {
-      "type": "string",
-      "pattern": "\\S",
-      "description": "Workspace-relative or absolute deployment directory. Also declare it in the target's outputs."
     }
-  },
-  "if": {
-    "anyOf": [
-      { "required": ["main"] },
-      { "required": ["outputPath"] }
-    ]
-  },
-  "then": { "required": ["main", "outputPath"] }
+  }
 }
