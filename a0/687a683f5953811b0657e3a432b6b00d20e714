@@ -1,0 +1,25 @@
+packages/cli/tests/init-project.test.mjs
+  s_0a1c0be10408d1::t_862741ee407ff0 93-96
+website/docs/eslint.md
+  s_0a1c0be10408d1::t_862741ee407ff0 101
+packages/eslint/src/generators/add.ts
+  s_0a1c0be10408d1::t_862741ee407ff0 1,22-28
+packages/eslint/tests/add.test.mjs
+  s_0a1c0be10408d1::t_862741ee407ff0 89-94,141-158,215-218,244-246
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a0687a683f5953811b0657e3a432b6b00d20e714",
+  "prompts": {},
+  "sessions": {
+    "s_0a1c0be10408d1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23c50-5049-7111-8fa4-9bdbff9ab222",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
