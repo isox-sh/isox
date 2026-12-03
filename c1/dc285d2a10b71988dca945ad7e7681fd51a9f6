@@ -1,0 +1,49 @@
+packages/cli/src/shared/run-project-command.ts
+  s_0a1c0be10408d1::t_0d2a44a5a2496c 40
+packages/cli/src/actions/add/index.ts
+  s_0a1c0be10408d1::t_0d2a44a5a2496c 12
+packages/core/tests/bootstrap.test.mjs
+  s_0a1c0be10408d1::t_0d2a44a5a2496c 95-96,105,113,120
+packages/core/src/workspace/cache.ts
+  s_0a1c0be10408d1::t_0d2a44a5a2496c 123
+packages/cli/src/actions/run-many/index.ts
+  s_0a1c0be10408d1::t_0d2a44a5a2496c 28
+packages/core/src/workspace/root.ts
+  s_0a1c0be10408d1::t_76fe46e9447cf9 1
+  s_0a1c0be10408d1::t_47e022321a77e8 5,10
+website/docs/core-api.md
+  s_0a1c0be10408d1::t_0d2a44a5a2496c 39
+packages/cli/src/actions/init/project.ts
+  s_0a1c0be10408d1::t_0d2a44a5a2496c 17
+packages/e2e/src/create-workspace.ts
+  s_0a1c0be10408d1::t_0d2a44a5a2496c 37
+packages/e2e/tests/workspace.test.mjs
+  s_0a1c0be10408d1::t_0d2a44a5a2496c 14
+packages/cli/src/shared/generator-options.ts
+  s_0a1c0be10408d1::t_47e022321a77e8 11
+  s_0a1c0be10408d1::t_0d2a44a5a2496c 32
+website/docs/planning-api.md
+  s_0a1c0be10408d1::t_0d2a44a5a2496c 17
+packages/cli/src/shared/selection.ts
+  s_0a1c0be10408d1::t_0d2a44a5a2496c 11
+packages/cli/src/actions/migrate/index.ts
+  s_0a1c0be10408d1::t_0d2a44a5a2496c 22,28
+packages/cli/src/index.ts
+  s_0a1c0be10408d1::t_47e022321a77e8 35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c1dc285d2a10b71988dca945ad7e7681fd51a9f6",
+  "prompts": {},
+  "sessions": {
+    "s_0a1c0be10408d1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23c50-5049-7111-8fa4-9bdbff9ab222",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
