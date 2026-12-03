@@ -63,6 +63,35 @@ test('detects the package manager from a declaration or lockfile', async t => {
   assert.deepEqual(detectPackageManager(cwd), { name: 'pnpm' })
 })
 
+test('uses devEngines package manager alternatives before falling back to lockfile detection', async t => {
+  const cwd = await workspace(t)
+  const manifest = join(cwd, 'package.json')
+  const declare = (packageManager, extra = {}) => writeFile(manifest, JSON.stringify({
+    ...extra,
+    devEngines: { packageManager }
+  }))
+
+  await writeFile(join(cwd, 'yarn.lock'), '')
+  await writeFile(join(cwd, 'pnpm-lock.yaml'), '')
+
+  await declare({ name: 'pnpm' })
+  assert.deepEqual(detectPackageManager(cwd), { name: 'pnpm' })
+
+  const npm = { name: 'npm' }
+  const pnpm = { name: 'pnpm' }
+  await declare([npm])
+  assert.deepEqual(detectPackageManager(cwd), { name: 'npm' })
+
+  await declare([npm, pnpm])
+  assert.deepEqual(detectPackageManager(cwd), { name: 'pnpm' })
+
+  await writeFile(join(cwd, 'package-lock.json'), '')
+  assert.throws(() => detectPackageManager(cwd), /Declared multiple package managers in devEngines/)
+
+  await declare([npm, pnpm], { packageManager: 'yarn@4.17.0' })
+  assert.deepEqual(detectPackageManager(cwd), { name: 'yarn' })
+})
+
 for (const [name, version, lockfile, args] of [
   ['npm', '11.0.0', 'npm-shrinkwrap.json', ['config', 'get', 'cache']],
   ['pnpm', '12.15.0', 'pnpm-lock.yaml', ['store', 'path', '--silent']],

@@ -14,14 +14,24 @@ export function findPackageManagerLockfile(cwd, name) {
 export function detectPackageManager(cwd) {
   const manifestPath = join(cwd, 'package.json')
   const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {}
-  const declared = manifest.packageManager?.split('@')[0] || manifest.devEngines?.packageManager?.name
+  const declared = manifest.packageManager?.split('@')[0]
+  const devEngines = manifest.devEngines?.packageManager
+  const declarations = declared
+    ? [declared]
+    : (Array.isArray(devEngines) ? devEngines : [devEngines]).map(engine => engine?.name).filter(Boolean)
 
-  if (declared) {
-    if (!Object.hasOwn(lockfiles, declared)) {
+  if (declarations.length) {
+    const supported = [...new Set(declarations)].filter(name => Object.hasOwn(lockfiles, name))
+    if (!supported.length) {
       throw new Error('Use npm, pnpm, or Yarn in package.json for Isox workflows.')
     }
 
-    return { name: declared }
+    const candidates = supported.length === 1 ? supported : supported.filter(name => findPackageManagerLockfile(cwd, name))
+    if (candidates.length !== 1) {
+      throw new Error('Declared multiple package managers in devEngines. Set packageManager in package.json.')
+    }
+
+    return { name: candidates[0] }
   }
 
   const managers = Object.keys(lockfiles).filter(name => findPackageManagerLockfile(cwd, name))
