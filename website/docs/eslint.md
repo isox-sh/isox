@@ -90,8 +90,8 @@ Cancellation stops the child process through Isox's shared process runner.
 
 ## Cache lint results
 
-Add workspace defaults in `isox.json` to cache successful lint results and terminal
-output without declaring any build artifacts:
+Adding ESLint registers workspace defaults in `isox.json` to cache successful
+lint results and terminal output. Existing cache settings are preserved:
 
 ```json
 {
@@ -104,9 +104,12 @@ output without declaring any build artifacts:
 }
 ```
 
-Include any imported configuration helpers, custom `configFile`, or additional
-`lintFilePatterns` outside the project in `inputs` too. When `--fix` changes an
-input file, that run is not cached. Source edits are never restored as artifacts.
+`"default"` refers to `namedInputs.default`, which `isox init` defines as the
+project's files. The second input covers the workspace ESLint config.
+Targets using `configFile` or `lintFilePatterns` need custom `inputs` to cache
+results. Include files outside the project and any imported configuration helpers
+in those inputs. When `--fix` changes an input file, that run is not cached.
+Source edits are never restored as artifacts.
 Use `--skip-cache` to force linting. See [local task caching](/docs/task-caching).
 
 For array-valued options, use JSON to preserve the array even with one pattern:
