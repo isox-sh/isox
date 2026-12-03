@@ -129,7 +129,9 @@ test('a single-level workspace glob leaves unrelated directories unscanned', asy
   f.command.inputs = ['{workspaceRoot}/eslint.config.*']
   await f.write('eslint.config.mjs', 'first')
   await f.write('unrelated/eslint.config.mjs', 'ignored')
-  const readDirectory = forbidSnapshotAccess('readdir', join(f.root, 'unrelated'))
+  const unrelated = join(f.root, 'unrelated')
+  const readDirectory = forbidSnapshotAccess('readdir', unrelated)
+  const lstat = forbidSnapshotAccess('lstat', unrelated)
 
   try {
     const before = await f.hash()
@@ -139,6 +141,7 @@ test('a single-level workspace glob leaves unrelated directories unscanned', asy
     assert.notEqual(await f.hash(), before)
   } finally {
     readDirectory.mockRestore()
+    lstat.mockRestore()
   }
 })
 
