@@ -12,9 +12,10 @@ The project `package.json` is optional. When present, it must contain `name` and
 `version`. Otherwise, generation uses the Isox project name and workspace root
 version (or `0.0.0` when the root has no version).
 It preserves package metadata and production/optional/peer dependencies, strips
-scripts, development dependencies, workspace and package-manager settings, and
-infers runtime dependencies from the project's compiled sources. Source metadata
-is never rewritten. Existing
+scripts, development dependencies, and workspace settings, and infers runtime
+dependencies from the project's compiled sources. Set `removePackageManager: true`
+in the target or helper options to omit the project's `packageManager` field from
+the generated manifest. Source metadata is never rewritten. Existing
 `main`, `module`, `types`/`typings`, `bin`, `exports`, and type-version
 paths are translated and checked against generated output. Existing exports win
 when additional subpaths are merged. Conditional root exports cannot be merged

@@ -18,6 +18,8 @@ export interface PackageJsonOptions {
   sourceFiles?: string[]
   generateExportsField?: boolean
   additionalEntryPoints?: Record<string, string | Record<string, string>>
+  /** Remove packageManager from the generated manifest. Defaults to false. */
+  removePackageManager?: boolean
 }
 
 export type PackageJsonContext = Pick<ExecutorContext, 'workspaceRoot' | 'projectRoot' | 'workspace'>
@@ -387,8 +389,12 @@ export async function generatePackageJson(
 
   await inferDependencies(manifest, root, context, options, emitted)
   await workspaceDependencies(manifest, context, root)
-  for (const field of ['scripts', 'devDependencies', 'workspaces', 'packageManager', '$schema', 'files']) {
+  for (const field of ['scripts', 'devDependencies', 'workspaces', '$schema', 'files']) {
     delete manifest[field]
+  }
+
+  if (options.removePackageManager === true) {
+    delete manifest.packageManager
   }
 
   if (publishConfig) {
