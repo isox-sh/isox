@@ -10,7 +10,7 @@ static files from an [Isox workspace](/docs/getting-started).
 ## Scaffold a template project
 
 ```sh
-npm install --save-dev @isox-sh/react-email@alpha
+npm install --save-dev @isox-sh/react-email
 npx isox init @isox-sh/react-email apps/emails
 npm install
 npx isox serve emails --port=3333
@@ -23,9 +23,10 @@ HTML files to `dist/apps/emails`.
 
 ## Use existing templates
 
-Install `react-email`, `react`, and `react-dom` in the project or workspace.
-For preview with React Email 6, also install `@react-email/ui` at the same
-version as `react-email`. Use the following `project.json` to configure the targets.
+Install `@isox-sh/react-email` at the workspace root. Install
+`react-email`, `react`, and `react-dom` in the project or workspace. For preview
+with React Email 6, also install `@react-email/ui` at the same version as
+`react-email`. Add the `serve` and `export` targets below to your `project.json`.
 
 ```json
 {

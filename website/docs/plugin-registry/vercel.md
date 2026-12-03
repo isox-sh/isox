@@ -10,7 +10,7 @@ Use `@isox-sh/vercel` to run `vercel build` and deploy the resulting
 ## Add build and deploy targets
 
 ```sh
-npm install --save-dev @isox-sh/vercel@alpha vercel
+npm install --save-dev @isox-sh/vercel vercel
 npx isox add @isox-sh/vercel web
 ```
 
@@ -34,8 +34,8 @@ refresh a linked project.
 
 ## Use an Isox build target
 
-If Vercel should run a separate Isox build during `vercel-build`, set
-`buildTarget`. This example configures the generated target to build a Vite app.
+Set `buildTarget` on the generated `vercel-build` target to let Vercel run
+an Isox build. This example calls the existing `web:build` target for a Vite app.
 
 ```json
 {
@@ -52,8 +52,8 @@ If Vercel should run a separate Isox build during `vercel-build`, set
 ```
 
 `buildTarget` accepts `target`, `project:target`, or
-`project:target:configuration`. If the build target defines the selected
-Isox configuration, it inherits that configuration by default. The executor
+`project:target:configuration`. Without an explicit configuration in `buildTarget`, the application build
+uses the Vercel target’s selected configuration when the build defines it. The executor
 uses the build target's `outputPath` if you omit the override. Paths are
 workspace-relative.
 

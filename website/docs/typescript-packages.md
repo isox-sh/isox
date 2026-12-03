@@ -70,7 +70,15 @@ declaration-map paths follow.
 
 `generateExportsField` adds a root export when the package has a `main`
 entry. To expose additional modules, set `additionalEntryPoints` alongside it.
-This example exposes `src/feature.ts` as an importable subpath.
+Create `packages/shared/src/feature.ts` in the library from the example above.
+
+```ts
+export const feature = true
+```
+
+Then merge this field into the build target’s `options` and run
+`npx isox build shared` again. The package exports the emitted `feature.js`
+and `feature.d.ts` at `@example/shared/feature`.
 
 ```json
 {

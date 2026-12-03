@@ -11,7 +11,7 @@ Use these helpers to report progress and update configuration without discarding
 Add `@isox-sh/plugin` as a dependency of the package that implements your executor.
 
 ```sh
-npm install @isox-sh/plugin@alpha
+npm install @isox-sh/plugin
 ```
 
 Use the SDK version released with your Isox CLI. The package exports helpers

@@ -12,7 +12,7 @@ and sign in to your backend.
 ## Scaffold an infrastructure project
 
 ```sh
-npm install --save-dev @isox-sh/pulumi@alpha
+npm install --save-dev @isox-sh/pulumi
 npx isox init @isox-sh/pulumi infrastructure --provider=aws
 ```
 

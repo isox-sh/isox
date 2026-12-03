@@ -10,7 +10,7 @@ Reusable end-to-end workspaces for testing Isox plugins. Requires Node.js 24 or
 The Isox CLI and core are included as dependencies.
 
 ```sh
-npm install --save-dev @isox-sh/e2e@alpha
+npm install --save-dev @isox-sh/e2e
 ```
 
 ## Usage

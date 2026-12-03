@@ -20,7 +20,7 @@ repository and Vitest plugin; Vitest 5 excludes Node.js 25.
 Install `@isox-sh/cli` in your workspace before running `npx isox`:
 
 ```sh
-npm install --save-dev @isox-sh/cli@alpha
+npm install --save-dev @isox-sh/cli
 npx isox --help
 ```
 
@@ -94,10 +94,10 @@ Install executor packages where they resolve from the workspace root. For
 example, `js:tsc` requires `@isox-sh/js`:
 
 ```sh
-npm install --save-dev @isox-sh/js@alpha
+npm install --save-dev @isox-sh/js
 ```
 
-Under pnpm, use `pnpm add -Dw @isox-sh/js@alpha` from the workspace root. Build local
+Under pnpm, use `pnpm add -Dw @isox-sh/js` from the workspace root. Build local
 plugins before using them and verify that `executors.json` points to compiled
 JavaScript. The [plugin layout guide](/docs/plugin-packaging#plugin-layout) shows the
 manifest structure.

@@ -11,7 +11,7 @@ Use `@isox-sh/gcp-functions` to develop Gen 2 Node.js functions in an
 ## Scaffold and run a function
 
 ```sh
-npm install --save-dev @isox-sh/gcp-functions@alpha @isox-sh/js@alpha
+npm install --save-dev @isox-sh/gcp-functions @isox-sh/js
 npx isox init @isox-sh/gcp-functions apps/hello --project=my-gcp-project --region=us-central1
 npm install --prefix apps/hello
 npx isox serve hello
@@ -43,19 +43,26 @@ invocation permissions.
 
 ## Configure an existing function
 
-Add a deploy target to its `project.json`. This example runs the existing
-`build` target and deploys a Pub/Sub function with `handleMessage` as its entry point.
+Merge the `deploy` entry below into the existing `targets` in your `project.json`.
+It runs the `build` target and deploys a Pub/Sub function with `handleMessage`
+as its entry point.
 
 ```json
 {
-  "executor": "@isox-sh/gcp-functions:deploy",
-  "dependsOn": ["build"],
-  "options": {
-    "project": "my-gcp-project",
-    "region": "us-central1",
-    "entryPoint": "handleMessage",
-    "trigger": "topic",
-    "triggerValue": "incoming-messages"
+  "targets": {
+    "deploy": {
+      "executor": "@isox-sh/gcp-functions:deploy",
+      "dependsOn": [
+        "build"
+      ],
+      "options": {
+        "project": "my-gcp-project",
+        "region": "us-central1",
+        "entryPoint": "handleMessage",
+        "trigger": "topic",
+        "triggerValue": "incoming-messages"
+      }
+    }
   }
 }
 ```

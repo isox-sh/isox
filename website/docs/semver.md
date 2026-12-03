@@ -12,7 +12,7 @@ Requires Node.js 24 or 26+ and a Git repository. Install the plugin at the
 workspace root, then add its target to a project with a versioned `package.json`:
 
 ```sh
-npm install --save-dev @isox-sh/semver@alpha
+npm install --save-dev @isox-sh/semver
 isox add @isox-sh/semver my-package
 ```
 

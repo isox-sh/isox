@@ -9,7 +9,7 @@ The adapter is provided by the separate `@isox-sh/nx` plugin. Requires Node.js 2
 Install it in the workspace alongside your retained Nx executor packages:
 
 ```sh
-npm install --save-dev @isox-sh/nx@alpha
+npm install --save-dev @isox-sh/nx
 ```
 
 When `nx.json` exists, `isox init` configures Nx selection and adds the plugin to

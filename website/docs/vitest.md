@@ -18,7 +18,7 @@ do not expose the plugin's dependencies to project imports. A direct Vite
 dependency is not needed to run tests.
 
 ```sh
-npm install --save-dev @isox-sh/vitest@alpha vitest
+npm install --save-dev @isox-sh/vitest vitest
 ```
 
 ## Add to an existing project

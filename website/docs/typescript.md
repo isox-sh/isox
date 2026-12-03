@@ -14,7 +14,7 @@ Node.js 24+.
 Install the plugin in your workspace:
 
 ```sh
-npm install --save-dev @isox-sh/js@alpha @isox-sh/eslint@alpha
+npm install --save-dev @isox-sh/js @isox-sh/eslint
 ```
 
 The plugin includes its compiler. A separate TypeScript installation is only
@@ -22,17 +22,16 @@ needed for your own `tsc` invocations or other tools that import TypeScript.
 
 ## Usage
 
-Create a project inside an existing Isox workspace:
+Create a project inside an existing Isox workspace.
 
 ```sh
 isox init @isox-sh/js packages/test --import-path=@org/test
 isox build test
 ```
 
-The initializer creates `project.json` with a build target, an ESLint lint target
-by default, and a `$schema`
-reference (local when core is installed directly, otherwise a versioned unpkg URL),
-`tsconfig.build.json` for compilation, and `src/index.ts` in the project.
+The initializer creates `src/index.ts`, `tsconfig.build.json`, and a
+`project.json` with a build target. The `$schema` in `project.json` points
+to an installed copy of core when available or to a versioned unpkg URL.
 The linter defaults to `--linter=eslint`, which adds a `lint` target using
 `eslint:lint` through [the ESLint add generator](/docs/eslint). It creates a root
 flat config when missing and declares the required dev dependencies. Run your

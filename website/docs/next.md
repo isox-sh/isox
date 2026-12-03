@@ -8,11 +8,14 @@ From the root of your [Isox workspace](/docs/getting-started), install the
 plugin, initialize an application, then start its development server.
 
 ```sh
-pnpm add -Dw @isox-sh/next@alpha
+pnpm add -Dw @isox-sh/next
 pnpm exec isox init @isox-sh/next apps/web
 pnpm install
 pnpm exec isox serve web --port=4200
 ```
+
+Keep `-w` when installing at a pnpm workspace root. In a standalone pnpm
+project, use `pnpm add -D` instead.
 
 The initializer creates a JavaScript App Router project and adds Next.js, React,
 and React DOM to the workspace root's dependencies. It adds a `build` target

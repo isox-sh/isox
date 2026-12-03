@@ -17,7 +17,7 @@ Use an existing Isox workspace with Node.js 24 or 26+. If you need a new one:
 mkdir plugin-demo
 cd plugin-demo
 npm init -y
-npm install --save-dev @isox-sh/cli@alpha
+npm install --save-dev @isox-sh/cli
 npx isox init
 ```
 

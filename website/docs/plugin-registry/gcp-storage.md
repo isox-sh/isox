@@ -10,23 +10,27 @@ to an existing Cloud Storage bucket. Install and authenticate the
 the plugin at the root of your [Isox workspace](/docs/getting-started).
 
 ```sh
-npm install --save-dev @isox-sh/gcp-storage@alpha
+npm install --save-dev @isox-sh/gcp-storage
 ```
 
 ## Upload a build
 
-Add an upload target to your project's `project.json`. In this example, the
-existing `build` target writes the site to `dist/apps/site`.
+Merge the `upload` entry below into the existing `targets` in your `project.json`.
+The `build` target in this example writes the site to `dist/apps/site`.
 
 ```json
 {
-  "upload": {
-    "executor": "@isox-sh/gcp-storage:upload",
-    "dependsOn": ["build"],
-    "options": {
-      "bucket": "example-site-assets",
-      "directory": "dist/apps/site",
-      "gzip": true
+  "targets": {
+    "upload": {
+      "executor": "@isox-sh/gcp-storage:upload",
+      "dependsOn": [
+        "build"
+      ],
+      "options": {
+        "bucket": "example-site-assets",
+        "directory": "dist/apps/site",
+        "gzip": true
+      }
     }
   }
 }
@@ -52,7 +56,7 @@ resolve from the workspace root unless they are absolute.
 ```
 
 With `gzip: true`, `gcloud` compresses matching files in transit. By default
-the extensions are `js,css,html`. Cloud Storage stores the objects uncompressed.
+the extensions are `js`, `css`, and `html`. Cloud Storage stores the objects uncompressed.
 
 See the [package README](https://github.com/isox-sh/plugins/tree/main/packages/gcp-storage)
 and the [gcloud storage rsync reference](https://docs.cloud.google.com/sdk/gcloud/reference/storage/rsync).

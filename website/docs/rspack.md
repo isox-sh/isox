@@ -8,12 +8,15 @@ From the root of your [Isox workspace](/docs/getting-started), install the
 plugin and initialize a project, then build or serve it.
 
 ```sh
-pnpm add -Dw @isox-sh/rspack@alpha
+pnpm add -Dw @isox-sh/rspack
 pnpm exec isox init @isox-sh/rspack apps/web
 pnpm install
 pnpm exec isox build web
 pnpm exec isox serve web --port=4200
 ```
+
+Keep `-w` when installing at a pnpm workspace root. In a standalone pnpm
+project, use `pnpm add -D` instead.
 
 The initializer creates `apps/web/src/index.js`, `apps/web/rspack.config.mjs`,
 and a `project.json` named `web` with the following targets. Choose a new
@@ -39,7 +42,7 @@ when it exists. To create a library without linting, install the JS plugin at
 the pnpm workspace root and initialize the library with its import alias.
 
 ```sh
-pnpm add -Dw @isox-sh/js@alpha
+pnpm add -Dw @isox-sh/js
 pnpm exec isox init @isox-sh/js libs/shared --import-path=@demo/shared --linter=none
 ```
 

@@ -9,13 +9,16 @@ For an existing Isox project named `web` with a Playwright suite, run the add
 generator, then install the test dependencies and the browsers your suite uses.
 
 ```sh
-pnpm add -Dw @isox-sh/playwright@alpha
+pnpm add -Dw @isox-sh/playwright
 pnpm exec isox add @isox-sh/playwright web
 pnpm install
 pnpm exec playwright install chromium
 pnpm exec isox e2e web
 pnpm exec isox plan --all --target=e2e --max-jobs=3
 ```
+
+Keep `-w` when installing at a pnpm workspace root. In a standalone pnpm
+project, use `pnpm add -D` instead.
 
 The generator declares `@playwright/test` in the workspace's dev dependencies
 and adds an `e2e` target with executor `playwright:test`. Install the browsers

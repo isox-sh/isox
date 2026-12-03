@@ -22,13 +22,12 @@ Isox. Include only the capabilities you need.
 
 ## Build, test, and share
 
-1. **Get a working example:** follow [your first plugin](/docs/plugin-quickstart).
-2. **Organize the package:** declare registries and ship compiled files with [layout and packaging](/docs/plugin-packaging).
-3. **Test what users install:** run the built package through the CLI with [plugin testing](/docs/plugin-testing).
+1. Follow [your first plugin](/docs/plugin-quickstart) to build a working executor.
+2. [Package the plugin](/docs/plugin-packaging) with its registries and compiled files.
+3. [Test the installed package](/docs/plugin-testing) through the Isox CLI.
+4. [Submit the package to the Plugin Registry](/docs/submit-plugin) once it is published.
 
 Use [plugin helpers](/docs/plugin-helpers) for logging and configuration edits,
 and the [Core API](/docs/core-api) for workspace discovery and execution.
 
-Looking to use an existing plugin? The **Guides** tab covers
-[TypeScript](/docs/typescript), [ESLint](/docs/eslint), [Vitest](/docs/vitest), and
-[releases](/docs/semver).
+Find existing integrations in the [Plugin Registry](/docs/plugin-registry).
