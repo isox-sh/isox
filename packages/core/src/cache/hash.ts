@@ -1,7 +1,7 @@
 import { endianness, release } from 'node:os'
 import { isAbsolute, join, posix, relative, resolve } from 'node:path'
 
-import { minimatch } from 'minimatch'
+import { Minimatch } from 'minimatch'
 
 import { resolveCommandOptions } from '../executor/configuration'
 import { resolveWorkspaceDependencies } from '../workspace/dependencies'
@@ -15,6 +15,11 @@ import type { ExecutorConfiguration, TaskInput } from '../workspace/configuratio
 
 const reserved = new Set(['node_modules', '.git', '.isox'])
 const lockfiles = ['pnpm-lock.yaml', 'package-lock.json', 'npm-shrinkwrap.json', 'yarn.lock', 'bun.lock', 'bun.lockb']
+const globOptions = {
+  dot: true,
+  nonegate: true,
+  nocomment: true
+}
 
 export function expandPath(pattern: string, projectRoot: string, projectName: string): string {
   const expanded = pattern.replaceAll('{projectName}', () => projectName).replaceAll('{projectRoot}', () => slash(projectRoot)).replaceAll('{workspaceRoot}/', '').replaceAll('{workspaceRoot}', '.')
@@ -81,21 +86,23 @@ export function createInputMatcher(projectRoot: string, inputs: TaskInput[], out
   const patterns = inputs.filter((input): input is string => typeof input === 'string')
   const positive = patterns.filter(pattern => !pattern.startsWith('!')).map(pattern => expandPath(pattern, projectRoot, projectName))
   const negative = patterns.filter(pattern => pattern.startsWith('!')).map(pattern => expandPath(pattern.slice(1), projectRoot, projectName))
+  const globs = new Map([...positive, ...negative].map(pattern => [pattern, new Minimatch(pattern, globOptions)]))
+
   // Only literal paths and explicit subtree globs can safely prune a directory.
   const subtrees = negative.filter(pattern => !/[*?[\]{}()!]/.test(pattern) || pattern.endsWith('/**'))
-  const matches = (path: string, pattern: string) => minimatch(path, pattern, {
-    dot: true,
-    nonegate: true,
-    nocomment: true
-  }) || pattern === '.' || path === pattern || path.startsWith(`${pattern}/`)
+  const matches = (path: string, pattern: string) => pattern === '.' || path === pattern
+    || path.startsWith(`${pattern}/`) || globs.get(pattern)!.match(path)
+
   const excludedTree = (path: string): boolean => path.split('/').some(part => reserved.has(part.toLowerCase()))
     || outputs.some(output => path === output || path.startsWith(`${output}/`))
     || subtrees.some(pattern => matches(path, pattern))
+
   const excluded = (path: string): boolean => excludedTree(path)
     || negative.some(pattern => matches(path, pattern))
 
   return {
     positive,
+    globs,
     excluded,
     excludedTree,
     selected: (path: string) => positive.some(pattern => matches(path, pattern)),
@@ -106,7 +113,7 @@ export function createInputMatcher(projectRoot: string, inputs: TaskInput[], out
 
 async function fileInputs(root: string, projectRoot: string, inputs: TaskInput[], outputs: string[], projectName = ''): Promise<unknown> {
   const patterns = inputs.filter((input): input is string => typeof input === 'string')
-  const { positive, excludedTree: excludes, matches: selects } = createInputMatcher(projectRoot, inputs, outputs, projectName)
+  const { positive, globs, excludedTree: excludes, matches: selects } = createInputMatcher(projectRoot, inputs, outputs, projectName)
   const excluded = (path: string) => excludes(slash(relative(root, path)))
   const selected = (path: string) => selects(slash(relative(root, path)))
   const files = new Map()
@@ -123,7 +130,19 @@ async function fileInputs(root: string, projectRoot: string, inputs: TaskInput[]
 
     await noSymlinks(root, base)
 
-    for (const entry of await snapshot(base, excluded, selected)) {
+    // Match directory prefixes after expanding braces. The final component is a
+    // file name unless it is a globstar, which can match directories at any depth.
+    const parents = wildcard < 0 ? [] : globs.get(pattern)!.globSet.map(expanded => new Minimatch(
+      posix.basename(expanded) === '**' ? expanded : posix.dirname(expanded),
+      globOptions,
+    ))
+    const literal = resolve(root, pattern)
+    const descend = wildcard >= 0
+      ? (path: string) => inside(literal, path) || inside(path, literal)
+        || parents.some(parent => parent.match(slash(relative(root, path)), true))
+      : undefined
+
+    for (const entry of await snapshot(base, excluded, selected, descend)) {
       if (entry.kind !== 'file') {
         continue
       }

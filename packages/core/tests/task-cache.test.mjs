@@ -111,6 +111,63 @@ async function fixture(t, source = executor) {
   }
 }
 
+function forbidSnapshotAccess(method, excludedPath) {
+  const fs = require('node:fs/promises')
+  const original = fs[method]
+
+  return vi.spyOn(fs, method).mockImplementation((path, ...args) => {
+    if (path === excludedPath && new Error().stack?.includes(join('cache', 'files.js'))) {
+      throw new Error(`Task input snapshot unexpectedly called ${method} on ${path}`)
+    }
+
+    return original(path, ...args)
+  })
+}
+
+test('a single-level workspace glob leaves unrelated directories unscanned', async t => {
+  const f = await fixture(t)
+  f.command.inputs = ['{workspaceRoot}/eslint.config.*']
+  await f.write('eslint.config.mjs', 'first')
+  await f.write('unrelated/eslint.config.mjs', 'ignored')
+  const readDirectory = forbidSnapshotAccess('readdir', join(f.root, 'unrelated'))
+
+  try {
+    const before = await f.hash()
+
+    assert.ok(before)
+    await f.write('eslint.config.mjs', 'changed')
+    assert.notEqual(await f.hash(), before)
+  } finally {
+    readDirectory.mockRestore()
+  }
+})
+
+test('nested globs walk only viable directories and skip nonmatching files', async t => {
+  const f = await fixture(t)
+  f.command.inputs = ['{projectRoot}/src/{generated/**,template/schema}/*.ts']
+  await f.write('apps/demo/src/generated/deep/input.ts', 'first')
+  await f.write('apps/demo/src/generated/deep/notes.md', 'ignored')
+  await f.write('apps/demo/src/template/schema/input.ts', 'first')
+  await f.write('apps/demo/src/template/unrelated/input.ts', 'ignored')
+  const readdir = forbidSnapshotAccess('readdir', join(f.root, 'apps/demo/src/template/unrelated'))
+  const lstat = forbidSnapshotAccess('lstat', join(f.root, 'apps/demo/src/generated/deep/notes.md'))
+
+  try {
+    const before = await f.hash()
+
+    assert.ok(before)
+    await f.write('apps/demo/src/generated/deep/input.ts', 'changed')
+    const changed = await f.hash()
+
+    assert.notEqual(changed, before)
+    await f.write('apps/demo/src/template/schema/input.ts', 'changed')
+    assert.notEqual(await f.hash(), changed)
+  } finally {
+    readdir.mockRestore()
+    lstat.mockRestore()
+  }
+})
+
 test('native caching is opt-in and validates declarations', () => {
   const build = { executor: 'core:run-command' }
 
