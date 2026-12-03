@@ -5,6 +5,8 @@ import { defineExecutor, runPackageBin } from '@isox-sh/plugin'
 export interface VitestOptions {
   /** Optional Vitest config path, relative to the workspace root. */
   configFile?: string
+  /** Vitest path filters, absolute or relative to the project root. */
+  runTestsByPath?: string | string[]
 }
 
 export default defineExecutor<VitestOptions>({
@@ -15,6 +17,11 @@ export default defineExecutor<VitestOptions>({
     if (options.configFile !== undefined) {
       args.push('--config', resolve(context.workspaceRoot, options.configFile))
     }
+
+    const paths = [options.runTestsByPath ?? []].flat()
+
+    // Keep filenames starting with a dash from becoming CLI flags.
+    args.push(...paths.map(path => path.startsWith('-') ? resolve(context.projectRoot, path) : path))
 
     context.logger.debug(`Running Vitest in ${context.projectRoot}`)
 

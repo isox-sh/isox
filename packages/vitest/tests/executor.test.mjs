@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
@@ -79,6 +79,29 @@ test('runs only the selected project once and prefers the executor over the Vite
   assert.match(result.stdout, /Successfully completed vitest:test/)
 })
 
+test('passes one or more path filters to Vitest', async t => {
+  const { projectRoot, write, run } = await fixture(t)
+
+  await write('apps/demo project/tests/unselected.test.mjs', "throw new Error('must apply path filters')")
+  await write('apps/demo project/tests/second file.test.mjs', "import { test } from 'vitest'\ntest('second file', () => {})")
+  const single = run('--run-tests-by-path=tests/example.test')
+
+  assert.equal(single.status, 0, single.stderr + single.stdout)
+  assert.match(single.stdout, /1 passed/)
+
+  const selected = run('--options', JSON.stringify({
+    runTestsByPath: ['tests/example.test.mjs', join(await realpath(projectRoot), 'tests/second file.test.mjs')],
+  }))
+
+  assert.equal(selected.status, 0, selected.stderr + selected.stdout)
+  assert.match(selected.stdout, /2 passed/)
+
+  const missing = run('--run-tests-by-path=tests/missing.test.mjs')
+
+  assert.equal(missing.status, 1, missing.stderr + missing.stdout)
+  assert.match(missing.stderr + missing.stdout, /No test files found/)
+})
+
 test('propagates failing tests and empty suites as CLI failures', async t => {
   const { projectRoot, write, run } = await fixture(t)
 
@@ -114,6 +137,12 @@ test('supports scoped executors and configuration overrides with workspace-relat
 
   assert.equal(configured.status, 0, configured.stderr)
   assert.match(configured.stdout, /1 passed/)
+
+  const excluded = run('--config=ci', '--run-tests-by-path=tests/excluded.test.mjs')
+
+  assert.equal(excluded.status, 1, excluded.stderr + excluded.stdout)
+  assert.match(excluded.stderr + excluded.stdout, /No test files found/)
+
   const missing = run()
 
   assert.equal(missing.status, 1, missing.stderr)

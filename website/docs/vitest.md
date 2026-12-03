@@ -101,7 +101,18 @@ isox test web --config-file=apps/web/vitest.integration.config.mjs
 ```
 
 `--config-file` selects the Vitest file; Isox's `--config` selects a named target
-configuration. The executor supports only `configFile` and always runs tests once.
+configuration. The executor always runs tests once.
 Flags such as `--watch` and `--coverage` are not forwarded to the Vitest CLI.
 Configure coverage in the Vitest file, or use a [shell target](/docs/shell-commands)
 when you need a different Vitest invocation.
+
+## Run specific test files
+
+Use `runTestsByPath` to pass one or more path filters to `vitest run`. Paths can
+be absolute or relative to the project root. Vitest matches test files by path
+substring within the selected configuration.
+
+```sh
+isox test web --run-tests-by-path=tests/example.test.mjs
+isox test web --options '{"runTestsByPath":["tests/first.test.mjs","tests/second.test.mjs"]}'
+```
