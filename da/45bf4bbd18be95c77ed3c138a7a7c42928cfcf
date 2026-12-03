@@ -1,0 +1,344 @@
+packages/pulumi/src/executors/up/up.executor.ts
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-26
+packages/gcp-functions/tsconfig.build.json
+  s_b7281c1c374e4b::t_229a936dacc727 1-11
+packages/gcp-functions/generators.json
+  s_b7281c1c374e4b::t_229a936dacc727 1-9
+packages/gcp-functions/src/migrations/use-functions-build.ts
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-54
+packages/vercel/package.json
+  s_b7281c1c374e4b::t_229a936dacc727 1-28
+packages/gcp-storage/executors.json
+  s_b7281c1c374e4b::t_229a936dacc727 1-9
+pnpm-workspace.yaml
+  s_b7281c1c374e4b::t_57907ea7277754 5-7,11-12
+packages/react-email/tsconfig.build.json
+  s_b7281c1c374e4b::t_229a936dacc727 1-11
+packages/js/src/executors/tsc/tsc.executor.ts
+  s_b7281c1c374e4b::t_92b3b9a76d288f 1,21,59,206
+packages/js/src/executors/tsc/tsc.schema.json
+  s_b7281c1c374e4b::t_92b3b9a76d288f 71
+packages/pulumi/generators.json
+  s_b7281c1c374e4b::t_229a936dacc727 1-9
+packages/pulumi/src/gcp/resources/dns.resource.ts
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-180
+packages/gcp-cloud-run/src/executors/deployment.ts
+  s_b7281c1c374e4b::t_85dfc4d52c236f 16-19,32
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-15,20-31,33-148
+website/docs/plugin-registry/vercel.md
+  s_b7281c1c374e4b::t_a7985e86e843d4 13
+  s_b7281c1c374e4b::t_eb08b4f9bdfeef 60
+packages/gcp-cloud-run/migrations.json
+  s_b7281c1c374e4b::t_229a936dacc727 1-9
+packages/gcp-cloud-run/src/executors/deploy/deploy.executor.ts
+  s_b7281c1c374e4b::t_85dfc4d52c236f 12-15,30
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-11,16-29,31-90
+packages/js/src/executors/tsc/files.ts
+  s_b7281c1c374e4b::t_92b3b9a76d288f 2,124-168
+  s_b7281c1c374e4b::t_068bd559276ebe 169-170
+website/docs/plugin-registry/gcp-storage.md
+  s_b7281c1c374e4b::t_eb08b4f9bdfeef 61
+  s_b7281c1c374e4b::t_a7985e86e843d4 13
+packages/js/package.json
+  s_b7281c1c374e4b::t_92b3b9a76d288f 30-32
+packages/pulumi/src/executors/preview/preview.executor.ts
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-22
+packages/gcp-storage/README.md
+  s_b7281c1c374e4b::t_a7985e86e843d4 1-40
+packages/pulumi/project.json
+  s_b7281c1c374e4b::t_229a936dacc727 1-10,15-19,25-31
+  s_b7281c1c374e4b::t_eb08b4f9bdfeef 11-14,20-24
+tests/packages.test.mjs
+  s_b7281c1c374e4b::t_afa9fdce74ab70 20-23,44-58
+  s_b7281c1c374e4b::t_f43ecfd8838ba1 59
+packages/vercel/src/generators/add.ts
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-55
+packages/react-email/README.md
+  s_b7281c1c374e4b::t_a7985e86e843d4 1-47
+packages/pulumi/executors.json
+  s_b7281c1c374e4b::t_229a936dacc727 1-29
+packages/gcp-storage/package.json
+  s_b7281c1c374e4b::t_229a936dacc727 1-28
+packages/pulumi/src/gcp/resources/queue.resource.ts
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-64
+packages/gcp-functions/README.md
+  s_b7281c1c374e4b::t_a7985e86e843d4 7
+  s_b7281c1c374e4b::t_b6c0811ba31031 1-6,8-116
+packages/pulumi/src/executors/config/config.executor.ts
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-32
+packages/react-email/project.json
+  s_b7281c1c374e4b::t_eb08b4f9bdfeef 11-14,20-24
+  s_b7281c1c374e4b::t_229a936dacc727 1-10,15-19,25-31
+packages/pulumi/src/gcp/resources/load-balancer.resource.ts
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-10,16-23,25-81,83-236
+  s_b7281c1c374e4b::t_85dfc4d52c236f 11-15,24,82
+packages/pulumi/src/generators/init.ts
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-59
+packages/js/src/executors/tsc/runtime-package/with-runtime-package.ts
+  s_b7281c1c374e4b::t_92b3b9a76d288f 1,7-8,76,87-91,93,144-145,152
+  s_b7281c1c374e4b::t_5f9001ef93fca0 72
+  s_b7281c1c374e4b::t_f487d8e6a72939 94-114,116-119,121-129,132-136,139-141,143
+tsconfig.base.json
+  s_b7281c1c374e4b::t_57907ea7277754 21-23,31-33,38
+packages/pulumi/src/executors/pulumi.ts
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-29
+packages/vercel/README.md
+  s_b7281c1c374e4b::t_a7985e86e843d4 1-77
+packages/gcp-cloud-run/generators.json
+  s_b7281c1c374e4b::t_229a936dacc727 1-9
+packages/react-email/src/executors/export/export.executor.ts
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-59
+packages/gcp-storage/project.json
+  s_b7281c1c374e4b::t_eb08b4f9bdfeef 11-14,20-24
+  s_b7281c1c374e4b::t_229a936dacc727 1-10,15-19,25-31
+packages/js/src/executors/tsc/runtime-package/rewrite-imports.ts
+  s_b7281c1c374e4b::t_5f9001ef93fca0 46,58,104
+  s_b7281c1c374e4b::t_92b3b9a76d288f 56-57,59-60
+packages/react-email/generators.json
+  s_b7281c1c374e4b::t_229a936dacc727 1-8
+website/docs/plugin-registry/pulumi.md
+  s_b7281c1c374e4b::t_eb08b4f9bdfeef 60
+  s_b7281c1c374e4b::t_a7985e86e843d4 15
+website/docs/plugin-registry/gcp-functions.md
+  s_b7281c1c374e4b::t_eb08b4f9bdfeef 100
+  s_b7281c1c374e4b::t_a7985e86e843d4 14
+packages/gcp-cloud-run/tsconfig.build.json
+  s_b7281c1c374e4b::t_229a936dacc727 1-11
+packages/pulumi/src/executors/refresh/refresh.executor.ts
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-23
+packages/gcp-cloud-run/src/migrations/use-cloud-run-targets.ts
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-60
+packages/gcp-functions/migrations.json
+  s_b7281c1c374e4b::t_229a936dacc727 1-9
+packages/gcp-storage/src/executors/upload/upload.executor.ts
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-13,20-52,54-88
+  s_b7281c1c374e4b::t_85dfc4d52c236f 14-19,53
+packages/gcp-functions/package.json
+  s_b7281c1c374e4b::t_229a936dacc727 1-29
+.gitignore
+  s_b7281c1c374e4b::t_050365a3a36c66 8
+LICENSE
+  s_b7281c1c374e4b::t_b6c0811ba31031 4
+packages/pulumi/package.json
+  s_b7281c1c374e4b::t_229a936dacc727 1-53
+packages/pulumi/src/gcp/resources/iam-binding.resource.ts
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-49
+packages/gcp-cloud-run/project.json
+  s_b7281c1c374e4b::t_229a936dacc727 1-10,15-19,25-31
+  s_b7281c1c374e4b::t_eb08b4f9bdfeef 11-14,20-24
+packages/react-email/package.json
+  s_b7281c1c374e4b::t_229a936dacc727 1-40
+packages/gcp-functions/src/generators/init.ts
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-137
+packages/pulumi/tsconfig.build.json
+  s_b7281c1c374e4b::t_229a936dacc727 1-11
+packages/gcp-cloud-run/src/generators/init.ts
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-137
+packages/gcp-functions/executors.json
+  s_b7281c1c374e4b::t_229a936dacc727 1-19
+packages/pulumi/src/gcp/resources/pub-sub-topic.resource.ts
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-63
+packages/gcp-cloud-run/src/executors/flags.ts
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-67
+website/docs/plugin-registry/gcp-cloud-run.md
+  s_b7281c1c374e4b::t_eb08b4f9bdfeef 118
+  s_b7281c1c374e4b::t_a7985e86e843d4 15
+packages/js/tests/standalone-build.test.mjs
+  s_b7281c1c374e4b::t_5f9001ef93fca0 193-195,198-200,203-204,207-212,216-237,239-241,243-245,247-249,251
+  s_b7281c1c374e4b::t_92b3b9a76d288f 16,18
+  s_b7281c1c374e4b::t_978eef2a0a4963 13-14,196-197,201-202,205-206,213-214,238,242,246,250
+  s_b7281c1c374e4b::t_fa2eec993aca3b 215
+packages/vercel/project.json
+  s_b7281c1c374e4b::t_eb08b4f9bdfeef 11-14,20-24
+  s_b7281c1c374e4b::t_229a936dacc727 1-10,15-19,25-31
+packages/pulumi/src/executors/import/import.executor.ts
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-27
+packages/gcp-functions/project.json
+  s_b7281c1c374e4b::t_eb08b4f9bdfeef 11-14,20-24
+  s_b7281c1c374e4b::t_229a936dacc727 1-10,15-19,25-31
+packages/gcp-cloud-run/README.md
+  s_b7281c1c374e4b::t_a7985e86e843d4 1-143
+packages/vercel/generators.json
+  s_b7281c1c374e4b::t_229a936dacc727 1-9
+website/docs/plugin-registry/react-email.md
+  s_b7281c1c374e4b::t_a7985e86e843d4 13
+  s_b7281c1c374e4b::t_eb08b4f9bdfeef 53
+package.json
+  s_b7281c1c374e4b::t_229a936dacc727 27-29,35-36,38
+  s_b7281c1c374e4b::t_afa9fdce74ab70 40-41
+packages/js/src/executors/tsc/runtime-package/compiler-config.ts
+  s_b7281c1c374e4b::t_9da54eff296901 8
+  s_b7281c1c374e4b::t_92b3b9a76d288f 5-7,9-27
+packages/gcp-storage/tsconfig.build.json
+  s_b7281c1c374e4b::t_229a936dacc727 1-11
+packages/gcp-cloud-run/executors.json
+  s_b7281c1c374e4b::t_229a936dacc727 1-22
+packages/pulumi/src/gcp/resources/iam-custom-role.resource.ts
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-41
+website/docs/repository-releases.md
+  s_b7281c1c374e4b::t_57907ea7277754 67-71
+website/approved-community-plugins.json
+  s_b7281c1c374e4b::t_229a936dacc727 93,101,109,117,125,133
+eslint.config.mjs
+  s_b7281c1c374e4b::t_050365a3a36c66 9
+packages/pulumi/src/gcp/resources/backend-service-backend.resource.ts
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-67
+packages/pulumi/src/gcp/resources/service-account.resource.ts
+  s_b7281c1c374e4b::t_85dfc4d52c236f 11-15,74
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-10,16-73,75-113
+packages/pulumi/src/gcp/resources/iam-member.resource.ts
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-39
+scripts/bootstrap.cjs
+  s_b7281c1c374e4b::t_57907ea7277754 9-12
+packages/vercel/tsconfig.build.json
+  s_b7281c1c374e4b::t_229a936dacc727 1-11
+packages/pulumi/README.md
+  s_b7281c1c374e4b::t_a7985e86e843d4 1-109
+packages/vercel/executors.json
+  s_b7281c1c374e4b::t_229a936dacc727 1-14
+packages/react-email/executors.json
+  s_b7281c1c374e4b::t_229a936dacc727 1-14
+packages/gcp-functions/src/executors/deploy/deploy.executor.ts
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-173
+website/snippets/plugin-registry-data.mdx
+  s_b7281c1c374e4b::t_229a936dacc727 93,101,109,117,125,133
+website/docs/migrations.md
+  s_b7281c1c374e4b::t_afa9fdce74ab70 63-88
+website/docs/typescript-builds.md
+  s_b7281c1c374e4b::t_92b3b9a76d288f 99-102
+packages/react-email/src/generators/init.ts
+  s_b7281c1c374e4b::t_85dfc4d52c236f 8-19,56,84
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-7,20-55,57-83,85-145
+packages/pulumi/src/gcp/resources/bucket.resource.ts
+  s_b7281c1c374e4b::t_c95ebdc71c753e 1-90
+packages/gcp-cloud-run/package.json
+  s_b7281c1c374e4b::t_229a936dacc727 1-29
+packages/gcp-cloud-run/src/executors/build/build.executor.ts
+  s_b7281c1c374e4b::t_942f48cd9f13f4 1-14
+packages/gcp-cloud-run/src/executors/deploy-job/deploy-job.executor.ts
+  s_b7281c1c374e4b::t_19398a9b6bbf37 1-69
+packages/gcp-cloud-run/src/executors/deploy-job/deploy-job.schema.json
+  s_b7281c1c374e4b::t_d0d6ce5a03a4e1 1-196
+packages/gcp-cloud-run/src/executors/deploy/deploy.schema.json
+  s_b7281c1c374e4b::t_d4d359abbc583c 1-428
+packages/gcp-cloud-run/src/executors/deploy/options.ts
+  s_b7281c1c374e4b::t_cec417c76ae8d0 1-28
+packages/gcp-cloud-run/src/executors/options.ts
+  s_b7281c1c374e4b::t_80930bb4d90cec 1-32
+packages/gcp-cloud-run/src/executors/serve/serve.executor.ts
+  s_b7281c1c374e4b::t_377963e88cb573 1
+packages/gcp-cloud-run/src/generators/init.schema.json
+  s_b7281c1c374e4b::t_f222d2e3b400c2 1-24
+packages/gcp-cloud-run/src/index.ts
+  s_b7281c1c374e4b::t_c6db053fddd02b 1-4
+packages/gcp-cloud-run/tsconfig.json
+  s_b7281c1c374e4b::t_710f9726ab20d1 1-11
+packages/gcp-functions/src/executors/build/build.executor.ts
+  s_b7281c1c374e4b::t_a9ff705b861714 1-38
+packages/gcp-functions/src/executors/build/build.schema.json
+  s_b7281c1c374e4b::t_29eec5bd71885e 1-46
+packages/gcp-functions/src/executors/deploy/deploy.schema.json
+  s_b7281c1c374e4b::t_2c261f8834ea4e 1-134
+packages/gcp-functions/src/executors/serve/serve.executor.ts
+  s_b7281c1c374e4b::t_10e1ea77f7c094 1-45
+packages/gcp-functions/src/executors/serve/serve.schema.json
+  s_b7281c1c374e4b::t_f169b74066c1ac 1-16
+packages/gcp-functions/src/function-options.ts
+  s_b7281c1c374e4b::t_52c389dfe491ef 1-36
+packages/gcp-functions/src/generators/init.schema.json
+  s_b7281c1c374e4b::t_b24cb19057e93b 1-13
+packages/gcp-functions/src/index.ts
+  s_b7281c1c374e4b::t_823ef66255f311 1-5
+packages/gcp-functions/tsconfig.json
+  s_b7281c1c374e4b::t_50907b81a02c1a 1-11
+packages/gcp-storage/src/executors/upload/upload.schema.json
+  s_b7281c1c374e4b::t_9130d668641c4a 1-48
+packages/gcp-storage/src/index.ts
+  s_b7281c1c374e4b::t_309e84dbf5449b 1-2
+packages/gcp-storage/tsconfig.json
+  s_b7281c1c374e4b::t_fc004277e4f6d1 1-11
+packages/pulumi/src/executors/config/config.schema.json
+  s_b7281c1c374e4b::t_95bc652c341505 1-39
+packages/pulumi/src/executors/import/import.schema.json
+  s_b7281c1c374e4b::t_e4618ebafb6af3 1-16
+packages/pulumi/src/executors/preview/preview.schema.json
+  s_b7281c1c374e4b::t_1614ef308275e3 1-11
+packages/pulumi/src/executors/refresh/refresh.schema.json
+  s_b7281c1c374e4b::t_f44a7d0f08e810 1-12
+packages/pulumi/src/executors/up/up.schema.json
+  s_b7281c1c374e4b::t_ac55af0c3ae0fb 1-15
+packages/pulumi/src/gcp/api-services.ts
+  s_b7281c1c374e4b::t_4383ed0f7e89d7 1-187
+packages/pulumi/src/gcp/config.ts
+  s_b7281c1c374e4b::t_33bc90c5f72613 1-10
+packages/pulumi/src/gcp/default-service-accounts.ts
+  s_b7281c1c374e4b::t_c6f82638461574 1-4
+packages/pulumi/src/gcp/github.ts
+  s_b7281c1c374e4b::t_87407f8ef76c5f 1-85
+packages/pulumi/src/gcp/iam-permissions.ts
+  s_b7281c1c374e4b::t_f563c76816d644 1-238
+packages/pulumi/src/gcp/iam-roles.ts
+  s_b7281c1c374e4b::t_ba615184a5331e 1-3185
+packages/pulumi/src/gcp/index.ts
+  s_b7281c1c374e4b::t_a96d8699f0b7bd 1-18
+packages/pulumi/src/gcp/naming.ts
+  s_b7281c1c374e4b::t_0a5e723383325b 1-27
+packages/pulumi/src/gcp/regions.ts
+  s_b7281c1c374e4b::t_32e6e709c4e5d7 1-47
+packages/pulumi/src/gcp/resources/base.resource.ts
+  s_b7281c1c374e4b::t_f6a2070697aa55 1-7
+packages/pulumi/src/gcp/resources/secret.resource.ts
+  s_b7281c1c374e4b::t_7a93423f6a7715 1-88
+packages/pulumi/src/generators/init.schema.json
+  s_b7281c1c374e4b::t_0b16bf7d74f458 1-13
+packages/pulumi/src/index.ts
+  s_b7281c1c374e4b::t_af29ff8b1ef0fc 1-10
+packages/pulumi/tsconfig.json
+  s_b7281c1c374e4b::t_fefb2a714f8727 1-11
+packages/react-email/src/executors/export/export.schema.json
+  s_b7281c1c374e4b::t_e91c94cdfdcdb3 1-29
+packages/react-email/src/executors/react-email.ts
+  s_b7281c1c374e4b::t_f3fafe299b8957 1-48
+packages/react-email/src/executors/serve/serve.executor.ts
+  s_b7281c1c374e4b::t_0dda45dd60c5fa 1-29
+packages/react-email/src/executors/serve/serve.schema.json
+  s_b7281c1c374e4b::t_99240a4f96f256 1-20
+packages/react-email/src/index.ts
+  s_b7281c1c374e4b::t_981d76cf548dff 1-4
+packages/vercel/src/executors/build/build.executor.ts
+  s_b7281c1c374e4b::t_127254e0568084 1-36
+packages/vercel/src/executors/build/build.schema.json
+  s_b7281c1c374e4b::t_4a0fa9d13a97fa 1-18
+packages/vercel/src/executors/build/config.ts
+  s_b7281c1c374e4b::t_5d6063f34b67b5 1-91
+packages/vercel/src/executors/deploy/deploy.executor.ts
+  s_b7281c1c374e4b::t_6a44340380cce1 1-27
+packages/vercel/src/executors/deploy/deploy.schema.json
+  s_b7281c1c374e4b::t_2eaee27ccc3373 1-43
+packages/vercel/src/executors/run.ts
+  s_b7281c1c374e4b::t_a8a16113865a33 1-50
+packages/vercel/src/generators/add.schema.json
+  s_b7281c1c374e4b::t_fe31a92ad46d38 1-27
+packages/vercel/src/index.ts
+  s_b7281c1c374e4b::t_ba24dc6352a2e5 1-4
+packages/vercel/tsconfig.json
+  s_b7281c1c374e4b::t_3fdfd2f68be6fd 1-11
+pnpm-lock.yaml
+  s_b7281c1c374e4b::t_5d35cd3f3198f8 167,185-193,209-214,221-223,227-232,259,265,326-334,355-358,384-396,436-438,443,446,512-524,707-710,714-716,727-729,739-742,817-994,1003-1044,1265-1288,1302-1309,1313-1315,1319-1321,1331-1342,1346-1348,1352-1357,1361-1369,1571-1579,1590-1593,1600-1610,1628-1631,1640-1642,1647-1650,1661-1667,1671-1693,1740-1746,1750-1756,1819-1822,1827-1829,1875-1878,1884-1891,1900-1903,1908-1913,1924-1954,1963-1966,1971-1982,1987-1990,1999-2002,2006-2017,2027-2029,2033-2041,2127-2139,2143-2149,2158-2165,2170-2207,2219-2222,2244-2289,2294-2297,2310-2322,2331-2334,2356-2359,2372-2389,2410-2417,2422-2425,2438-2440,2466-2488,2493-2532,2547-2550,2567-2570,2580-2583,2608-2615,2619-2628,2717-2720,2726-2730,2740-2758,2764-2771,2847-2860,2984-2987,2990-2991,3001-3002,3011-3012,3058-3310,3317-3418,3550-3581,3598-3604,3610-3614,3620-3623,3630-3647,3650-3651,3656-3659,3662-3676,3845-3848,3855-3856,3871-3878,3887-3894,3903-3904,3907-3919,3932-3935,3938-3955,3995-3998,4001-4004,4087-4098,4101-4102,4148-4151,4155-4158,4167-4172,4175-4178,4187-4221,4226-4231,4234-4239,4242-4243,4250-4251,4254-4261,4268-4269,4272-4277,4340-4347,4352-4370,4378-4383,4389-4426,4433-4437,4456,4464-4532,4535-4538,4556-4585,4590-4594,4607-4610,4625-4646,4662-4665,4668-4674,4702-4704,4749-4778,4781-4810,4813-4824,4830-4837,4851-4852,4859-4866,4909-4912,4917,4919,4921-4926,4940,4957,4962,4968-4971,4976-4991,4994-5005
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "da45bf4bbd18be95c77ed3c138a7a7c42928cfcf",
+  "prompts": {},
+  "sessions": {
+    "s_b7281c1c374e4b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23cea-42d0-71d2-a635-d2727ca7e256",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
