@@ -92,8 +92,8 @@ test('finds the workspace marker from the root and nested directories', async (t
 
   await write('isox.json', {})
   await write('apps/demo/src/index.ts', '')
-  assert.equal(await findWorkspaceRoot(root), root)
-  assert.equal(await findWorkspaceRoot(join(root, 'apps/demo/src')), root)
+  assert.equal(findWorkspaceRoot(root), root)
+  assert.equal(findWorkspaceRoot(join(root, 'apps/demo/src')), root)
 })
 
 test('uses the nearest workspace marker', async (t) => {
@@ -102,7 +102,7 @@ test('uses the nearest workspace marker', async (t) => {
   await write('isox.json', {})
   await write('nested/isox.json', {})
   await write('nested/apps/demo/project.json', {})
-  assert.equal(await findWorkspaceRoot(join(root, 'nested/apps/demo')), join(root, 'nested'))
+  assert.equal(findWorkspaceRoot(join(root, 'nested/apps/demo')), join(root, 'nested'))
 })
 
 test('ignores directories named isox.json', async (t) => {
@@ -110,14 +110,14 @@ test('ignores directories named isox.json', async (t) => {
 
   await write('isox.json', {})
   await mkdir(join(root, 'nested/isox.json'), { recursive: true })
-  assert.equal(await findWorkspaceRoot(join(root, 'nested')), root)
+  assert.equal(findWorkspaceRoot(join(root, 'nested')), root)
 })
 
 test('reports a missing workspace marker in the core API', async (t) => {
   const { root, write } = await fixture(t)
 
   await write('project.json', { name: 'demo' })
-  await assert.rejects(findWorkspaceRoot(root), /No Isox workspace found.*Add isox.json/)
+  assert.throws(() => findWorkspaceRoot(root), /No Isox workspace found.*Add isox.json/)
 })
 
 test('discovers nested and root projects, derives names and roots, and ignores dependencies', async (t) => {

@@ -8,7 +8,7 @@ export async function loadSelection(options: SelectionOptions) {
     throw new Error('--all cannot be combined with Git selection options.')
   }
 
-  const root = await findWorkspaceRoot()
+  const root = findWorkspaceRoot()
   // Plans always use current project definitions and keep diagnostic logs off JSON stdout.
   const taskLogger = createLogger({
     stdout: process.stderr,

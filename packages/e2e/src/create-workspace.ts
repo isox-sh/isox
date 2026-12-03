@@ -34,7 +34,7 @@ async function readPackage(directory: string, expectedName: string): Promise<Pac
 
 /** Create an uninitialized fixture using built local packages, without invoking a package manager. */
 export async function createWorkspace(options: CreateWorkspaceOptions = {}): Promise<TestWorkspace> {
-  const workspaceRoot = await findWorkspaceRoot(options.startDirectory)
+  const workspaceRoot = findWorkspaceRoot(options.startDirectory)
   const maxBuffer = options.maxBuffer ?? 16 * 1024 * 1024
 
   if (!Number.isSafeInteger(maxBuffer) || maxBuffer <= 0) {

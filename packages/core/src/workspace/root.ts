@@ -1,13 +1,13 @@
-import { stat } from 'node:fs/promises'
+import { statSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 
 /** Find the nearest ancestor (including the starting directory) with an isox.json file. */
-export async function findWorkspaceRoot(startDirectory = process.cwd()): Promise<string> {
+export function findWorkspaceRoot(startDirectory = process.cwd()): string {
   let directory = resolve(startDirectory)
 
   while (true) {
     try {
-      if ((await stat(join(directory, 'isox.json'))).isFile()) {
+      if (statSync(join(directory, 'isox.json'), { throwIfNoEntry: false })?.isFile()) {
         return directory
       }
     } catch (error) {

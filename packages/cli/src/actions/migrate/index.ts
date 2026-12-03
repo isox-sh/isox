@@ -19,13 +19,13 @@ export function registerMigrateAction(cli: CAC): void {
           throw new Error('Use either migrate <version|latest> or migrate --run-migrations [file].')
         }
 
-        await runMigrations(await findWorkspaceRoot(), typeof options.runMigrations === 'string' ? options.runMigrations : undefined, options.ifExists)
+        await runMigrations(findWorkspaceRoot(), typeof options.runMigrations === 'string' ? options.runMigrations : undefined, options.ifExists)
       } else {
         if (!target || options.ifExists) {
           throw new Error('Use migrate <version|latest>; --if-exists requires --run-migrations.')
         }
 
-        await planMigrations(await findWorkspaceRoot(), target)
+        await planMigrations(findWorkspaceRoot(), target)
       }
     })
 }

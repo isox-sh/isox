@@ -14,7 +14,7 @@ function isInside(root: string, path: string): boolean {
 }
 
 export async function initializeProject(packageName: string, projectPath: string, options: InitializerOptions): Promise<void> {
-  const workspaceRoot = await realpath(await findWorkspaceRoot())
+  const workspaceRoot = await realpath(findWorkspaceRoot())
   let projectRoot = resolve(process.cwd(), projectPath)
   // Check the nearest existing ancestor so symlinked directories cannot escape the workspace.
   let ancestor = projectRoot

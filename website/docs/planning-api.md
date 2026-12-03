@@ -14,7 +14,7 @@ Core exports `createProjectGraph`, `getGitChanges`, `getAffectedProjects`,
 ```ts
 import { createProjectMatrix, findWorkspaceRoot, getAffectedProjects, getGitChanges, parseWorkspace, readWorkspaceSettings, resolveWorkspaceDependencies } from '@isox-sh/core'
 
-const root = await findWorkspaceRoot()
+const root = findWorkspaceRoot()
 const definitions = await parseWorkspace(root, { cache: false })
 const workspace = await resolveWorkspaceDependencies(root, definitions)
 const settings = await readWorkspaceSettings(root)

@@ -32,7 +32,7 @@ cli.help()
 
 async function main(): Promise<void> {
   const argv = [...process.argv]
-  await registerGeneratorOptions(cli, argv)
+  registerGeneratorOptions(cli, argv)
 
   cli.parse(argv, { run: false })
   preserveOptionValues(cli)

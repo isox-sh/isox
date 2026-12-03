@@ -120,7 +120,7 @@ export async function writeCacheFile(root: string, name: string, value: unknown,
 
 /** Remove the detected workspace's cache without rebuilding it. */
 export async function resetWorkspace(startDirectory = process.cwd()): Promise<void> {
-  const root = await findWorkspaceRoot(startDirectory)
+  const root = findWorkspaceRoot(startDirectory)
 
   await rm(join(root, '.isox'), {
     recursive: true,

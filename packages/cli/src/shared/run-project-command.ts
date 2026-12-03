@@ -37,7 +37,7 @@ export async function runProjectCommand(
     }
   }
 
-  const workspaceRoot = await findWorkspaceRoot()
+  const workspaceRoot = findWorkspaceRoot()
 
   logger.debug(`Workspace root: ${workspaceRoot}`)
   // Executors may resolve relative paths against the process working directory.
