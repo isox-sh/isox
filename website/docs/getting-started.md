@@ -100,12 +100,13 @@ To scaffold a TypeScript project, install `@isox-sh/js` in your workspace and ru
 
 ```sh
 npm install --save-dev @isox-sh/js
-npx isox init @isox-sh/js packages/test --importPath=@org/test
+npx isox init @isox-sh/js packages/test --import-path=@org/test --linter=none
 npx isox build test
 ```
 
 The initializer creates a project with source files, editor and build configs,
-and a `build` target. `--importPath` adds a TypeScript alias for the package.
+and a `build` target. `--import-path` adds a TypeScript alias for the package.
+This example skips lint setup. The TypeScript guide shows how to enable ESLint.
 Run it inside an initialized workspace with a new destination directory. See the
 [TypeScript guide](/docs/typescript) for generated files and configuration options.
 

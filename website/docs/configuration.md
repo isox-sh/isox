@@ -178,39 +178,52 @@ is allowed, but does not create additional matching or merging rules.
 
 ## Project definitions
 
-See [Project definitions](/docs/project-configuration#project-definitions).
+Each `project.json` defines a project and its runnable targets. Use the
+[project reference](/docs/project-configuration#project-definitions) for fields
+such as `name`, `dependencies`, and `tags`.
 
 ### project.json reference
 
-See [project.json reference](/docs/project-configuration#project-definitions).
+Use the [field table](/docs/project-configuration#project-json-reference) to check
+which properties are required and which have defaults.
 
 ## Target reference
 
-See [Target reference](/docs/project-configuration#target-reference).
+A [target](/docs/project-configuration#target-reference) selects an executor and
+can declare options, named configurations, prerequisites, and outputs.
 
 ## Input reference
 
-See [Input reference](/docs/project-configuration#input-reference).
+Use [target inputs](/docs/project-configuration#input-reference) to control
+which files affect cache reuse and Git-based selection.
 
 ## Discovery boundaries
 
-See [Discovery boundaries](/docs/project-discovery#discovery-boundaries).
+Isox discovers projects inside the workspace root.
+[Discovery boundaries](/docs/project-discovery#discovery-boundaries) explains
+which directories, ignore rules, and nested workspaces affect discovery.
 
 ## Dependency discovery
 
-See [Dependency discovery](/docs/project-discovery#dependency-discovery).
+Isox combines source imports and local package references with explicit
+project dependencies. See [dependency discovery](/docs/project-discovery#dependency-discovery)
+for how it resolves them.
 
 ## CI selection
 
-See [CI selection](/docs/project-discovery#ci-selection).
+Use [CI selection](/docs/project-discovery#ci-selection) to configure planning
+weights and exclude projects from automatic selection.
 
 ## Discovery cache
 
-See [Discovery cache](/docs/discovery-cache#discovery-cache).
+Isox stores project definitions separately from dependency analysis. The
+[discovery cache guide](/docs/discovery-cache#discovery-cache) explains when
+each cache refreshes.
 
-### Project definitions
+### Cached project definitions
 
-See [Project definitions](/docs/project-configuration#project-definitions).
+[Project definitions](/docs/discovery-cache#project-definitions) are cached
+with resolved target defaults. Selection commands refresh them automatically.
 
 ### On-demand dependency analysis
 
@@ -230,7 +243,9 @@ See [Reset and recovery](/docs/discovery-cache#reset-and-recovery).
 
 ## Task prerequisites
 
-See [Task prerequisites](/docs/task-prerequisites#task-prerequisites).
+Declare `dependsOn` when a target needs another task to finish first. See
+[task prerequisites](/docs/task-prerequisites#task-prerequisites) for supported
+references and scheduling behavior.
 
 ### Same-project and dependency builds
 

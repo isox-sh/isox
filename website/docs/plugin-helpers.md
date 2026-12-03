@@ -1,10 +1,48 @@
 ---
 title: "Plugin helpers"
-description: "Use logging, project JSON helpers, and target defaults in plugins."
+description: "Use the Isox plugin SDK, logging, project JSON helpers, and target defaults."
 icon: "toolbox"
 ---
 
 Use these helpers to report progress and update configuration without discarding project metadata. Install `@isox-sh/core` directly when importing its APIs.
+
+## SDK helpers
+
+Add `@isox-sh/plugin` as a dependency of the package that implements your executor.
+
+```sh
+npm install @isox-sh/plugin
+```
+
+Use the SDK version released with your Isox CLI. The package exports helpers
+for executor option validation, target resolution, and CLI processes.
+
+- `defineExecutor` validates options against a JSON Schema and applies defaults
+  before the handler runs. You can reuse the schema from the executor registry.
+- `resolveTarget` resolves a `target`, `project:target`, or
+  `project:target:configuration` reference and returns its effective options
+  and absolute output paths. Declare `dependsOn` to schedule a build before
+  your executor uses its output.
+- `runPackageBin` starts an installed package's CLI in the specified directory.
+  Pass the executor's cancellation signal so Isox can stop the child process.
+
+```ts
+import { defineExecutor, runPackageBin } from '@isox-sh/plugin'
+
+export default defineExecutor({
+  schema: { type: 'object', additionalProperties: false },
+  execute(_options, { projectRoot, signal }) {
+    return runPackageBin('react-email', ['dev', '--port', '3000'], {
+      bin: 'email',
+      cwd: projectRoot,
+      signal
+    })
+  }
+})
+```
+
+See the [SDK README](https://github.com/isox-sh/isox/tree/main/packages/plugin)
+for examples of each helper.
 
 ## Logging
 
@@ -115,7 +153,7 @@ import { addDepsToPackageJson } from '@isox-sh/core'
 
 await addDepsToPackageJson({
   dependencies: { example: '^1.0.0' },
-  devDependencies: { '@isox-sh/nx': '0.0.1' },
+  devDependencies: { another: '^2.0.0' },
 }, context)
 ```
 

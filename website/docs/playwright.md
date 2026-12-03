@@ -1,20 +1,28 @@
 ---
 title: "Playwright"
 description: "Run Playwright Test and distribute a project's tests across CI workers."
+icon: "masks-theater"
 ---
 
-With `@isox-sh/playwright` available in the workspace, run the add generator to
-declare the plugin and `@playwright/test` in the workspace root’s dev dependencies. Install the browsers
-your suite uses on each worker, for example with `pnpm exec playwright install chromium`.
+Install `@isox-sh/playwright` at the root of your [Isox workspace](/docs/getting-started).
+For an existing Isox project named `web` with a Playwright suite, run the add
+generator, then install the test dependencies and the browsers your suite uses.
 
 ```sh
-isox add @isox-sh/playwright web
+pnpm add -Dw @isox-sh/playwright
+pnpm exec isox add @isox-sh/playwright web
 pnpm install
-isox e2e web
-isox plan --all --target=e2e --max-jobs=3
+pnpm exec playwright install chromium
+pnpm exec isox e2e web
+pnpm exec isox plan --all --target=e2e --max-jobs=3
 ```
 
-The generator adds an `e2e` target with executor `playwright:test`. Run it
+Keep `-w` when installing at a pnpm workspace root. In a standalone pnpm
+project, use `pnpm add -D` instead.
+
+The generator declares `@playwright/test` in the workspace's dev dependencies
+and adds an `e2e` target with executor `playwright:test`. Install the browsers
+on each CI worker as well. Run the target
 directly to execute the whole suite from the project directory. Playwright
 discovers its configuration there. To select a different config, pass
 `--config-file=apps/web/playwright.ci.config.ts` or set `options.configFile`

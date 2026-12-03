@@ -1,16 +1,21 @@
 ---
 title: "Next.js"
 description: "Create, build, and serve Next.js applications with Isox."
+icon: "globe"
 ---
 
-With `@isox-sh/next` installed at the workspace root, initialize a new
-application and start its development server.
+From the root of your [Isox workspace](/docs/getting-started), install the
+plugin, initialize an application, then start its development server.
 
 ```sh
-isox init @isox-sh/next apps/web
+pnpm add -Dw @isox-sh/next
+pnpm exec isox init @isox-sh/next apps/web
 pnpm install
-isox serve web --port=4200
+pnpm exec isox serve web --port=4200
 ```
+
+Keep `-w` when installing at a pnpm workspace root. In a standalone pnpm
+project, use `pnpm add -D` instead.
 
 The initializer creates a JavaScript App Router project and adds Next.js, React,
 and React DOM to the workspace root's dependencies. It adds a `build` target
@@ -22,8 +27,8 @@ development and production builds can run independently.
 To serve the production build, run both commands from the workspace root.
 
 ```sh
-isox build web
-isox serve web --configuration=production
+pnpm exec isox build web
+pnpm exec isox serve web --configuration=production
 ```
 
 ## Use an existing application

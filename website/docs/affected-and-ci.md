@@ -7,8 +7,8 @@ icon: "code-branch"
 
 Isox selects affected targets using Git changes, target inputs, and dependencies
 inferred on demand, plus explicit `dependencies` in each `project.json`.
-The same selection powers local
-execution, JSON project lists, and weighted GitHub Actions matrices.
+The same selection powers local execution, JSON project lists, and weighted
+GitHub Actions matrices.
 
 ## Local commands
 
@@ -163,19 +163,24 @@ does not turn a Git failure into a successful empty plan.
 
 ## Weighted distribution
 
-See [Weighted distribution](/docs/ci-planning#weighted-distribution).
+Use `isox plan --target=test --max-jobs=3` to cap the test stage at three CI jobs.
+[Weighted distribution](/docs/ci-planning#weighted-distribution) explains how
+Isox balances projects across jobs.
 
 ## Tag filters and multiple targets
 
-See [Tag filters and multiple targets](/docs/ci-planning#tag-filters-and-multiple-targets).
+Use [tag filters and per-target options](/docs/ci-planning#tag-filters-and-multiple-targets)
+to plan stages with different project selections or job limits.
 
 ## GitHub Actions
 
-See [GitHub Actions](/docs/github-actions#github-actions).
+Use the [GitHub Actions example](/docs/github-actions#github-actions) to plan
+once and pass the exact project lists and commit to workers.
 
 ### Execution ordering
 
-See [Execution ordering](/docs/github-actions#execution-ordering).
+Each worker expands its own task graph. Use [execution ordering](/docs/github-actions#execution-ordering)
+to decide when to declare task dependencies or order separate jobs.
 
 ### Migrating nx-extend workflows
 

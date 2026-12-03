@@ -90,6 +90,17 @@
               "docs/plugin-registry",
               "docs/submit-plugin"
             ]
+          },
+          {
+            "group": "Plugin guides",
+            "pages": [
+              "docs/plugin-registry/gcp-cloud-run",
+              "docs/plugin-registry/gcp-functions",
+              "docs/plugin-registry/gcp-storage",
+              "docs/plugin-registry/pulumi",
+              "docs/plugin-registry/react-email",
+              "docs/plugin-registry/vercel"
+            ]
           }
         ]
       },
@@ -292,6 +303,50 @@
     {
       "source": "/contributing",
       "destination": "/docs/contributing"
+    },
+    {
+      "source": "/docs/plugin-registry/core",
+      "destination": "/docs/shell-commands"
+    },
+    {
+      "source": "/docs/plugin-registry/e2e",
+      "destination": "/docs/plugin-testing"
+    },
+    {
+      "source": "/docs/plugin-registry/eslint",
+      "destination": "/docs/eslint"
+    },
+    {
+      "source": "/docs/plugin-registry/js",
+      "destination": "/docs/typescript"
+    },
+    {
+      "source": "/docs/plugin-registry/next",
+      "destination": "/docs/next"
+    },
+    {
+      "source": "/docs/plugin-registry/nx",
+      "destination": "/docs/nx-migration"
+    },
+    {
+      "source": "/docs/plugin-registry/playwright",
+      "destination": "/docs/playwright"
+    },
+    {
+      "source": "/docs/plugin-registry/plugin",
+      "destination": "/docs/plugin-helpers"
+    },
+    {
+      "source": "/docs/plugin-registry/rspack",
+      "destination": "/docs/rspack"
+    },
+    {
+      "source": "/docs/plugin-registry/semver",
+      "destination": "/docs/semver"
+    },
+    {
+      "source": "/docs/plugin-registry/vitest",
+      "destination": "/docs/vitest"
     }
   ]
 }

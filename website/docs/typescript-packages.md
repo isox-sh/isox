@@ -1,95 +1,146 @@
 ---
 title: "TypeScript package generation"
-description: "Generate publishable manifests and reuse packaging helpers in plugins."
+description: "Build a distributable TypeScript package with its manifest, exports, and runtime dependencies."
 icon: "box"
 ---
 
-Enable `generatePackageJson` on a `js:tsc` target to create a distributable package in its output directory. Add `generateExportsField` when you also want inferred exports.
+Use `generatePackageJson` on a [`js:tsc` build target](/docs/typescript) to
+prepare a package you can pack or publish from the compiler's output directory.
+
+## Generate and inspect a package
+
+Start with an initialized workspace and the [TypeScript plugin](/docs/typescript#install).
+Scaffold a library named `shared`.
+
+```sh
+npx isox init @isox-sh/js packages/shared --linter=none
+```
+
+Add a manifest at `packages/shared/package.json` to choose its npm name and
+version.
+
+```json
+{
+  "name": "@example/shared",
+  "version": "0.1.0"
+}
+```
+
+Set these options on the generated `build` target in
+`packages/shared/project.json`.
+
+```json
+{
+  "executor": "js:tsc",
+  "options": {
+    "tsConfig": "packages/shared/tsconfig.build.json",
+    "generatePackageJson": true,
+    "generateExportsField": true
+  }
+}
+```
+
+Build the library and use `npm pack --dry-run` to list the tarball contents.
+
+```sh
+npx isox build shared
+npm pack --dry-run ./dist/packages/shared
+```
+
+The generated manifest lives at `dist/packages/shared/package.json`, alongside
+`index.js` and `index.d.ts`. If you change the compiler's `outDir`, inspect
+that directory and update the target's [declared outputs](/docs/cache-outputs).
 
 ## Generated packages
 
-The project `package.json` is optional. When present, it must contain `name` and
-`version`. Otherwise, generation uses the Isox project name and workspace root
-version (or `0.0.0` when the root has no version).
-It preserves package metadata and production/optional/peer dependencies, strips
-scripts, development dependencies, workspace and package-manager settings, and
-infers runtime dependencies from the project's compiled sources. Source metadata
-is never rewritten. Existing
-`main`, `module`, `types`/`typings`, `bin`, `exports`, and type-version
-paths are translated and checked against generated output. Existing exports win
-when additional subpaths are merged. Conditional root exports cannot be merged
-with additional subpaths until expressed as a subpath map.
+### Package metadata and exports
 
-For ordinary packages without explicit entry points, emitted `index.js`,
+A source manifest must have a name and a valid version. Without one, Isox uses
+the project name and the root's version, falling back to `0.0.0`. It copies
+package metadata, preserves runtime, optional, and peer dependencies, and
+removes scripts, dev dependencies, workspace settings, and the `files` allowlist
+from the generated manifest. The source manifest stays intact.
+
+For a library without explicit entry points, the compiler's `index.js`,
 `index.mjs`, or `index.cjs` and corresponding declarations supply defaults.
-Declarations emitted into a separate `declarationDir` are copied under `types/`
-in the distributable package, with declaration-map paths adjusted. Explicit and
-wildcard declaration exports are rewritten to that location.
+Isox rewrites and validates explicit entries, including `main`, `types`, `bin`,
+and `exports`, against the files in the build. Declarations written to a
+separate `declarationDir` are copied under `types/` and their export and
+declaration-map paths follow.
+
+`generateExportsField` adds a root export when the package has a `main`
+entry. To expose additional modules, set `additionalEntryPoints` alongside it.
+Create `packages/shared/src/feature.ts` in the library from the example above.
+
+```ts
+export const feature = true
+```
+
+Then merge this field into the build target’s `options` and run
+`npx isox build shared` again. The package exports the emitted `feature.js`
+and `feature.d.ts` at `@example/shared/feature`.
+
+```json
+{
+  "additionalEntryPoints": {
+    "./feature": { "types": "./feature.d.ts", "default": "./feature.js" }
+  }
+}
+```
+
+These paths are relative to the output package. Existing exports take
+precedence. To add subpaths to conditional root exports, put the root
+conditions under `"."` in an exports map first.
 
 ### Plugin registries and workspace versions
 
-For plugins, the executor copies and rewrites the registries referenced by
-`executors` and `generators` (usually `executors.json` and `generators.json`) and
-their schemas, preserving implementation paths without creating a root entry
-point. Package-local README, license, and notice files are included when present.
-`workspace:*`, `workspace:^`, and `workspace:~` become publishable versions using
-package manifests of discovered Isox projects. Workspace aliases and
-relative workspace references are supported; unresolved packages or unsupported
-workspace ranges fail. Projects without manifests use their Isox names and the
-workspace version for these references. Lockfiles are not generated.
+For plugins, Isox copies and rewrites the `executors`, `generators`, and
+`migrations` registries declared in the manifest, including referenced schemas.
+A registry-only package can omit a root entry point. Package-local README,
+license, and notice files are copied when present.
+
+`workspace:*`, `workspace:^`, and `workspace:~` become publishable ranges based
+on the referenced Isox project's name and version. Workspace aliases and
+relative references also work. Unresolved workspace references or unsupported
+ranges fail the build. Generated packages have no lockfile.
 
 ### Dependency detection
 
-Dependency detection parses TypeScript and JavaScript syntax. Default, named,
-namespace, and side-effect imports, runtime re-exports, literal `import()`,
-`require()`, and `require.resolve()` calls count. Module-local
-`createRequire(__filename)` and `createRequire(import.meta.url)` calls are also
-recognized, including aliases. A require created for another package's path is
-not treated as this project's dependency; neither are `require.resolve` calls
-with explicit lookup options for another workspace. Computed module names cannot
-be inferred.
+Isox inspects the build's TypeScript and JavaScript sources, including runtime
+imports and re-exports, literal `import()`, `require()`, and
+`require.resolve()` calls. It recognizes module-local `createRequire` calls
+using `__filename` or `import.meta.url`. Type-only imports add dependencies
+on local workspace packages so published declarations can resolve their types.
 
-This package-generation analysis uses the build's source inputs and its own
-runtime/type classification. It does not substitute the project dependency lists
-from `discovery.json` for the dependencies written to the published manifest.
-
-`import type`, `export type`, inline type-only bindings, and `import()` type
-expressions add dependencies only for local workspace packages, so published
-declarations can resolve their workspace types. External type-only packages are
-not inferred. Mixed imports count when they have a runtime
-binding. Declaration files, comments, ordinary strings, Node builtins, relative
-imports, self-imports, and path aliases resolved within the project are excluded.
+Relative paths, Node.js built-ins, self-imports, aliases within the project, and
+external type-only imports are skipped. The package generator scans the build's
+inputs independently of the workspace dependency graph in `discovery.json`.
 
 ### Dependency versions
 
-Existing project runtime, optional, and peer declarations keep their ranges and
-classification. For newly detected packages, versions come first from the
-project manifest, then the workspace root manifest (including `devDependencies`),
-then matching Isox workspace projects. Scoped subpaths collapse to their package
-name, and npm aliases are preserved. For example,
-`createRequire(__filename).resolve('@typescript/native/package.json')` adds
-`@typescript/native` using its root-manifest alias even when the project has no
-manifest entry. Missing versions fail generation with an actionable error.
+Existing runtime, optional, and peer dependencies keep their ranges and
+classification. For each newly detected package, Isox looks for a version in
+the project manifest, then the workspace root manifest, including dev
+dependencies, then matching Isox projects. Scoped subpaths resolve to the
+package name, and npm aliases are preserved. If Isox cannot determine a range,
+add the dependency to your project manifest and rebuild.
 
 ### Output and failures
 
-Output may live outside the project directory, within the workspace, such as
-`<workspace>/dist/<package>`. Executor schemas already supplied as output assets
-are reused when generating the manifest. `publishConfig.exports` overrides the
-source exports map; its paths are relative to the output package. Build-only
-`publishConfig.directory` and `linkDirectory` fields are removed from generated
-metadata so the resulting package can be packed directly. Generated manifests
-omit `files`, including any allowlist from the source manifest.
+Set `publishConfig.exports` to override the source exports for publishing. Use
+paths relative to the generated package. Isox removes
+`publishConfig.directory` and `publishConfig.linkDirectory` from the generated
+manifest so the output directory can be packed directly.
 
-Metadata is written atomically after successful compilation and packaging
-validation. Type errors preserve previous output and metadata. A packaging error
-fails the build even if TypeScript has already emitted updated files.
+A TypeScript error preserves previous output. Isox writes the generated
+manifest after compilation and packaging validation pass. A packaging error
+fails the build even if the compiler has already emitted new files.
 
 ## Reusing package generation in plugins
 
-Import the shared generator from `@isox-sh/js/helpers` (or
-`@isox-sh/js/helpers/package-json`). Its `PackageJsonOptions` and
-`PackageJsonContext` types are exported from both entry points.
+Import `generatePackageJson` and its `PackageJsonOptions` and
+`PackageJsonContext` types from `@isox-sh/js/helpers` or
+`@isox-sh/js/helpers/package-json`.
 
 ```ts
 import { generatePackageJson } from '@isox-sh/js/helpers'
@@ -104,16 +155,13 @@ const files = await generatePackageJson(
 )
 ```
 
-`emittedFiles` is a set of absolute compiler output paths; `assets` maps absolute
-output paths to buffers. The optional `declarationDir` identifies separately
-emitted declarations. The returned `Map<string, Buffer>` includes the generated
-manifest and supporting package files. Plugins can modify these buffers or add
-entries before publishing them. The helper does not write files: the calling
-plugin owns output validation, writing, and cleanup.
+`emittedFiles` is a set of absolute compiler output paths. `assets` maps
+absolute output paths to buffers. Pass `declarationDir` when declarations
+were emitted separately. The returned `Map<string, Buffer>` includes the
+manifest and supporting package files for the calling plugin to validate and
+write.
 
-Pass `tsConfig` (absolute or relative to the workspace root) and optionally
-`sourceFiles` (absolute paths) to select sources for dependency detection. The
-TypeScript executor supplies these automatically. Without them, the helper uses
-the nearest tsconfig; if none exists, it scans emitted JavaScript instead.
-
-[Back to TypeScript](/docs/typescript).
+The TypeScript executor supplies `tsConfig` and `sourceFiles` for dependency
+detection. When calling the helper yourself, you can pass the same options.
+Without them, the helper uses the nearest tsconfig or scans emitted JavaScript
+if it finds no tsconfig.
