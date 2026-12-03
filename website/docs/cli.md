@@ -14,7 +14,7 @@ The examples below use `isox`; for a local installation, run `npx isox`,
 | Command | Behavior |
 | --- | --- |
 | `isox init` | Create `isox.json` in the current directory |
-| `isox init <package> <path> [--importPath=<name>]` | Scaffold a project using an installed package inside an existing workspace |
+| `isox init <package> <path> [--import-path=<name>]` | Scaffold a project using an installed package inside an existing workspace |
 | `isox add <package> <project>` | Run an installed plugin’s add generator on an existing project |
 | `isox <command> <project>` | Run a project's configured command |
 | `isox run <project>:<command>` | Alternative syntax, including commands whose names are reserved by the CLI |

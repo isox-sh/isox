@@ -22,7 +22,7 @@ Isox. Include only the capabilities you need.
 
 ## Build, test, and share
 
-1. Follow [your first plugin](/docs/plugin-quickstart) to build a working executor.
+1. Start with the guide for your capability. Use [the executor quickstart](/docs/plugin-quickstart), the [generator guide](/docs/plugin-generators), or the [migration guide](/docs/plugin-migrations).
 2. [Package the plugin](/docs/plugin-packaging) with its registries and compiled files.
 3. [Test the installed package](/docs/plugin-testing) through the Isox CLI.
 4. [Submit the package to the Plugin Registry](/docs/submit-plugin) once it is published.

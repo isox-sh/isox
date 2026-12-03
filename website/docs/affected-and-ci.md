@@ -163,7 +163,7 @@ does not turn a Git failure into a successful empty plan.
 
 ## Weighted distribution
 
-Use `isox plan --max-jobs` to cap the number of CI jobs.
+Use `isox plan --target=test --max-jobs=3` to cap the test stage at three CI jobs.
 [Weighted distribution](/docs/ci-planning#weighted-distribution) explains how
 Isox balances projects across jobs.
 

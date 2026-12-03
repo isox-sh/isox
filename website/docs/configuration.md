@@ -184,7 +184,7 @@ such as `name`, `dependencies`, and `tags`.
 
 ### project.json reference
 
-Use the [field table](/docs/project-configuration#project-definitions) to check
+Use the [field table](/docs/project-configuration#project-json-reference) to check
 which properties are required and which have defaults.
 
 ## Target reference
