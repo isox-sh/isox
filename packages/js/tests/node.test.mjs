@@ -124,6 +124,46 @@ test('one-shot serve runs the compiled package main with the selected build conf
   ])
 })
 
+test('one-shot serve resolves an extensionless package main and accepts commas in target names', async t => {
+  const app = await fixture(t)
+  await app.write('output/package.json', { main: 'index' })
+  await app.write('output/index.js', 'console.log("APP: extensionless main")')
+
+  const child = await serve(t, app, {
+    'build,node': {
+      executor: 'core:run-command',
+      options: { command: 'node --version' },
+      configurations: { local: {} },
+      outputs: ['{projectRoot}/output'],
+    },
+    serve: {
+      executor: 'js:node',
+      options: {
+        buildTarget: 'demo:build,node:local',
+        watch: false,
+      }
+    }
+  })
+
+  const [code] = await child.closed
+  assert.equal(code, 0, child.output())
+  assert.match(child.output(), /APP: extensionless main/)
+})
+
+test('rejects commas in the build configuration while validating Node executor options', async t => {
+  const app = await fixture(t)
+  const child = await serve(t, app, {
+    serve: {
+      executor: 'js:node',
+      options: { buildTarget: 'demo:build:dev,prod' }
+    }
+  })
+
+  const [code] = await child.closed
+  assert.equal(code, 1, child.output())
+  assert.match(child.output(), /Invalid options for js:node: options\/buildTarget must match pattern/)
+})
+
 test.skipIf(process.platform === 'win32')('watch waits for a successful build, preserves the app on errors, and cleans up after restarting', async t => {
   const app = await fixture(t)
   const source = value => `

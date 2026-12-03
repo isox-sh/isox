@@ -1,4 +1,4 @@
-import { join, resolve } from 'node:path'
+import { extname, join, resolve } from 'node:path'
 
 import { outputPaths } from '@isox-sh/core'
 import ts from 'typescript'
@@ -54,9 +54,10 @@ export async function resolveEntryPoint(workspaceRoot: string, build: ResolvedTa
   const directory = resolve(workspaceRoot, outputs[0])
   const manifest = await optionalManifest(join(directory, 'package.json'))
   const main = manifest?.main
+  const extensions = ['.js', '.mjs', '.cjs']
   const candidates = typeof main === 'string' && main
-    ? [main]
-    : ['index', 'main', 'src/index', 'src/main'].flatMap(base => ['.js', '.mjs', '.cjs'].map(extension => base + extension))
+    ? [main, ...(!extname(main) ? extensions.map(extension => main + extension) : [])]
+    : ['index', 'main', 'src/index', 'src/main'].flatMap(base => extensions.map(extension => base + extension))
 
   for (const candidate of candidates) {
     const file = resolve(directory, candidate)

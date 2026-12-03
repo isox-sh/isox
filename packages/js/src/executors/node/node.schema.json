@@ -7,7 +7,7 @@
   "properties": {
     "buildTarget": {
       "type": "string",
-      "pattern": "^[^\\s:]+(:[^\\s:]+){0,2}$",
+      "pattern": "^[^\\s:]+(:[^\\s:]+)?(:[^\\s:,]+)?$",
       "description": "Build target in target or project:target[:configuration] form."
     },
     "buildTargetOptions": {
