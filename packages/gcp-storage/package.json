@@ -1,0 +1,28 @@
+{
+  "name": "@isox-sh/gcp-storage",
+  "version": "0.0.1",
+  "description": "Upload directories to Google Cloud Storage with Isox.",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "../../dist/gcp-storage/index.js",
+  "types": "../../dist/gcp-storage/index.d.ts",
+  "executors": "./executors.json",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isox-sh/isox.git",
+    "directory": "packages/gcp-storage"
+  },
+  "homepage": "https://isox.sh",
+  "bugs": {
+    "url": "https://github.com/isox-sh/isox/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "directory": "../../dist/gcp-storage",
+    "linkDirectory": true
+  },
+  "engines": {
+    "node": "^24.0.0 || >=26.0.0"
+  }
+}

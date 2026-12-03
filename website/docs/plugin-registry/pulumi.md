@@ -12,7 +12,7 @@ and sign in to your backend.
 ## Scaffold an infrastructure project
 
 ```sh
-npm install --save-dev @isox-sh/pulumi
+npm install --save-dev @isox-sh/pulumi@alpha
 npx isox init @isox-sh/pulumi infrastructure --provider=aws
 ```
 
@@ -57,5 +57,5 @@ Install the package and its `@pulumi/gcp` and `@pulumi/pulumi` peers in the
 project that runs the stack. The helpers cover Cloud Storage, IAM, DNS,
 service accounts, and GitHub Actions workload identity, among other services.
 
-See the [package README](https://github.com/isox-sh/plugins/tree/main/packages/pulumi)
+See the [package README](https://github.com/isox-sh/isox/tree/main/packages/pulumi)
 for executor options and resource examples.

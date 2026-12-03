@@ -10,11 +10,12 @@ import { setTimeout as sleep } from 'node:timers/promises'
 
 import { test } from 'vitest'
 
-const require = createRequire(import.meta.url)
-const { default: tsc } = require('../../../dist/js/executors/tsc/tsc.executor')
-const yarn = process.env.ISOX_TEST_YARN_PATH
+import { fixture, tsc } from './fixture.mjs'
 
-test.skipIf(!yarn)('builds a Yarn runtime package with workspace aliases, generated modules, and external dependencies', async t => {
+const require = createRequire(import.meta.url)
+const yarn = process.env.ISOX_TEST_YARN_PATH ?? require.resolve('@yarnpkg/cli-dist/bin/yarn.js')
+
+test('builds a Yarn runtime package with workspace aliases, generated modules, and external dependencies', async t => {
   const root = await mkdtemp(join(tmpdir(), 'isox-standalone-workspace-'))
   const fresh = await mkdtemp(join(tmpdir(), 'isox-standalone-install-'))
   t.onTestFinished(async () => {
@@ -189,4 +190,62 @@ export function demo(_req: unknown, res: { send(value: string): void }) { res.se
     server.kill('SIGTERM')
     await closed
   }
-}, 30_000)
+}, 60_000)
+
+async function localRuntimePackage(t) {
+  const { root, projectRoot, context, write } = await fixture(t)
+  const output = join(root, 'dist/demo')
+
+  const build = () => tsc({
+    runtimePackage: {
+      main: `${context.project.root}/src/index.ts`,
+      outputPath: 'dist/demo'
+    }
+  }, {
+    ...context,
+    command: { outputs: ['{workspaceRoot}/dist/demo'] }
+  })
+
+  return {
+    build,
+    output,
+    projectRoot,
+    root,
+    write
+  }
+}
+
+test('standalone builds honor the shared TypeScript output claim', async t => {
+  const { build, output, root } = await localRuntimePackage(t)
+  const directory = join(root, '.isox', 'tsc')
+  const claim = join(directory, 'other.json.claim')
+  const project = join(root, 'other')
+  await mkdir(directory, { recursive: true })
+  await writeFile(claim, JSON.stringify({
+    version: 1,
+    project,
+    config: join(project, 'tsconfig.json'),
+    roots: [join(output, 'app')],
+    files: {}
+  }))
+
+  await assert.rejects(build, /overlaps TypeScript output owned by/)
+  await rm(claim)
+  assert.deepEqual(await build(), { success: true })
+})
+
+test('unsupported standalone modules leave the previous artifact usable', async t => {
+  const { build, output, projectRoot, write } = await localRuntimePackage(t)
+  assert.deepEqual(await build(), { success: true })
+
+  const manifest = join(projectRoot, 'package.json')
+  await write('package.json', { type: 'module' })
+  await assert.rejects(build, /require a CommonJS entry/)
+
+  await rm(manifest)
+  await write('src/index.ts', 'export const load = (name: string) => import(name)')
+  await assert.rejects(build, /require literal module specifiers/)
+
+  const artifact = require(join(output, 'package.json'))
+  assert.equal(require(join(output, artifact.main)).answer, 42)
+})

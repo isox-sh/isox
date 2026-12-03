@@ -1,0 +1,9 @@
+{
+  "generators": {
+    "add": {
+      "implementation": "../../dist/vercel/generators/add.js",
+      "schema": "./src/generators/add.schema.json",
+      "description": "Add Vercel build and deploy targets to an existing Isox project."
+    }
+  }
+}

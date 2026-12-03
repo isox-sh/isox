@@ -1,0 +1,29 @@
+{
+  "name": "@isox-sh/gcp-functions",
+  "version": "0.0.1",
+  "description": "Build, serve, and deploy Google Cloud functions with Isox.",
+  "license": "MIT",
+  "main": "../../dist/gcp-functions/index.js",
+  "types": "../../dist/gcp-functions/index.d.ts",
+  "executors": "./executors.json",
+  "generators": "./generators.json",
+  "migrations": "./migrations.json",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isox-sh/isox.git",
+    "directory": "packages/gcp-functions"
+  },
+  "homepage": "https://isox.sh",
+  "bugs": {
+    "url": "https://github.com/isox-sh/isox/issues"
+  },
+  "engines": {
+    "node": "^24.0.0 || >=26.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "directory": "../../dist/gcp-functions",
+    "linkDirectory": true
+  }
+}

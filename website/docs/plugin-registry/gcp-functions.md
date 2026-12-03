@@ -11,7 +11,7 @@ Use `@isox-sh/gcp-functions` to develop Gen 2 Node.js functions in an
 ## Scaffold and run a function
 
 ```sh
-npm install --save-dev @isox-sh/gcp-functions
+npm install --save-dev @isox-sh/gcp-functions@alpha
 npx isox init @isox-sh/gcp-functions apps/hello --project=my-gcp-project --region=us-central1
 npm install --prefix apps/hello
 npx isox serve hello
@@ -97,5 +97,5 @@ For a locally runnable target, use `@isox-sh/gcp-functions:serve` with the
 Google Cloud Functions Framework installed in the function project. The local
 handler and signature type default to the deploy target's settings.
 
-See the [package README](https://github.com/isox-sh/plugins/tree/main/packages/gcp-functions)
+See the [package README](https://github.com/isox-sh/isox/tree/main/packages/gcp-functions)
 for other triggers, environment variables, and runtime settings.

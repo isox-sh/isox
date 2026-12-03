@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Add Vercel targets",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "projectId": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Vercel project ID."
+    },
+    "orgId": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Vercel organization ID."
+    },
+    "buildTarget": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Isox application build target to run inside the Vercel build."
+    }
+  },
+  "dependencies": {
+    "projectId": ["orgId"],
+    "orgId": ["projectId"]
+  }
+}

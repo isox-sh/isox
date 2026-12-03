@@ -68,7 +68,7 @@
         "dependencies": {
           "type": "object",
           "description": "Additional packages loaded by the hosting runtime.",
-          "additionalProperties": { "type": "string", "minLength": 1 }
+          "additionalProperties": { "type": "string", "pattern": "\\S" }
         }
       }
     },

@@ -1,0 +1,31 @@
+{
+  "$schema": "../core/schemas/project.schema.json",
+  "name": "pulumi",
+  "targets": {
+    "build": {
+      "executor": "js:tsc",
+      "options": {
+        "tsConfig": "packages/pulumi/tsconfig.build.json",
+        "assets": [
+          {
+            "input": ".",
+            "glob": "LICENSE"
+          },
+          {
+            "input": "packages/pulumi/src",
+            "glob": "executors/**/*.schema.json"
+          }
+        ],
+        "generatePackageJson": true
+      },
+      "inputs": [
+        "default",
+        "{workspaceRoot}/LICENSE"
+      ]
+    },
+    "lint": {
+      "executor": "eslint:lint"
+    }
+  },
+  "tags": []
+}

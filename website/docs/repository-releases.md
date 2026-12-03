@@ -64,8 +64,11 @@ For **each** package, open its npm settings and add a GitHub trusted publisher:
 
 Configure this for every published `@isox-sh/*` package, including `@isox-sh/cli`. Package creation
 and the npm-side trusted-publisher settings must be completed before the workflow
-can publish them. Repository metadata in the published packages must match this
-repository. A local dry run checks the current package versions and tarballs:
+can publish them. Update the existing trusted publishers for `@isox-sh/gcp-cloud-run`,
+`@isox-sh/gcp-functions`, `@isox-sh/gcp-storage`, `@isox-sh/pulumi`,
+`@isox-sh/react-email`, and `@isox-sh/vercel` to use `isox-sh/isox` before their
+first release from this repository. Their versions then follow the synchronized
+Isox release tags. A local dry run checks the current package versions and tarballs:
 
 ```sh
 node scripts/release.mjs --tag=latest --dry-run

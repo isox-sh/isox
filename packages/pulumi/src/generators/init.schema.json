@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Initialize a Pulumi TypeScript project",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "provider": {
+      "type": "string",
+      "enum": ["aws", "azure", "gcp"],
+      "description": "Cloud provider for the Pulumi template. Omitting this uses the generic TypeScript template."
+    }
+  }
+}

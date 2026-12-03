@@ -1,4 +1,4 @@
-import { chmod, mkdir, open, readFile, rm, stat } from 'node:fs/promises'
+import { chmod, readFile, stat } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 
 import fg from 'fast-glob'
@@ -10,7 +10,6 @@ import { compile, readConfig } from './compiler'
 import {
   atomicWrite,
   canonical,
-  checkOwners,
   existingFile,
   hash,
   inside,
@@ -19,6 +18,7 @@ import {
   removeOwned,
   safeDestination,
   statePath,
+  withOutputClaim,
 } from './files'
 import { validateOptions } from './options'
 import { withRuntimePackage } from './runtime-package/with-runtime-package'
@@ -56,35 +56,7 @@ async function build(
   const roots = config.compilerOptions.noEmit ? [] : await outputRoots(config, tsConfig, context)
   const stateFile = runtimePackage?.stateFile ?? statePath(context)
 
-  if (await canonical(dirname(stateFile)) !== dirname(stateFile)) {
-    throw new Error('Symlink in TypeScript output-state directory.')
-  }
-
-  await mkdir(dirname(stateFile), { recursive: true })
-  let lock
-
-  try {
-    lock = await open(`${stateFile}.lock`, 'wx')
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === 'EEXIST') {
-      throw new Error('Another TypeScript build is using this project. Stop it before building again.', { cause: error })
-    }
-
-    throw error
-  }
-
-  try {
-    // Publish before checking peers so concurrent first builds cannot both claim an output.
-    const claim: OutputState = {
-      version: 1,
-      project: context.projectRoot,
-      config: tsConfig,
-      roots,
-      files: {}
-    }
-
-    await atomicWrite(`${stateFile}.claim`, JSON.stringify(claim))
-    await checkOwners(stateFile, roots, context)
+  return withOutputClaim(stateFile, roots, tsConfig, context, async claim => {
     const previous = await loadState(stateFile)
 
     for (const file of Object.keys(previous?.files ?? {})) {
@@ -231,14 +203,7 @@ async function build(
     await atomicWrite(stateFile, `${JSON.stringify(state, null, 2)}\n`)
 
     return { success: true }
-  } finally {
-    try {
-      await rm(`${stateFile}.claim`, { force: true })
-    } finally {
-      await lock.close()
-      await rm(`${stateFile}.lock`, { force: true })
-    }
-  }
+  })
 }
 
 export default async function tsc(options: TscOptions, originalContext: ExecutorContext): Promise<ExecutorOutput> {

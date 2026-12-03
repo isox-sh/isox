@@ -2,6 +2,29 @@ import { dirname, join, resolve } from 'node:path'
 
 import ts from 'typescript'
 
+import { optionalManifest } from '../../../helpers/package-manifest'
+
+export async function assertCommonJsEntry(main: string, root: string): Promise<void> {
+  if (/\.m[jt]s$/.test(main)) {
+    throw new Error(`Standalone builds require a CommonJS entry: ${main}.`)
+  }
+
+  if (/\.c[jt]s$/.test(main)) {
+    return
+  }
+
+  for (let directory = dirname(main);; directory = dirname(directory)) {
+    const manifest = await optionalManifest(join(directory, 'package.json'))
+    if (manifest?.type === 'module') {
+      throw new Error(`Standalone builds require a CommonJS entry: ${main}. Use a .cts entry or a CommonJS package.`)
+    }
+
+    if (manifest || directory === root) {
+      return
+    }
+  }
+}
+
 export function readCompilerConfig(file: string): ts.ParsedCommandLine {
   const fail = (diagnostic: ts.Diagnostic): never => {
     throw new Error(ts.flattenDiagnosticMessageText(diagnostic.messageText, '\n'))

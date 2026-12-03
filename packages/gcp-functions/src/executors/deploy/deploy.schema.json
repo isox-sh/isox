@@ -1,0 +1,134 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "title": "Deploy a Cloud function",
+  "type": "object",
+  "required": ["region"],
+  "additionalProperties": false,
+  "properties": {
+    "functionName": {
+      "type": "string",
+      "pattern": "^[a-zA-Z][\\w-]*$"
+    },
+    "entryPoint": { "type": "string" },
+    "region": { "type": "string", "pattern": "\\S" },
+    "project": { "type": "string" },
+    "source": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Workspace-relative source directory or Google Cloud source URL. Defaults to the build target's outputPath or its single declared output directory."
+    },
+    "gen": { "type": "integer", "const": 2, "description": "Optional compatibility setting for existing Gen 2 projects." },
+    "runtime": { "type": "string", "description": "Google Cloud runtime ID, such as nodejs22, nodejs24, or nodejs26 (Preview). Defaults to nodejs24." },
+    "trigger": {
+      "enum": ["http", "topic", "bucket", "resource", "event"],
+      "default": "http"
+    },
+    "triggerValue": { "type": "string", "pattern": "\\S" },
+    "triggerEvent": { "type": "string", "pattern": "\\S" },
+    "triggerLocation": { "type": "string" },
+    "triggerEventFilters": { "$ref": "#/definitions/stringMap" },
+    "triggerEventFiltersPathPattern": { "$ref": "#/definitions/stringMap" },
+    "allowUnauthenticated": { "type": "boolean" },
+    "maxInstances": { "type": "integer", "minimum": 0, "description": "Maximum instances. Set to 0 to clear the limit." },
+    "minInstances": { "type": "integer", "minimum": 0 },
+    "memory": { "type": "string", "minLength": 1 },
+    "cpu": {
+      "anyOf": [
+        { "type": "number" },
+        { "type": "string" }
+      ]
+    },
+    "concurrency": { "type": "integer", "minimum": 1 },
+    "timeout": { "type": "number", "exclusiveMinimum": 0 },
+    "envVars": { "$ref": "#/definitions/stringMap" },
+    "envVarsFile": { "type": "string", "pattern": "\\S" },
+    "secrets": {
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[^=,^\\s]+=[^:]+:[^,:\\s]+$"
+          }
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[^=,^\\s]+$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[^:]+:[^,:\\s]+$"
+          }
+        }
+      ]
+    },
+    "serviceAccount": { "type": "string" },
+    "vpcConnector": { "type": "string" },
+    "ingressSettings": {
+      "enum": ["all", "internal-only", "internal-and-gclb"]
+    },
+    "egressSettings": {
+      "enum": ["all", "private-ranges-only"]
+    },
+    "retry": { "type": "boolean", "description": "Retry a failed event-driven invocation." },
+    "cloudSqlInstance": { "type": "string" }
+  },
+  "definitions": {
+    "stringMap": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "propertyNames": {
+        "pattern": "^[^=,^\\s]+$"
+      }
+    }
+  },
+  "dependencies": {
+    "cpu": ["memory"]
+  },
+  "allOf": [
+    {
+      "if": { "required": ["envVars"], "properties": { "envVars": { "type": "object", "minProperties": 1 } } },
+      "then": { "not": { "required": ["envVarsFile"] } }
+    },
+    {
+      "if": {
+        "anyOf": [
+          { "required": ["triggerEventFilters"], "properties": { "triggerEventFilters": { "type": "object", "minProperties": 1 } } },
+          { "required": ["triggerEventFiltersPathPattern"], "properties": { "triggerEventFiltersPathPattern": { "type": "object", "minProperties": 1 } } }
+        ]
+      },
+      "then": {
+        "required": ["trigger", "triggerEventFilters"],
+        "properties": {
+          "trigger": { "const": "event" },
+          "triggerEventFilters": {
+            "type": "object",
+            "required": ["type"],
+            "properties": { "type": { "type": "string", "minLength": 1 } }
+          }
+        },
+        "not": { "anyOf": [{ "required": ["triggerEvent"] }, { "required": ["triggerValue"] }] }
+      },
+      "else": {
+        "oneOf": [
+          {
+            "properties": { "trigger": { "const": "http" }, "retry": { "const": false } },
+            "not": { "anyOf": [{ "required": ["triggerValue"] }, { "required": ["triggerEvent"] }, { "required": ["triggerLocation"] }] }
+          },
+          {
+            "required": ["trigger", "triggerValue"],
+            "properties": { "trigger": { "enum": ["topic", "bucket"] } },
+            "not": { "required": ["triggerEvent"] }
+          },
+          {
+            "required": ["trigger", "triggerEvent", "triggerValue"],
+            "properties": { "trigger": { "enum": ["resource", "event"] } }
+          }
+        ]
+      }
+    }
+  ]
+}

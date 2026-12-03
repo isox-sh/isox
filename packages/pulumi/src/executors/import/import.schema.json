@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Import a resource into a Pulumi stack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["target", "name", "id"],
+  "properties": {
+    "root": { "type": "string", "pattern": "\\S", "description": "Working directory relative to the workspace." },
+    "stack": { "type": "string", "pattern": "\\S" },
+    "target": { "type": "string", "pattern": "\\S", "description": "Pulumi resource type token." },
+    "name": { "type": "string", "pattern": "\\S", "description": "Logical name for the imported resource." },
+    "id": { "type": "string", "pattern": "\\S", "description": "Resource ID at the provider." },
+    "parent": { "type": "string", "pattern": "\\S", "description": "Parent resource URN or name=URN." },
+    "yes": { "type": "boolean" }
+  }
+}

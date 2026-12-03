@@ -1,0 +1,9 @@
+{
+  "migrations": {
+    "use-cloud-run-targets": {
+      "version": "0.1.0-alpha.1",
+      "description": "Use the Cloud Run build and serve executors for existing service projects.",
+      "implementation": "../../dist/gcp-cloud-run/migrations/use-cloud-run-targets.js"
+    }
+  }
+}

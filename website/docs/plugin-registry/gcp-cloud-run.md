@@ -12,7 +12,7 @@ with access to the project and region you deploy to.
 ## Scaffold a service
 
 ```sh
-npm install --save-dev @isox-sh/gcp-cloud-run @types/node@24
+npm install --save-dev @isox-sh/gcp-cloud-run@alpha @types/node@24
 npx isox init @isox-sh/gcp-cloud-run apps/api --project=my-gcp-project --region=europe-west1
 npx isox serve api
 ```
@@ -115,5 +115,5 @@ start it and wait for completion. Both deploy executors accept `dryRun: true`
 to preview the command with environment values and secret references redacted.
 Any declared build dependencies still run.
 
-See the [package README](https://github.com/isox-sh/plugins/tree/main/packages/gcp-cloud-run)
+See the [package README](https://github.com/isox-sh/isox/tree/main/packages/gcp-cloud-run)
 for scaling, environment variables, secrets, sidecars, and revision settings.

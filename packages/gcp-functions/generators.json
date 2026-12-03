@@ -1,0 +1,9 @@
+{
+  "generators": {
+    "init": {
+      "implementation": "../../dist/gcp-functions/generators/init.js",
+      "schema": "./src/generators/init.schema.json",
+      "description": "Create a TypeScript function with build, serve, and deploy targets."
+    }
+  }
+}

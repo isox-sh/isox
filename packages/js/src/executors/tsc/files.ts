@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto'
-import { lstat, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
+import { lstat, mkdir, open, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 
 import fg from 'fast-glob'
@@ -119,6 +119,53 @@ export interface OutputState {
 
 export function statePath(context: ExecutorContext): string {
   return join(context.workspaceRoot, '.isox', 'tsc', `${hash(context.projectRoot)}.json`)
+}
+
+export async function withOutputClaim<T>(
+  path: string,
+  roots: string[],
+  config: string,
+  context: ExecutorContext,
+  run: (claim: OutputState) => Promise<T>,
+): Promise<T> {
+  const directory = dirname(path)
+  if (await canonical(directory) !== directory) {
+    throw new Error('Symlink in TypeScript output-state directory.')
+  }
+
+  await mkdir(directory, { recursive: true })
+  const lockPath = `${path}.lock`
+  const claimPath = `${path}.claim`
+  const lock = await open(lockPath, 'wx').catch(error => {
+    if ((error as NodeJS.ErrnoException).code === 'EEXIST') {
+      throw new Error('Another TypeScript build is using this project. Stop it before building again.', { cause: error })
+    }
+
+    throw error
+  })
+
+  try {
+    const claim: OutputState = {
+      version: 1,
+      project: context.projectRoot,
+      config,
+      roots,
+      files: {}
+    }
+
+    // Publish before checking peers so simultaneous first builds cannot both claim an output.
+    await atomicWrite(claimPath, JSON.stringify(claim))
+    await checkOwners(path, roots, context)
+
+    return await run(claim)
+  } finally {
+    try {
+      await rm(claimPath, { force: true })
+    } finally {
+      await lock.close()
+      await rm(lockPath, { force: true })
+    }
+  }
 }
 
 export async function loadState(path: string): Promise<OutputState | undefined> {

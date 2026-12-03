@@ -43,7 +43,7 @@ interface Edit {
   value: string
 }
 
-function imports(file: ts.SourceFile) {
+function imports(file: ts.SourceFile, source: string) {
   const references: ImportReference[] = []
   const visit = (node: ts.Node) => {
     if (ts.isCallExpression(node)) {
@@ -53,7 +53,11 @@ function imports(file: ts.SourceFile) {
       const resolve = ts.isPropertyAccessExpression(expression) && ts.isIdentifier(expression.expression)
         && expression.expression.text === 'require' && expression.name.text === 'resolve'
       const literal = node.arguments[0]
-      if ((dynamic || required || resolve) && literal && ts.isStringLiteralLike(literal)) {
+      if (dynamic || required || resolve) {
+        if (!literal || !ts.isStringLiteralLike(literal)) {
+          throw new Error(`Standalone builds require literal module specifiers in ${source}.`)
+        }
+
         references.push({
           literal,
           call: node,
@@ -97,7 +101,7 @@ export async function rewriteImports({ root, output, emitted, compilerOptions, r
     }
 
     const edits: Edit[] = []
-    for (const { literal, call, dynamic } of imports(parsed)) {
+    for (const { literal, call, dynamic } of imports(parsed, source)) {
       const specifier = literal.text
       if (isBuiltin(specifier)) {
         continue

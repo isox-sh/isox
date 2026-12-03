@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Refresh Pulumi stack state",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "root": { "type": "string", "pattern": "\\S", "description": "Working directory relative to the workspace." },
+    "stack": { "type": "string", "pattern": "\\S" },
+    "skipPreview": { "type": "boolean" },
+    "yes": { "type": "boolean" }
+  }
+}

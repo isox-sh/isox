@@ -60,3 +60,29 @@ plans or failed scripts. This upgrades Isox packages; conversion from Nx is
 covered in the [Nx migration guide](/docs/nx-migration).
 
 To add migrations to a plugin, see [publishing migration scripts](/docs/plugin-migrations#publish-migration-scripts).
+
+## Upgrade Google Cloud plugins from 0.1.0-alpha.0
+
+The Cloud Run and Cloud Functions plugins now share the Isox release version.
+An upgrade from the original standalone packages selects the published
+`use-cloud-run-targets` and `use-functions-build` migrations when applicable.
+If you install the packages directly using your package manager, save the
+relevant entries below as `cloud-targets.json` and run
+`pnpm exec isox migrate --run-migrations cloud-targets.json` at the workspace root.
+Keep an entry only if its plugin is installed.
+
+```json
+{
+  "migrations": [
+    { "package": "@isox-sh/gcp-cloud-run", "name": "use-cloud-run-targets", "version": "0.1.0-alpha.1" },
+    { "package": "@isox-sh/gcp-functions", "name": "use-functions-build", "version": "0.1.0-alpha.1" }
+  ]
+}
+```
+
+The Cloud Run migration applies to projects with a Cloud Run deploy or deploy-job
+target. The Cloud Functions migration applies to projects with a Functions deploy
+or serve target. The migrations retain explicit cache settings and enable caching
+for compatible builds whose only declared output is `{projectRoot}/dist`.
+For a migrated Functions build, set `main` and `outputPath` to enable standalone
+deployment packaging. See the [build configuration](/docs/plugin-registry/gcp-functions#build-and-deploy).

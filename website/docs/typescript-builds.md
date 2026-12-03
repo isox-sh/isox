@@ -96,9 +96,10 @@ includes the required runtime dependencies. Use `dependencies` inside
 }
 ```
 
-The package uses CommonJS and replaces the declared output directory after a
-successful build. In Yarn 4 workspaces using the `node-modules` linker, Isox
-prunes the workspace lockfile and includes it with the package. Run
+Use a CommonJS entry and literal module specifiers. Isox replaces the declared
+output directory after a successful build. In Yarn 4 workspaces with a pinned
+`packageManager` such as `"yarn@4.18.0"` and the `node-modules` linker, Isox prunes
+the workspace lockfile and includes it with the package. Run
 `yarn install --immutable` in a fresh copy to check the artifact.
 
 ### Output cleanup
