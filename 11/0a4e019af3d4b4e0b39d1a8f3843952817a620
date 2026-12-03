@@ -1,0 +1,22 @@
+scripts/resume-alpha-10.mjs
+  s_eb04f27007226f::t_b3fdc208f17828 1-56,61-78
+  s_eb04f27007226f::t_2994e4ddb7e165 57-60
+.github/workflows/release.yml
+  s_eb04f27007226f::t_b3fdc208f17828 3,15,24-31,33-116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "110a4e019af3d4b4e0b39d1a8f3843952817a620",
+  "prompts": {},
+  "sessions": {
+    "s_eb04f27007226f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23bd3-d659-7423-8b1c-32691bbb19cf",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
