@@ -1,0 +1,19 @@
+website/docs/plugin-registry/gcp-cloud-run.md
+  s_cf42658bca07f9::t_50da8a84bb0840 22-23,30,41,49-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e0e2181b9ee36f64fd8c9c9125b86cab29fa76dc",
+  "prompts": {},
+  "sessions": {
+    "s_cf42658bca07f9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23c0b-26b9-7f01-b931-cbd7a2cf7c4e",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
