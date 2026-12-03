@@ -1,0 +1,75 @@
+website/docs/configuration.md
+  s_0a1c0be10408d1::t_20a998ca6ca2ea 181-183,187-188,192-193,197-198,202-204,208-210,214-215,219-221,223,225-226,246-248
+website/docs/plugin-registry/react-email.md
+  s_0a1c0be10408d1::t_20a998ca6ca2ea 1-53
+website/docs.json
+  s_0a1c0be10408d1::t_20a998ca6ca2ea 93-103,306-349
+website/docs/getting-started.md
+  s_0a1c0be10408d1::t_20a998ca6ca2ea 103,108-109
+website/approved-community-plugins.json
+  s_0a1c0be10408d1::t_20a998ca6ca2ea 81-136
+website/docs/cli.md
+  s_0a1c0be10408d1::t_20a998ca6ca2ea 17,24,49-51
+website/docs/migrations.md
+  s_0a1c0be10408d1::t_20a998ca6ca2ea 14,21-23,26-34
+website/docs/plugin-registry/gcp-cloud-run.md
+  s_0a1c0be10408d1::t_20a998ca6ca2ea 1-91
+website/docs/rspack.md
+  s_0a1c0be10408d1::t_20a998ca6ca2ea 4,7-8,11-12,14-15,18-19
+  s_0a1c0be10408d1::t_73c795b1bda9be 20
+website/docs/plugin-registry/gcp-storage.md
+  s_0a1c0be10408d1::t_20a998ca6ca2ea 1-62
+website/docs/plugin-registry/pulumi.md
+  s_0a1c0be10408d1::t_20a998ca6ca2ea 1-61
+website/docs/affected-and-ci.md
+  s_0a1c0be10408d1::t_20a998ca6ca2ea 10-11,166-168,172-173,177-178,182-183
+website/docs/custom-plugins.md
+  s_0a1c0be10408d1::t_20a998ca6ca2ea 25-28,33
+website/snippets/plugin-registry-data.mdx
+  s_0a1c0be10408d1::t_20a998ca6ca2ea 81-136
+website/docs/typescript-packages.md
+  s_0a1c0be10408d1::t_3351d7ff23ad7e 62-64
+  s_0a1c0be10408d1::t_20a998ca6ca2ea 3,7-52,56-61,65-66,68-95,99-107,111-119,123-128,132-135,137-139,143-145,160-164,166-169
+website/docs/plugin-registry/gcp-functions.md
+  s_0a1c0be10408d1::t_20a998ca6ca2ea 1-76
+website/docs/typescript-builds.md
+  s_0a1c0be10408d1::t_20a998ca6ca2ea 68,128
+packages/core/package.json
+  s_0a1c0be10408d1::t_20a998ca6ca2ea 18
+website/docs/plugin-helpers.md
+  s_0a1c0be10408d1::t_20a998ca6ca2ea 3,9-46,156
+website/docs/plugin-registry/vercel.md
+  s_0a1c0be10408d1::t_20a998ca6ca2ea 1-61
+website/docs/github-actions.md
+  s_0a1c0be10408d1::t_20a998ca6ca2ea 45,63,67-69,143
+website/docs/next.md
+  s_0a1c0be10408d1::t_20a998ca6ca2ea 4,7-8,11-12,14,17-19,30-31
+website/docs/typescript.md
+  s_0a1c0be10408d1::t_20a998ca6ca2ea 8-10,25,28,32-34,76,122-123,127-128,132-133,137-139,143-144,182-183
+website/docs/submit-plugin.md
+  s_0a1c0be10408d1::t_20a998ca6ca2ea 40
+website/docs/playwright.md
+  s_0a1c0be10408d1::t_20a998ca6ca2ea 4,7-9,12-13,15-17,20-25
+website/docs/plugin-registry.mdx
+  s_0a1c0be10408d1::t_20a998ca6ca2ea 13
+website/docs/introduction.mdx
+  s_0a1c0be10408d1::t_20a998ca6ca2ea 11,91-92,97-99
+pnpm-lock.yaml
+  s_0a1c0be10408d1::t_c982149c229c77 273-274,634-635,1268-1269,1576-1577,2102,2580,2634,2853,2855
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1359c6226b1f6e07c00e6ab8237e2a760cb911ed",
+  "prompts": {},
+  "sessions": {
+    "s_0a1c0be10408d1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23c50-5049-7111-8fa4-9bdbff9ab222",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
