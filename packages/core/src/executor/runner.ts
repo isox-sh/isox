@@ -5,6 +5,7 @@ import { runCachedTask } from '../cache/task'
 import { logger, LogLevels, pauseProgress } from '../logger'
 import { readWorkspaceSettings } from '../workspace/settings'
 import { mergeExecutorOptions, resolveCommandOptions } from './configuration'
+import { withTaskEnvironment } from './environment'
 import { nativeEntry, resolveExecutor } from './registry'
 import { createTaskGraph } from './task-graph'
 import { compactTaskOutput, reportTaskResult } from './task-logging'
@@ -16,6 +17,11 @@ import type { Executor, ExecutorContext, ExecutorOutput, ExecutorResult } from '
 
 interface NxExecutorModule {
   runNxExecutor: (options: Record<string, unknown>, context: ExecutorContext, pluginPackagePath: string) => Promise<ExecutorOutput>
+}
+
+export interface TaskExecutionOptions extends TaskCacheOptions {
+  /** Observe native watch results while the target is still running. */
+  onContinuousResult?: (result: ExecutorResult) => void | Promise<void>
 }
 
 export async function runExecutor(
@@ -61,7 +67,7 @@ export async function runExecutorTask(
   requestedConfiguration?: string,
   signal?: AbortSignal,
   optionOverrides: Record<string, unknown> = {},
-  cacheOptions: TaskCacheOptions = {},
+  executionOptions: TaskExecutionOptions = {},
   requireCompletion = false,
 ): Promise<void> {
   const root = resolve(workspaceRoot)
@@ -87,10 +93,6 @@ export async function runExecutorTask(
   }
 
   const { pkg, pkgJsonPath, isNxExecutor } = resolveExecutor(executorName, root, settings)
-  const executorFn = isNxExecutor
-    ? loadNxExecutor(root, pkgJsonPath)
-    : loadNativeExecutor(pkg, pkgJsonPath, executorName, taskLogger)
-
   const context: ExecutorContext = {
     workspaceRoot: root,
     projectRoot: resolve(root, project.root),
@@ -107,17 +109,30 @@ export async function runExecutorTask(
 
   const effectiveOptions = mergeExecutorOptions(command.executor, options, optionOverrides)
 
-  await runCachedTask(context, effectiveOptions, pkgJsonPath, isNxExecutor, cacheOptions, async () => {
-    const completed = await executeExecutor(executorFn, context, effectiveOptions, isNxExecutor)
-    if (requireCompletion && !completed && !signal?.aborted) {
-      throw new Error(`Prerequisite ${projectName}:${commandName} did not finish successfully. Continuous prerequisites are not supported.`)
-    }
+  await withTaskEnvironment(context, async () => {
+    const executorFn = isNxExecutor
+      ? loadNxExecutor(root, pkgJsonPath)
+      : loadNativeExecutor(pkg, pkgJsonPath, executorName, taskLogger)
 
-    return completed
+    const preparedOptions = executorFn.prepareOptions?.(effectiveOptions, context) ?? effectiveOptions
+    await runCachedTask(context, preparedOptions, pkgJsonPath, isNxExecutor, executionOptions, async () => {
+      const completed = await executeExecutor(executorFn, context, preparedOptions, isNxExecutor, executionOptions.onContinuousResult)
+      if (requireCompletion && !completed && !signal?.aborted) {
+        throw new Error(`Prerequisite ${projectName}:${commandName} did not finish successfully. Continuous prerequisites are not supported.`)
+      }
+
+      return completed
+    })
   })
 }
 
-async function executeExecutor(executorFn: Executor, context: ExecutorContext, options: Record<string, unknown>, isNxExecutor: boolean): Promise<boolean> {
+async function executeExecutor(
+  executorFn: Executor,
+  context: ExecutorContext,
+  options: Record<string, unknown>,
+  isNxExecutor: boolean,
+  onContinuousResult?: TaskExecutionOptions['onContinuousResult'],
+): Promise<boolean> {
   const { logger: taskLogger, projectName, signal } = context
   const executorName = context.command.executor
   const compact = compactTaskOutput(context)
@@ -177,6 +192,8 @@ async function executeExecutor(executorFn: Executor, context: ExecutorContext, o
           } else {
             report('error', `Build failed for ${projectName}. Watching for changes...`)
           }
+
+          await onContinuousResult?.(output)
         } else {
           assertSuccess(output)
         }

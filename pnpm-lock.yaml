@@ -190,6 +190,9 @@ importers:
       '@isox-sh/playwright':
         specifier: workspace:*
         version: link:dist/playwright
+      '@isox-sh/plugin':
+        specifier: workspace:*
+        version: link:dist/plugin
       '@isox-sh/rspack':
         specifier: workspace:*
         version: link:dist/rspack
@@ -251,9 +254,18 @@ importers:
 
   packages/core:
     dependencies:
+      '@typescript/typescript6':
+        specifier: ^6.0.2
+        version: 6.0.2
       ajv:
         specifier: ^8.20.0
         version: 8.20.0
+      dotenv:
+        specifier: ^16.6.1
+        version: 16.6.1
+      dotenv-expand:
+        specifier: ^12.0.3
+        version: 12.0.3
       ignore:
         specifier: ^7.0.14
         version: 7.0.14
@@ -263,9 +275,6 @@ importers:
       semver:
         specifier: ^7.8.5
         version: 7.8.5
-      typescript:
-        specifier: npm:@typescript/typescript6@^6.0.2
-        version: '@typescript/typescript6@6.0.2'
     devDependencies:
       '@types/semver':
         specifier: ^7.8.0
@@ -291,6 +300,9 @@ importers:
       '@isox-sh/eslint':
         specifier: workspace:*
         version: link:../../dist/eslint
+      '@isox-sh/plugin':
+        specifier: workspace:*
+        version: link:../../dist/plugin
       ajv:
         specifier: ^8.20.0
         version: 8.20.0
@@ -314,6 +326,16 @@ importers:
         specifier: ^1.65.1
         version: 1.65.1
     publishDirectory: ../../dist/playwright
+
+  packages/plugin:
+    dependencies:
+      '@isox-sh/core':
+        specifier: workspace:*
+        version: link:../../dist/core
+      ajv:
+        specifier: ^8.20.0
+        version: 8.20.0
+    publishDirectory: ../../dist/plugin
 
   packages/rspack:
     dependencies:
@@ -1262,6 +1284,14 @@ packages:
   detect-libc@2.1.2:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
     engines: {node: '>=8'}
+
+  dotenv-expand@12.0.3:
+    resolution: {integrity: sha512-uc47g4b+4k/M/SeaW1y4OApx+mtLWl92l5LMPP0GNXctZqELk+YGgOPIIC5elYmUH4OuoK3JLhuRUYegeySiFA==}
+    engines: {node: '>=12'}
+
+  dotenv@16.6.1:
+    resolution: {integrity: sha512-uBq4egWHTcTt33a72vpSG0z3HnPuIl6NqYcTrKEg2azoEyl2hpW0zqlxysq2pK9HlDIHyHyakeYaYnSAwd8bow==}
+    engines: {node: '>=12'}
 
   es-module-lexer@2.3.2:
     resolution: {integrity: sha512-poHGpORABojJJucnV9KbOavETW8lBVnphkW77ER5/BQ5Fz7oXSoCNek7IH3vR5nRjdsEz926ibFYX8KtLQmdyw==}
@@ -2560,6 +2590,12 @@ snapshots:
   deep-is@0.1.4: {}
 
   detect-libc@2.1.2: {}
+
+  dotenv-expand@12.0.3:
+    dependencies:
+      dotenv: 16.6.1
+
+  dotenv@16.6.1: {}
 
   es-module-lexer@2.3.2: {}
 

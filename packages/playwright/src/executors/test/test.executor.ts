@@ -1,20 +1,25 @@
-import { runProcess } from '@isox-sh/core'
+import { join } from 'node:path'
 
-import { testArgs, validateShard } from './options'
+import { runProcess } from '@isox-sh/core'
+import { defineExecutor } from '@isox-sh/plugin'
+
+import { testArgs, validateShardIndex } from './options'
 
 import type { PlaywrightOptions } from './options'
-import type { ExecutorContext } from '@isox-sh/core'
 
-export default async function test(options: PlaywrightOptions, context: ExecutorContext) {
-  const args = testArgs(options, context.workspaceRoot, context.projectRoot)
-  if (options.shard !== undefined) {
-    validateShard(options.shard)
-    args.push(`--shard=${options.shard}`)
+export default defineExecutor<PlaywrightOptions>({
+  schema: join(__dirname, 'test.schema.json'),
+  async execute(options, context) {
+    const args = await testArgs(options, context.workspaceRoot, context.projectRoot)
+    if (options.shard !== undefined) {
+      validateShardIndex(options.shard)
+      args.push(`--shard=${options.shard}`)
+    }
+
+    return runProcess(process.execPath, args, {
+      cwd: context.projectRoot,
+      signal: context.signal,
+      output: 'pipe'
+    })
   }
-
-  return runProcess(process.execPath, args, {
-    cwd: context.projectRoot,
-    signal: context.signal,
-    output: 'pipe'
-  })
-}
+})

@@ -15,11 +15,20 @@ export function handleProcessCancellation(
   onError: (error: unknown) => void,
   gracePeriodMs = 2_000,
 ): ProcessCleanup {
-  let timer: ReturnType<typeof setTimeout> | undefined
-  let finish!: () => void
+  let deadline: ReturnType<typeof setTimeout> | undefined
+  let poll: ReturnType<typeof setInterval> | undefined
+  let resolveFinished!: () => void
   const finished = new Promise<void>(resolve => {
-    finish = resolve
+    resolveFinished = resolve
   })
+
+  const finish = () => {
+    clearTimeout(deadline)
+    clearInterval(poll)
+    deadline = undefined
+    resolveFinished()
+  }
+
   const kill = async (force = false) => {
     if (!child.pid) {
       return
@@ -53,8 +62,12 @@ export function handleProcessCancellation(
     }
 
     void kill()
-    timer = setTimeout(() => {
-      void kill(true).finally(finish)
+    deadline = setTimeout(() => {
+      if (processGroupExited(child)) {
+        finish()
+      } else {
+        void kill(true).finally(finish)
+      }
     }, gracePeriodMs)
   }
 
@@ -66,12 +79,32 @@ export function handleProcessCancellation(
 
   const cleanup = () => {
     signal?.removeEventListener('abort', abort)
-    // A closed launcher does not mean its descendants finished cancellation.
-    if (!signal?.aborted) {
-      clearTimeout(timer)
+    if (!signal?.aborted || processGroupExited(child)) {
       finish()
+    } else if (deadline !== undefined && poll === undefined) {
+      // The launcher has closed, so there is no event for the remaining group members.
+      poll = setInterval(() => {
+        if (processGroupExited(child)) {
+          finish()
+        }
+      }, 50)
     }
   }
 
   return Object.assign(cleanup, { finished })
+}
+
+function processGroupExited(child: ChildProcess): boolean {
+  if (process.platform === 'win32' || !child.pid) {
+    return false
+  }
+
+  // The launcher can close before its descendants exit. Keep the kill timer while any remain.
+  try {
+    process.kill(-child.pid, 0)
+  } catch (error) {
+    return (error as NodeJS.ErrnoException).code === 'ESRCH'
+  }
+
+  return false
 }

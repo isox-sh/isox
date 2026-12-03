@@ -56,6 +56,7 @@ jobs:
       plan: ${{ toJSON(matrix) }}
       head: ${{ needs.plan.outputs.head }}
       timeoutMinutes: 15
+      bootstrapIsox: true
 
 # Temporarily disabled; retain the matrix for re-enabling later.
 #  foundation:

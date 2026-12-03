@@ -1,0 +1,90 @@
+name: Set up an Isox workspace
+description: Detect the package manager and install the caller workspace dependencies.
+inputs:
+  nodeVersion:
+    description: Node.js version.
+    default: '24'
+  workingDirectory:
+    description: Workspace directory relative to GITHUB_WORKSPACE.
+    default: '.'
+  registryUrl:
+    description: Optional npm registry URL.
+    default: ''
+  cacheDependencies:
+    description: Cache the detected package manager's download store using the workspace lockfile.
+    default: 'true'
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v7
+      with:
+        node-version: ${{ inputs.nodeVersion }}
+        package-manager-cache: false
+        registry-url: ${{ inputs.registryUrl }}
+
+    - name: Detect package manager
+      id: manager
+      shell: bash
+      working-directory: ${{ inputs.workingDirectory }}
+      run: node "$GITHUB_ACTION_PATH/detect-package-manager.mjs"
+
+    - name: Enable package manager
+      if: steps.manager.outputs.name != 'npm'
+      shell: bash
+      working-directory: ${{ inputs.workingDirectory }}
+      env:
+        ISOX_PACKAGE_MANAGER: ${{ steps.manager.outputs.name }}
+        ISOX_COREPACK_FALLBACK: ${{ steps.manager.outputs.corepackFallback }}
+      run: |
+        if ! command -v corepack >/dev/null; then
+          npm install --global corepack
+        fi
+        corepack enable "$ISOX_PACKAGE_MANAGER"
+        if [[ -n "$ISOX_COREPACK_FALLBACK" ]]; then
+          corepack install --global "$ISOX_COREPACK_FALLBACK"
+        fi
+        echo 'COREPACK_ENABLE_AUTO_PIN=0' >> "$GITHUB_ENV"
+
+    - name: Locate dependency cache
+      if: inputs.cacheDependencies == 'true'
+      id: dependencies
+      shell: bash
+      working-directory: ${{ inputs.workingDirectory }}
+      env:
+        ISOX_PACKAGE_MANAGER: ${{ steps.manager.outputs.name }}
+      run: node "$GITHUB_ACTION_PATH/dependency-cache.mjs"
+
+    - name: Restore dependency cache
+      if: steps.dependencies.outputs.key != ''
+      id: restore-dependencies
+      uses: actions/cache/restore@v5
+      with:
+        path: ${{ steps.dependencies.outputs.path }}
+        key: ${{ steps.dependencies.outputs.key }}
+
+    - name: Install workspace dependencies
+      shell: bash
+      working-directory: ${{ inputs.workingDirectory }}
+      env:
+        ISOX_PACKAGE_MANAGER: ${{ steps.manager.outputs.name }}
+      run: |
+        case "$ISOX_PACKAGE_MANAGER" in
+          pnpm) pnpm install --frozen-lockfile ;;
+          yarn)
+            if [[ "$(yarn --version)" == 1.* ]]; then
+              yarn install --frozen-lockfile
+            else
+              yarn install --immutable
+            fi
+            ;;
+          npm) npm ci ;;
+        esac
+
+    - name: Save dependency cache
+      if: steps.dependencies.outputs.key != '' && steps.restore-dependencies.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v5
+      with:
+        path: ${{ steps.dependencies.outputs.path }}
+        key: ${{ steps.dependencies.outputs.key }}

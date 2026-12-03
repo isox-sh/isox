@@ -8,11 +8,16 @@ Use one planning job to select projects, then pass its exact plan and commit to 
 
 ## GitHub Actions
 
-The actions run on Node.js 24 and require `@isox-sh/cli` and the project's executor
-plugins in the workspace dependencies. Install dependencies in both planning and
-worker jobs. The actions invoke that installed CLI without downloading packages.
-Use `cliPath` to select a custom built CLI JavaScript entry point relative to
-`workingDirectory`. `workingDirectory` selects a nested workspace.
+Install the project's executor plugins in both planning and worker jobs. The
+shared setup detects npm, pnpm, or Yarn from the workspace's `packageManager`
+in `package.json` or its lockfile. Use a lockfile and set `packageManager` if the
+workspace has lockfiles for more than one manager. Modern Yarn workspaces use
+`nodeLinker: node-modules`.
+
+Set `isoxVersion` to an npm version or dist-tag for `@isox-sh/cli`. Use the same
+pin for planning and for every shard. The actions launch it with `npx`, `pnpm dlx`,
+or `yarn dlx`. Yarn Classic uses `npx` to launch the CLI. Use `workingDirectory` to
+select a nested workspace and `cliPath` to select a built CLI relative to it.
 
 ```yaml
 name: Affected tests
@@ -31,38 +36,43 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
+      - uses: isox-sh/isox/actions/setup-workspace@main
       - uses: isox-sh/isox/actions/cache@main
-      - run: npm ci
       # Declare test prerequisites with dependsOn, or prepare their outputs here.
       - uses: isox-sh/isox/actions/plan@main
         id: plan
         with:
+          isoxVersion: '1.0.0-alpha.9'
           targets: test
           targetOptions: '{"test":{"maxJobs":3,"parallel":2}}'
 
   test:
     needs: setup
     if: needs.setup.outputs.hasPlan == 'true'
-    runs-on: ubuntu-latest
+    uses: isox-sh/isox/.github/workflows/shard.yml@main
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.setup.outputs.matrix) }}
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-      - uses: isox-sh/isox/actions/cache@main
-      - run: npm ci
-      # This worker expands declared dependsOn tasks; prepare any other required outputs here.
-      - uses: isox-sh/isox/actions/run-many@main
-        with:
-          plan: ${{ toJSON(matrix) }}
-          head: ${{ needs.setup.outputs.head }}
+    with:
+      target: ${{ matrix.target }}
+      index: ${{ matrix.index }}
+      count: ${{ matrix.count }}
+      weight: ${{ matrix.weight }}
+      plan: ${{ toJSON(matrix) }}
+      head: ${{ needs.setup.outputs.head }}
+      isoxVersion: '1.0.0-alpha.9'
 ```
+
+The reusable shard checks out the planned caller commit and defaults
+`isoxVersion` to `latest`. The standalone plan and run-many actions use the
+workspace's installed CLI when `isoxVersion` is omitted. The setup action and
+reusable workflows default `nodeVersion` to `24`.
+
+The setup action and reusable shard enable dependency caching by default. The
+cache uses the detected package manager's download directory and a key derived
+from the workspace lockfile. Each job still runs the locked install. To disable
+caching, set `cacheDependencies: 'false'` on the setup action or
+`cacheDependencies: false` on the reusable shard. The release workflow disables it.
 
 The [cache action](https://github.com/isox-sh/isox/tree/main/actions/cache) restores
 `.isox` across compatible runners and later commits, then saves an updated
@@ -113,6 +123,50 @@ or coordinate with other jobs. Builds that replace the running CLI or a selected
 executor run alone while their outputs change, so
 other workers keep access to their runtime files. Independent application builds
 continue to use the configured parallelism.
+
+## Workspace releases
+
+Call the reusable release workflow from a manually dispatched workflow on a
+branch. Grant `contents: write` for tags and GitHub releases and `id-token: write`
+for npm trusted publishing.
+
+```yaml
+jobs:
+  release:
+    uses: isox-sh/isox/.github/workflows/release-workspace.yml@main
+    permissions:
+      contents: write
+      id-token: write
+    with:
+      channel: alpha
+      dryRun: true
+      isoxVersion: '1.0.0-alpha.9'
+```
+
+The release workflow detects the package manager and defaults `isoxVersion` to
+`latest`. It uses the selected CLI to run the version target and rebuild
+packages for publishing.
+
+The default version target is `workspace:version` with the `production`
+configuration. Use an installed `@isox-sh/semver` and configure the target's
+release steps in your project. To publish public packages from `packages/*`,
+use a post target that runs the provided script with the release values.
+
+```json
+{
+  "executor": "core:run-command",
+  "options": {
+    "command": "node \"$ISOX_RELEASE_SCRIPT\" --root . --build-target build --version={version} --tag={npmTag}"
+  }
+}
+```
+
+The script rebuilds the workspace, reads each public package's
+`publishConfig.directory` inside `dist`, and checks all tarballs before
+publishing in dependency order. Place the npm post target before tag push and
+GitHub release targets. Dry runs show the version plan and skip post targets.
+Configure npm trusted publishing using the caller repository and the caller's
+workflow filename. [npm trusted publishers](https://docs.npmjs.com/trusted-publishers/)
 
 ### Migrating nx-extend workflows
 

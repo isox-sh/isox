@@ -233,7 +233,7 @@ test('caches terminal output without artifacts and invalidates on shared lint co
   assert.equal(first.status, 0, first.stderr + first.stdout)
   assert.match(first.stdout, /no-unused-vars/)
   assert.doesNotMatch(first.stdout, /Cache hit/)
-  const cached = run('--max-warnings=-1')
+  const cached = run('--max-warnings=-1', '--options={"fix":false}')
 
   assert.equal(cached.status, 0, cached.stderr + cached.stdout)
   assert.match(cached.stdout, /Cache hit/)

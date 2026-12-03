@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { isBuiltin } from 'node:module'
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 
-import ts from 'typescript'
+import ts from '@typescript/typescript6'
 
 import { resolveCommandOptions } from '../executor/configuration'
 import { readSourceDependencies } from '../utils/source-dependencies'

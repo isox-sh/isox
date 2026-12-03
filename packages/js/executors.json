@@ -1,5 +1,10 @@
 {
   "executors": {
+    "node": {
+      "implementation": "../../dist/js/executors/node/node.executor.js",
+      "schema": "../../dist/js/executors/node/node.schema.json",
+      "description": "Run the compiled entry point of a build target with optional rebuilds and restarts."
+    },
     "tsc": {
       "implementation": "../../dist/js/executors/tsc/tsc.executor.js",
       "schema": "../../dist/js/executors/tsc/tsc.schema.json",

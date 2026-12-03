@@ -1,8 +1,14 @@
+import { join } from 'node:path'
+
+import { defineExecutor } from '@isox-sh/plugin'
+
 import { bundlerArgs, runNext } from '../run'
 
 import type { BuildOptions } from '../run'
-import type { ExecutorContext } from '@isox-sh/core'
 
-export default async function build(options: BuildOptions, context: ExecutorContext) {
-  return runNext('build', bundlerArgs(options), context)
-}
+export default defineExecutor<BuildOptions>({
+  schema: join(__dirname, 'build.schema.json'),
+  async execute(options, context) {
+    return runNext('build', bundlerArgs(options), context)
+  }
+})

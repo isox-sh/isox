@@ -28,6 +28,7 @@
     "@isox-sh/next": "workspace:*",
     "@isox-sh/nx": "workspace:*",
     "@isox-sh/playwright": "workspace:*",
+    "@isox-sh/plugin": "workspace:*",
     "@isox-sh/rspack": "workspace:*",
     "@isox-sh/vitest": "workspace:*",
     "@stylistic/eslint-plugin": "^5.10.0",

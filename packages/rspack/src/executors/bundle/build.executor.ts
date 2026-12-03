@@ -1,8 +1,14 @@
+import { join } from 'node:path'
+
+import { defineExecutor } from '@isox-sh/plugin'
+
 import { runRspack } from '../run'
 
 import type { RspackOptions } from '../run'
-import type { ExecutorContext } from '@isox-sh/core'
 
-export default async function build(options: RspackOptions, context: ExecutorContext) {
-  return runRspack('build', options, context)
-}
+export default defineExecutor<RspackOptions>({
+  schema: join(__dirname, 'build.schema.json'),
+  async execute(options, context) {
+    return runRspack('build', options, context)
+  }
+})

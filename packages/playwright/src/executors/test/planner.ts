@@ -4,14 +4,18 @@ import { join } from 'node:path'
 
 import { positiveInteger, runProcess } from '@isox-sh/core'
 
-import { testArgs, validateShard } from './options'
+import { testArgs, validateShardIndex } from './options'
 
 import type { PlaywrightOptions } from './options'
 import type { ExecutorPlannerContext } from '@isox-sh/core'
 
 function requestedJobs(options: PlaywrightOptions, plannerOptions: Record<string, unknown>): number | undefined {
   if (options.shard !== undefined) {
-    validateShard(options.shard)
+    if (typeof options.shard !== 'string' || !/^[1-9]\d*\/[1-9]\d*$/.test(options.shard)) {
+      throw new Error('Playwright shard must be current/total, for example 2/3.')
+    }
+
+    validateShardIndex(options.shard)
 
     return undefined
   }
@@ -33,8 +37,12 @@ function shards(total: number) {
 }
 
 async function automaticShards(options: PlaywrightOptions, context: ExecutorPlannerContext, reportDir: string) {
+  if (options.configFile !== undefined && (typeof options.configFile !== 'string' || !options.configFile.trim())) {
+    throw new Error('Playwright configFile must be a non-empty string.')
+  }
+
   const args = [
-    ...testArgs(options, context.workspaceRoot, context.projectRoot),
+    ...await testArgs(options, context.workspaceRoot, context.projectRoot),
     '--list', '--pass-with-no-tests', '--add-reporter', join(__dirname, 'count-reporter.js')
   ]
   // Configured reporters may filter tests. Isolate their standard report files during discovery.
