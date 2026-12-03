@@ -1,0 +1,39 @@
+packages/vitest/src/executors/test/test.executor.ts
+  s_0a1c0be10408d1::t_9dd5567a7f8efa 8,21
+  s_0a1c0be10408d1::t_76ba0debb09793 9,22
+  s_0a1c0be10408d1::t_68afc370eb5381 23-24
+  s_0a1c0be10408d1::t_e26881998711d2 25
+packages/vitest/tests/executor.test.mjs
+  s_0a1c0be10408d1::t_9dd5567a7f8efa 82,85,87,99,102,144
+  s_0a1c0be10408d1::t_646e5f937f1089 140-143,145
+  s_0a1c0be10408d1::t_9e4fced8a05654 83-84,88-92,94-98,100-101,103-104
+  s_0a1c0be10408d1::t_68afc370eb5381 3,93
+  s_0a1c0be10408d1::t_0ebb9835f5bcbd 86
+website/docs/vitest.md
+  s_0a1c0be10408d1::t_9e4fced8a05654 104,108-110,114-118
+  s_0a1c0be10408d1::t_9dd5567a7f8efa 111-113
+packages/vitest/src/executors/test/test.schema.json
+  s_0a1c0be10408d1::t_9dd5567a7f8efa 13
+  s_0a1c0be10408d1::t_76ba0debb09793 11-12,14-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f7b2065c09541d6564b188b7f25867a6f4ad4ce1",
+  "prompts": {},
+  "humans": {
+    "h_b13471b77746e9": {
+      "author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  },
+  "sessions": {
+    "s_0a1c0be10408d1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23c50-5049-7111-8fa4-9bdbff9ab222",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
