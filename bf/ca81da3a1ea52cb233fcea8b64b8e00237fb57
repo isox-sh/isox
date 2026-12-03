@@ -1,0 +1,33 @@
+packages/js/src/executors/tsc/tsc.schema.json
+  s_0a1c0be10408d1::t_81cf47dd744a79 54
+  s_0a1c0be10408d1::t_c57fda316297b1 52-53,55-56
+packages/js/tests/package-json.test.mjs
+  s_0a1c0be10408d1::t_81cf47dd744a79 76,82,96-101
+  s_0a1c0be10408d1::t_c57fda316297b1 22,83-95
+  s_0a1c0be10408d1::t_946a79a27307a0 102-103
+website/docs/typescript-builds.md
+  s_0a1c0be10408d1::t_81cf47dd744a79 66
+website/docs/typescript-packages.md
+  s_0a1c0be10408d1::t_c57fda316297b1 15,18
+  s_0a1c0be10408d1::t_81cf47dd744a79 16-17
+packages/js/src/helpers/package-json.ts
+  s_0a1c0be10408d1::t_81cf47dd744a79 21,396
+  s_0a1c0be10408d1::t_c57fda316297b1 22,392,397
+  s_0a1c0be10408d1::t_44adddb261329f 398-399
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bfca81da3a1ea52cb233fcea8b64b8e00237fb57",
+  "prompts": {},
+  "sessions": {
+    "s_0a1c0be10408d1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23c50-5049-7111-8fa4-9bdbff9ab222",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
