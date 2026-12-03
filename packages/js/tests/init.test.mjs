@@ -9,6 +9,10 @@ import { fixture } from './fixture.mjs'
 const require = createRequire(import.meta.url)
 const fs = require('node:fs/promises')
 const { default: init } = require('../../../dist/js/generators/init')
+const lintDefaults = {
+  cache: true,
+  inputs: ['default', '{workspaceRoot}/eslint.config.*']
+}
 
 for (const code of ['ENOTSUP', 'EPERM', 'EXDEV']) {
   test(`initialization creates every config when hard links fail with ${code}`, async t => {
@@ -75,7 +79,8 @@ test('initialization registers build cache defaults matching the scaffold output
       'js:tsc': {
         cache: true,
         outputs: ['{workspaceRoot}/dist/{projectRoot}']
-      }
+      },
+      'eslint:lint': lintDefaults
     },
   })
   assert.equal(project.targets.build.executor, 'js:tsc')
@@ -100,7 +105,12 @@ test('initialization preserves configured scoped defaults, including cache opt-o
     projectRoot: join(root, 'packages/created'),
     projectName: 'created'
   })
-  assert.deepEqual(JSON.parse(await fs.readFile(join(root, 'isox.json'), 'utf8')), settings)
+  assert.deepEqual(JSON.parse(await fs.readFile(join(root, 'isox.json'), 'utf8')), {
+    targetDefaults: {
+      ...settings.targetDefaults,
+      'eslint:lint': lintDefaults
+    }
+  })
 })
 
 test('a different workspace output layout gets a local override matching the new compiler config', async t => {
@@ -124,7 +134,12 @@ test('a different workspace output layout gets a local override matching the new
   const project = JSON.parse(await fs.readFile(join(projectRoot, 'project.json'), 'utf8'))
 
   assert.deepEqual(project.targets.build.outputs, ['{workspaceRoot}/dist/{projectRoot}'])
-  assert.deepEqual(JSON.parse(await fs.readFile(join(root, 'isox.json'), 'utf8')), settings)
+  assert.deepEqual(JSON.parse(await fs.readFile(join(root, 'isox.json'), 'utf8')), {
+    targetDefaults: {
+      ...settings.targetDefaults,
+      'eslint:lint': lintDefaults
+    }
+  })
 })
 
 test('initialization updates one root editor config while preserving JSONC and custom settings', async t => {
