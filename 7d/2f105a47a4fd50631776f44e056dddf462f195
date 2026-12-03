@@ -1,0 +1,28 @@
+packages/core/src/executor/cancellation.ts
+  h_b13471b77746e9 24
+  s_ec57ce747e10e0::t_05e70facdfe705 31
+  s_ec57ce747e10e0::t_b685c75742e1f1 18-20,22,25-30,65-70,84-90
+packages/core/tests/executor-lifecycle.test.mjs
+  s_ec57ce747e10e0::t_525c2af081fbcd 226-260
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7d2f105a47a4fd50631776f44e056dddf462f195",
+  "prompts": {},
+  "humans": {
+    "h_b13471b77746e9": {
+      "author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  },
+  "sessions": {
+    "s_ec57ce747e10e0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23ba4-2799-79f2-8719-6e766fdd1e5a",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
