@@ -1,3 +1,7 @@
 packages:
   - 'packages/*'
   - 'e2e/next'
+
+overrides:
+  # ESLint uses TypeScript 6. The native compiler is installed for builds.
+  '@typescript-eslint/typescript-estree@8.74.0>@typescript/native': '-'
