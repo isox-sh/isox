@@ -223,6 +223,41 @@ test.skipIf(process.platform === 'win32')('descendants retain their cleanup grac
   assert.equal(await waitFor('cleaned'), 'yes')
 })
 
+test.skipIf(process.platform === 'win32')('cancellation finishes before the deadline when descendants exit', async () => {
+  const { handleProcessCancellation } = require('../../../dist/core')
+  const controller = new AbortController()
+  let groupExited = false
+  const kill = vi.spyOn(process, 'kill').mockImplementation(() => {
+    if (groupExited) {
+      throw Object.assign(new Error('Process group has exited'), { code: 'ESRCH' })
+    }
+
+    return true
+  })
+  vi.useFakeTimers()
+
+  try {
+    const cleanup = handleProcessCancellation({ pid: 1234 }, controller.signal, assert.fail, 2_000)
+    let finished = false
+    void cleanup.finished.then(() => {
+      finished = true
+    })
+    controller.abort()
+    cleanup()
+    await vi.advanceTimersByTimeAsync(100)
+    assert.equal(finished, false)
+
+    groupExited = true
+    await vi.advanceTimersByTimeAsync(100)
+    assert.equal(finished, true)
+    assert.equal(vi.getTimerCount(), 0)
+    assert.deepEqual(kill.mock.calls.filter(([, signal]) => signal !== 0), [[-1234, 'SIGTERM']])
+  } finally {
+    vi.useRealTimers()
+    kill.mockRestore()
+  }
+})
+
 test('shell command cancellation stops descendants as well as the shell', async t => {
   const { root, workspace, logger } = await fixture(t, 'module.exports = () => ({ success: true })')
 
