@@ -1,0 +1,38 @@
+packages/eslint/tests/executor.test.mjs
+  s_0a1c0be10408d1::t_328fed1b17a5c3 271,273-279,281-283
+  s_0a1c0be10408d1::t_b2b0e2a1dd68de 284
+  s_0a1c0be10408d1::t_11a363167239a1 269-270,272,280,285-311
+packages/core/src/executor/types.ts
+  s_0a1c0be10408d1::t_d0159bf39e0e31 31-32
+packages/eslint/src/executors/lint/lint.executor.ts
+  s_0a1c0be10408d1::t_f9557d362d94f5 53-54
+  s_0a1c0be10408d1::t_d0159bf39e0e31 5-6,17,47-52,55-57
+packages/core/src/executor/runner.ts
+  s_0a1c0be10408d1::t_11a363167239a1 118
+  s_0a1c0be10408d1::t_f9557d362d94f5 119-122
+  s_0a1c0be10408d1::t_d0159bf39e0e31 123-125
+packages/eslint/src/generators/add.ts
+  s_0a1c0be10408d1::t_d0159bf39e0e31 3,28
+website/docs/eslint.md
+  s_0a1c0be10408d1::t_11a363167239a1 111-112
+  s_0a1c0be10408d1::t_d0159bf39e0e31 93-94,109-110
+  s_0a1c0be10408d1::t_f9557d362d94f5 107-108
+packages/eslint/src/cache-inputs.ts
+  s_0a1c0be10408d1::t_d0159bf39e0e31 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "688cfd1ea040f492fd174d9b4b9ab767e115ad77",
+  "prompts": {},
+  "sessions": {
+    "s_0a1c0be10408d1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23c50-5049-7111-8fa4-9bdbff9ab222",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
