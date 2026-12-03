@@ -1,0 +1,23 @@
+packages/plugin/src/define-executor.ts
+  s_ec57ce747e10e0::t_7c10f7ab93b283 47-49
+  s_ec57ce747e10e0::t_b685c75742e1f1 50-53,55-59,61-64,66-67
+tests/plugin.test.mjs
+  s_ec57ce747e10e0::t_05e70facdfe705 16-24,28-31
+  s_ec57ce747e10e0::t_525c2af081fbcd 1-15,25-27,32-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b88009dd4215e62aceea3f86d47ad7c435e3f6fd",
+  "prompts": {},
+  "sessions": {
+    "s_ec57ce747e10e0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23ba4-2799-79f2-8719-6e766fdd1e5a",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
