@@ -19,6 +19,7 @@ test('generates package metadata, workspace versions, exports, and additional en
     main: './dist/index.js',
     types: './dist/index.d.ts',
     license: 'MIT',
+    packageManager: 'pnpm@12.15.0',
     files: ['dist'],
     scripts: { build: 'obsolete' },
     devDependencies: { tooling: '*' },
@@ -72,9 +73,32 @@ test('generates package metadata, workspace versions, exports, and additional en
   assert.deepEqual(generated.peerDependencies, { '@fixture/core': '1.2.3-beta.1+build' })
   assert.equal(generated.devDependencies, undefined)
   assert.equal(generated.scripts, undefined)
+  assert.equal(generated.packageManager, source.packageManager)
   assert.deepEqual(JSON.parse(await read('package.json')), source)
   assert.equal(Object.hasOwn(generated, 'files'), false)
   assert.equal(projectRoot.endsWith('demo package'), true)
+})
+
+test('removes packageManager when explicitly enabled', async t => {
+  const { write, read, context } = await fixture(t)
+  const source = {
+    name: '@fixture/demo',
+    version: '1.0.0',
+    packageManager: 'pnpm@12.15.0'
+  }
+
+  await write('package.json', source)
+  assert.deepEqual(await tsc({
+    generatePackageJson: true,
+    removePackageManager: false
+  }, context), { success: true })
+  assert.equal(JSON.parse(await read('dist/package.json')).packageManager, source.packageManager)
+
+  assert.deepEqual(await tsc({
+    generatePackageJson: true,
+    removePackageManager: true
+  }, context), { success: true })
+  assert.equal(Object.hasOwn(JSON.parse(await read('dist/package.json')), 'packageManager'), false)
 })
 
 test('packages plugin registries with implementations and schemas, without root exports', async t => {

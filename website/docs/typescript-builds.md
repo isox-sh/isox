@@ -63,6 +63,7 @@ files, so new declarations trigger a rebuild after dependencies are compiled.
 | `clean` | `true` | Remove stale, unchanged files recorded by previous compilations |
 | `assets` | `[]` | Asset patterns with `input`, `glob`, optional `output`, and `ignore` |
 | `generatePackageJson` | `false` | Generate a distributable manifest in `outDir` |
+| `removePackageManager` | `false` | Omit `packageManager` from the generated manifest |
 | `generateExportsField` | `false` | Add inferred root and configured subpath exports |
 | `additionalEntryPoints` | None | Map export subpaths to output-relative paths or condition maps. Requires `generateExportsField` and `generatePackageJson`. |
 | `watch` | `false` | Keep rebuilding after input changes |

@@ -59,7 +59,9 @@ A source manifest must have a name and a valid version. Without one, Isox uses
 the project name and the root's version, falling back to `0.0.0`. It copies
 package metadata, preserves runtime, optional, and peer dependencies, and
 removes scripts, dev dependencies, workspace settings, and the `files` allowlist
-from the generated manifest. The source manifest stays intact.
+from the generated manifest. Set `removePackageManager: true` in the build target
+or helper options to omit the source manifest’s `packageManager` field. The
+source manifest stays intact.
 
 For a library without explicit entry points, the compiler's `index.js`,
 `index.mjs`, or `index.cjs` and corresponding declarations supply defaults.

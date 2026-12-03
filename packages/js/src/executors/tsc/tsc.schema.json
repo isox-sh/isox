@@ -49,6 +49,11 @@
       "type": "boolean",
       "default": false
     },
+    "removePackageManager": {
+      "type": "boolean",
+      "default": false,
+      "description": "Remove the packageManager field from the generated manifest."
+    },
     "generateExportsField": {
       "type": "boolean",
       "default": false

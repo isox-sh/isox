@@ -8,6 +8,17 @@
       "minLength": 1,
       "pattern": "\\S",
       "description": "Vitest configuration path relative to the workspace root, or absolute. Defaults to Vitest's config discovery in the project root."
+    },
+    "runTestsByPath": {
+      "description": "Filter tests by path using Vitest's built-in matching. Paths are absolute or relative to the project root.",
+      "anyOf": [
+        { "type": "string", "pattern": "\\S" },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "\\S" }
+        }
+      ]
     }
   },
   "additionalProperties": false
