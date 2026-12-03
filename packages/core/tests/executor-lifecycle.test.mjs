@@ -487,6 +487,8 @@ test('a cancelled waiter completes while the active environment is still in use'
 test('nested failure waits for children before restoring the environment', async t => {
   const { root } = await fixture(t, '')
   const { withTaskEnvironment } = require('../../../dist/core/executor/environment')
+  vi.stubEnv('ISOX_TEST_NESTED', undefined)
+  t.onTestFinished(() => vi.unstubAllEnvs())
   const run = (commandName, execute) => withTaskEnvironment({
     projectRoot: root,
     workspaceRoot: root,
@@ -494,22 +496,43 @@ test('nested failure waits for children before restoring the environment', async
   }, execute)
   await writeFile(join(root, '.env.outer'), 'ISOX_TEST_NESTED=outer')
   await writeFile(join(root, '.env.slow'), 'ISOX_TEST_NESTED=slow')
+  const started = Promise.withResolvers()
+  const release = Promise.withResolvers()
+  let outerSettled = false
   let child
-  await assert.rejects(run('outer', async () => {
+  const rejected = assert.rejects(run('outer', async () => {
     const failure = run('fail', () => {
       throw new Error('failed')
     })
     child = run('slow', async () => {
-      await new Promise(resolve => setImmediate(resolve))
+      started.resolve()
+      await release.promise
       assert.equal(process.env.ISOX_TEST_NESTED, 'slow')
     })
     await Promise.all([failure, child])
-  }), /failed/)
-  await child
+  }), /failed/).finally(() => {
+    outerSettled = true
+  })
+
+  try {
+    await Promise.race([started.promise, rejected])
+    await new Promise(resolve => setImmediate(resolve))
+    assert.equal(outerSettled, false)
+    assert.equal(process.env.ISOX_TEST_NESTED, 'slow')
+  } finally {
+    release.resolve()
+    await Promise.all([rejected, child])
+  }
+
   assert.equal(process.env.ISOX_TEST_NESTED, undefined)
 })
 
 test('dotenv resolves forward references and terminates circular references', async t => {
+  for (const name of ['ISOX_TEST_FORWARD', 'ISOX_TEST_LATER', 'ISOX_TEST_CYCLE', 'ISOX_TEST_PAIR']) {
+    vi.stubEnv(name, undefined)
+  }
+
+  t.onTestFinished(() => vi.unstubAllEnvs())
   const { root, workspace, logger } = await fixture(t, `module.exports = () => {
     const assert = require('node:assert/strict')
     assert.equal(process.env.ISOX_TEST_FORWARD, 'prefix/value')
