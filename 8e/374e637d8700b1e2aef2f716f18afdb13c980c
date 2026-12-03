@@ -1,0 +1,48 @@
+website/docs/plugin-registry/pulumi.md
+  s_cf42658bca07f9::t_fc2ce3aa7721f7 1-20,23-43,45-49,51-61
+  s_cf42658bca07f9::t_397bfd43cd60c6 21-22,44
+  s_cf42658bca07f9::t_14c3ff17cc6de4 50
+website/approved-community-plugins.json
+  s_cf42658bca07f9::t_750f9cad62bb7c 81-136
+website/docs/plugin-registry/gcp-functions.md
+  s_cf42658bca07f9::t_397bfd43cd60c6 47
+  s_cf42658bca07f9::t_fc2ce3aa7721f7 1-46,48-69
+website/docs/plugin-helpers.md
+  s_cf42658bca07f9::t_b94ffba924df4d 3,9-10,12-29,41-46,156
+  s_cf42658bca07f9::t_397bfd43cd60c6 11,30-40
+website/docs/plugin-registry/vercel.md
+  s_cf42658bca07f9::t_397bfd43cd60c6 38
+  s_cf42658bca07f9::t_fc2ce3aa7721f7 1-37,39-61
+website/docs.json
+  s_cf42658bca07f9::t_750f9cad62bb7c 93-103,306-349
+website/docs/plugin-registry/gcp-cloud-run.md
+  s_cf42658bca07f9::t_fc2ce3aa7721f7 1-26,29-58,61-84
+  s_cf42658bca07f9::t_397bfd43cd60c6 27-28,59-60
+website/docs/plugin-registry/gcp-storage.md
+  s_cf42658bca07f9::t_fc2ce3aa7721f7 1-58
+website/docs/plugin-registry.mdx
+  s_cf42658bca07f9::t_14c3ff17cc6de4 13-14
+website/docs/submit-plugin.md
+  s_cf42658bca07f9::t_14c3ff17cc6de4 40
+website/docs/plugin-registry/react-email.md
+  s_cf42658bca07f9::t_397bfd43cd60c6 28
+  s_cf42658bca07f9::t_fc2ce3aa7721f7 1-27,29-52
+website/snippets/plugin-registry-data.mdx
+  s_cf42658bca07f9::t_750f9cad62bb7c 81-136
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8e374e637d8700b1e2aef2f716f18afdb13c980c",
+  "prompts": {},
+  "sessions": {
+    "s_cf42658bca07f9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23c0b-26b9-7f01-b931-cbd7a2cf7c4e",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
