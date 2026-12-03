@@ -1,15 +1,18 @@
 ---
 title: "Rspack"
 description: "Build bundles and run a development server with native Isox targets."
+icon: "cubes"
 ---
 
-With `@isox-sh/rspack` installed in the workspace, initialize a new project, then build or serve it.
+From the root of your [Isox workspace](/docs/getting-started), install the
+plugin and initialize a project, then build or serve it.
 
 ```sh
-isox init @isox-sh/rspack apps/web
+pnpm add -Dw @isox-sh/rspack@alpha
+pnpm exec isox init @isox-sh/rspack apps/web
 pnpm install
-isox build web
-isox serve web --port=4200
+pnpm exec isox build web
+pnpm exec isox serve web --port=4200
 ```
 
 The initializer creates `apps/web/src/index.js`, `apps/web/rspack.config.mjs`,
@@ -36,7 +39,7 @@ when it exists. To create a library without linting, install the JS plugin at
 the pnpm workspace root and initialize the library with its import alias.
 
 ```sh
-pnpm add -Dw @isox-sh/js
+pnpm add -Dw @isox-sh/js@alpha
 pnpm exec isox init @isox-sh/js libs/shared --import-path=@demo/shared --linter=none
 ```
 

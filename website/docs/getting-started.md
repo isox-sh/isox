@@ -14,18 +14,19 @@ npm, pnpm, or Yarn workspace.
 ## Install
 
 Install **`@isox-sh/cli`** at your workspace root. It provides the **`isox`**
-command and includes `@isox-sh/core` for built-in commands.
+command and includes `@isox-sh/core` for built-in commands. Use the `alpha`
+tag for the current Isox prerelease.
 
 <Tabs>
   <Tab title="npm">
     ```sh
-    npm install --save-dev @isox-sh/cli
+    npm install --save-dev @isox-sh/cli@alpha
     npx isox init
     ```
   </Tab>
   <Tab title="pnpm">
     ```sh
-    pnpm add -Dw @isox-sh/cli
+    pnpm add -Dw @isox-sh/cli@alpha
     pnpm exec isox init
     ```
 
@@ -33,7 +34,7 @@ command and includes `@isox-sh/core` for built-in commands.
   </Tab>
   <Tab title="Yarn">
     ```sh
-    yarn add --dev @isox-sh/cli
+    yarn add --dev @isox-sh/cli@alpha
     yarn isox init
     ```
 
@@ -84,7 +85,7 @@ your workspace's lockfile. The examples use `npx isox`; `pnpm exec isox` and
 For a global CLI installation:
 
 ```sh
-npm install --global @isox-sh/cli
+npm install --global @isox-sh/cli@alpha
 ```
 
 The built-in `@isox-sh/core:run-command` executor is available with both local and
@@ -99,13 +100,14 @@ need to be installed in the workspace.
 To scaffold a TypeScript project, install `@isox-sh/js` in your workspace and run:
 
 ```sh
-npm install --save-dev @isox-sh/js
-npx isox init @isox-sh/js packages/test --importPath=@org/test
+npm install --save-dev @isox-sh/js@alpha
+npx isox init @isox-sh/js packages/test --import-path=@org/test --linter=none
 npx isox build test
 ```
 
 The initializer creates a project with source files, editor and build configs,
-and a `build` target. `--importPath` adds a TypeScript alias for the package.
+and a `build` target. `--import-path` adds a TypeScript alias for the package.
+This example skips lint setup. The TypeScript guide shows how to enable ESLint.
 Run it inside an initialized workspace with a new destination directory. See the
 [TypeScript guide](/docs/typescript) for generated files and configuration options.
 
@@ -159,7 +161,7 @@ Some plugins also provide an `add` generator. For example, the release plugin ca
 configure an existing project named `web`:
 
 ```sh
-npm install --save-dev @isox-sh/semver
+npm install --save-dev @isox-sh/semver@alpha
 npx isox add @isox-sh/semver web
 npx isox version web --dry-run
 ```

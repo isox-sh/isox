@@ -11,21 +11,27 @@ and running the selected migration scripts.
 ## Plan and run an update
 
 ```sh
-pnpm exec isox migrate latest # or an exact version, such as 1.2.0
+pnpm exec isox migrate 1.0.0-alpha.11
 # Review package.json and migrations.json before installing.
 pnpm install
 pnpm exec isox migrate --run-migrations
 ```
 
 These examples use pnpm. With npm or Yarn, invoke the local CLI with `npx isox`
-or `yarn isox`, and use your package manager to install dependencies.
+or `yarn isox`, and use your package manager to install dependencies. Choose
+an exact newer version for prerelease upgrades. `latest` selects the npm
+`latest` release of the first matching package and uses its version for the rest.
 
 Planning updates the root `package.json` entries for `@isox-sh/*` in
-`dependencies`, `devDependencies`, and `optionalDependencies`. It preserves `^`
-and `~` prefixes, skips `workspace:`, `file:`, and `link:` dependencies, and
-resolves `latest` once so the packages stay on the same release. Dependencies
-must already be installed: their actual versions determine which migrations apply.
-Downgrades and unsupported dependency specifiers are rejected.
+`dependencies`, `devDependencies`, and `optionalDependencies`. Use it when all
+of your registry `@isox-sh/*` packages share the target version. In a workspace
+with independently versioned [registry plugins](/docs/plugin-registry), update
+packages with your package manager and follow their migration instructions.
+
+Planning keeps `^` and `~` prefixes and skips `workspace:`, `file:`, and `link:`
+dependencies. Packages must be installed because their versions determine which
+migrations apply. The planner accepts exact versions or versions prefixed with
+`^` or `~` in the manifest and rejects downgrades.
 
 The command writes an editable `migrations.json` containing scripts newer than
 the installed version and no newer than the target version. Review both files

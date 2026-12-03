@@ -10,7 +10,7 @@ icon: "list-check"
 Requires Node.js 24 or 26+. Install the plugin in your workspace:
 
 ```sh
-npm install --save-dev @isox-sh/eslint
+npm install --save-dev @isox-sh/eslint@alpha
 ```
 
 The plugin includes ESLint. Keep your ESLint configuration and any parsers or

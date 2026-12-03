@@ -15,11 +15,11 @@ Requires Node.js 24+.
 ## Install
 
 ```sh
-npm install --save-dev @isox-sh/core
+npm install --save-dev @isox-sh/core@alpha
 ```
 
 Install core directly when importing its APIs/types or referencing its schemas.
-For CLI usage, `npm install --save-dev @isox-sh/cli` installs core automatically, including
+For CLI usage, `npm install --save-dev @isox-sh/cli@alpha` installs core automatically, including
 the built-in `@isox-sh/core:run-command` executor. A direct workspace installation
 of core takes precedence over the CLI's copy when resolving commands.
 

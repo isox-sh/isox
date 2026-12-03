@@ -21,7 +21,7 @@ The examples below use `isox`; for a local installation, run `npx isox`,
 | `isox affected --target=<command>` | Run changed projects and their dependents; add `--print-matrix` for a JSON project array |
 | `isox plan --target=<command> --max-jobs=3` | Print an affected, weighted GitHub Actions matrix; use `--all` to select every matching project |
 | `isox run-many --target=<command> --projects=core,cli` | Run selected projects with optional `--parallel` |
-| `isox migrate <version\|latest>` | Update Isox dependencies and generate a migration plan |
+| `isox migrate <version\|latest>` | Update Isox dependencies to a shared version and generate a migration plan |
 | `isox migrate --run-migrations [file]` | Run a reviewed migration plan after installing dependencies |
 | `isox reset` | Remove `.isox`; definitions and dependency analysis are recreated when next requested |
 | `isox --help` | Show usage |
@@ -46,7 +46,9 @@ Hyphenated names become camelCase (`--max-warnings` becomes `maxWarnings`). Bare
 flags are `true`, `--no-<name>` is `false`, numeric values become numbers, and
 repeated flags become arrays. Executors may validate the options they support.
 Isox's own flags, such as `--verbose`, `--config`, and `--parallel`, stay with the CLI.
-`init`, `add`, `migrate`, `reset`, and `plan` reject unknown flags.
+`isox init <package> <path>` and `isox add <package> <project>` forward flags
+and `--options` to the plugin generator. A generator with an options schema
+validates them before execution. `migrate`, `reset`, and `plan` reject unknown flags.
 
 Use `--options` for a JSON object when values need explicit types, nested objects,
 or names that overlap with CLI flags:
