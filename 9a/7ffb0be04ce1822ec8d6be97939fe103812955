@@ -1,0 +1,19 @@
+packages/semver/tests/fixture.mjs
+  s_b7281c1c374e4b::t_54489d10861625 22-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9a7ffb0be04ce1822ec8d6be97939fe103812955",
+  "prompts": {},
+  "sessions": {
+    "s_b7281c1c374e4b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23cea-42d0-71d2-a635-d2727ca7e256",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
