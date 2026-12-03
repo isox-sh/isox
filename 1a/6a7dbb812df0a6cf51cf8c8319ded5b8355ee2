@@ -1,0 +1,19 @@
+packages/js/tests/init.test.mjs
+  s_0a1c0be10408d1::t_841d8f3b443a57 12-15,82-83,108-113,137-142
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1a6a7dbb812df0a6cf51cf8c8319ded5b8355ee2",
+  "prompts": {},
+  "sessions": {
+    "s_0a1c0be10408d1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23c50-5049-7111-8fa4-9bdbff9ab222",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
