@@ -1,0 +1,28 @@
+website/docs/plugin-registry/gcp-functions.md
+  s_cf42658bca07f9::t_44a20a30875795 21-24
+  s_cf42658bca07f9::t_bd46f5685c744d 14,33-39,45-49,55-62
+  s_cf42658bca07f9::t_2d936693de5752 40-44,50-54
+website/docs/plugin-registry/gcp-cloud-run.md
+  s_cf42658bca07f9::t_44a20a30875795 15,20-23
+  s_cf42658bca07f9::t_2fb463665b7b8d 49-50
+  s_cf42658bca07f9::t_bd46f5685c744d 25-35,37-41,47-48
+  s_cf42658bca07f9::t_fb4476c64a3c03 36,42-45
+  s_cf42658bca07f9::t_62d775f1fb3cef 78-85
+  s_cf42658bca07f9::t_f13f72b3613aa6 46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4bd049ca9bd37842a387ec67149674ddd19c10ad",
+  "prompts": {},
+  "sessions": {
+    "s_cf42658bca07f9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23c0b-26b9-7f01-b931-cbd7a2cf7c4e",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
