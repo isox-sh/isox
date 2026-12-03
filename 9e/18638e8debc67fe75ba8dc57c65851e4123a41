@@ -1,0 +1,65 @@
+website/docs/plugin-quickstart.md
+  s_cf42658bca07f9::t_870477995e9322 20
+website/docs/getting-started.md
+  s_cf42658bca07f9::t_870477995e9322 23,29,37,88,103,164
+  s_cf42658bca07f9::t_14c3ff17cc6de4 17-18,104,109-110
+website/docs/typescript-packages.md
+  s_cf42658bca07f9::t_397bfd43cd60c6 13,30,43,73
+  s_cf42658bca07f9::t_854b4f2f28d415 3,7-12,14-29,31-42,44-52,56-64,66-72,74-85,89-97,101-109,113-118,122-125,127-129,133-135,150-154,156-159
+website/docs/cli.md
+  s_cf42658bca07f9::t_397bfd43cd60c6 24
+  s_cf42658bca07f9::t_14c3ff17cc6de4 49-51
+website/docs/semver.md
+  s_cf42658bca07f9::t_870477995e9322 15
+website/docs/rspack.md
+  s_cf42658bca07f9::t_870477995e9322 42
+  s_cf42658bca07f9::t_750f9cad62bb7c 4
+  s_cf42658bca07f9::t_14c3ff17cc6de4 7-8,11-12,14-15
+website/docs/plugin-testing.md
+  s_cf42658bca07f9::t_870477995e9322 13
+website/index.mdx
+  s_cf42658bca07f9::t_870477995e9322 18,126
+website/docs/github-actions.md
+  s_cf42658bca07f9::t_14c3ff17cc6de4 45,63,67,143
+  s_cf42658bca07f9::t_397bfd43cd60c6 68-69
+website/docs/core-api.md
+  s_cf42658bca07f9::t_870477995e9322 18,22
+website/docs/next.md
+  s_cf42658bca07f9::t_750f9cad62bb7c 4
+  s_cf42658bca07f9::t_14c3ff17cc6de4 7-8,11-12,14,27-28
+website/docs/troubleshooting.mdx
+  s_cf42658bca07f9::t_870477995e9322 23,97,100
+website/docs/typescript-builds.md
+  s_cf42658bca07f9::t_14c3ff17cc6de4 67,127
+website/docs/nx-migration.md
+  s_cf42658bca07f9::t_870477995e9322 12
+website/docs/typescript.md
+  s_cf42658bca07f9::t_870477995e9322 17
+  s_cf42658bca07f9::t_14c3ff17cc6de4 8-10,28,77,123-124,128-129,133-134,138-140,144-145,183-184
+website/docs/migrations.md
+  s_cf42658bca07f9::t_14c3ff17cc6de4 14,21-23,26,30-34
+  s_cf42658bca07f9::t_397bfd43cd60c6 27-29
+website/docs/vitest.md
+  s_cf42658bca07f9::t_870477995e9322 21
+website/docs/eslint.md
+  s_cf42658bca07f9::t_870477995e9322 13
+website/docs/playwright.md
+  s_cf42658bca07f9::t_750f9cad62bb7c 4
+  s_cf42658bca07f9::t_14c3ff17cc6de4 7-9,12-13,15-17,20-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9e18638e8debc67fe75ba8dc57c65851e4123a41",
+  "prompts": {},
+  "sessions": {
+    "s_cf42658bca07f9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23c0b-26b9-7f01-b931-cbd7a2cf7c4e",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
