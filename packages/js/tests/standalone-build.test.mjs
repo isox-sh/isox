@@ -90,16 +90,20 @@ export function demo(_req: unknown, res: { send(value: string): void }) { res.se
       YARN_ENABLE_IMMUTABLE_CACHE: '1'
     } : {})
   }
-  function install(cwd, args) {
+  function install(cwd, args, overrides = {}) {
     const result = spawnSync(process.execPath, [yarn, 'install', ...args], {
       cwd,
-      env,
+      env: {
+        ...env,
+        ...overrides
+      },
       encoding: 'utf8'
     })
     assert.equal(result.status, 0, result.stdout + result.stderr)
   }
 
-  install(root, [])
+  // The fixture starts without a lockfile. The deployment install below is immutable.
+  install(root, [], { YARN_ENABLE_IMMUTABLE_INSTALLS: '0' })
 
   const output = join(root, 'dist/demo')
   const command = {

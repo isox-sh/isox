@@ -103,6 +103,8 @@ export async function writeYarnLock(
         COREPACK_ENABLE_NETWORK: '0',
         YARN_ENABLE_NETWORK: '0',
         YARN_ENABLE_SCRIPTS: '0',
+        // Pruning uses the installed workspace lockfile. Hardened mode needs registry access.
+        YARN_ENABLE_HARDENED_MODE: '0',
         YARN_INSTALL_STATE_PATH: join(output, 'yarn-install-state.gz'),
         ...(config?.enableGlobalCache === false && (inside(root, cacheFolder) || process.env['YARN_CACHE_FOLDER']) ? {
           YARN_ENABLE_GLOBAL_CACHE: '0',
