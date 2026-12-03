@@ -5,7 +5,7 @@ import { cp, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/pr
 import { createRequire } from 'node:module'
 import { createServer } from 'node:net'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { join, relative } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 
 import { test } from 'vitest'
@@ -198,7 +198,7 @@ async function localRuntimePackage(t) {
 
   const build = () => tsc({
     runtimePackage: {
-      main: `${context.project.root}/src/index.ts`,
+      main: relative(root, join(projectRoot, 'src/index.ts')),
       outputPath: 'dist/demo'
     }
   }, {
