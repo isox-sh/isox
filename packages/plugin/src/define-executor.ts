@@ -44,16 +44,27 @@ export function defineExecutor<Options>({ schema: source, execute }: ExecutorDef
   }
 
   executor.prepareOptions = (options, context) => {
-    const normalized = structuredClone(options)
-    for (const [key, value] of Object.entries(normalized)) {
-      const type = schema.properties?.[key]?.type
+    const validated = structuredClone(options)
+    if (validate(validated)) {
+      return validated
+    }
 
-      if (typeof value === 'string' && ['boolean', 'number', 'integer'].includes(type)) {
-        try {
-          normalized[key] = JSON.parse(value)
-        } catch {
-          // Let JSON Schema report the invalid option.
+    // Let the validator follow references and alternatives before retrying string flags.
+    const typeErrors = new Set(validate.errors?.filter(error => error.keyword === 'type').map(error => error.instancePath))
+    const normalized = structuredClone(options)
+    for (const [key, value] of Object.entries(options)) {
+      const path = '/' + key.replaceAll('~', '~0').replaceAll('/', '~1')
+      if (typeof value !== 'string' || !typeErrors.has(path)) {
+        continue
+      }
+
+      try {
+        const parsed: unknown = JSON.parse(value)
+        if (parsed === null || typeof parsed === 'boolean' || typeof parsed === 'number') {
+          normalized[key] = parsed
         }
+      } catch {
+        // Let JSON Schema report the invalid option.
       }
     }
 
