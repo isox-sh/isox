@@ -1,0 +1,82 @@
+website/docs/next.md
+  s_cf42658bca07f9::t_3a738568114bee 11,17-18
+  s_cf42658bca07f9::t_1f2ee078c64468 19
+website/docs/plugin-registry.mdx
+  s_cf42658bca07f9::t_3a738568114bee 13
+website/docs/plugin-registry/gcp-storage.md
+  s_cf42658bca07f9::t_3a738568114bee 13,18-19,23-33
+  s_cf42658bca07f9::t_1fbf6d62b81d19 59
+website/docs/plugin-helpers.md
+  s_cf42658bca07f9::t_3a738568114bee 14
+website/docs/plugin-testing.md
+  s_cf42658bca07f9::t_3a738568114bee 13
+website/docs/custom-plugins.md
+  s_cf42658bca07f9::t_1fbf6d62b81d19 25-28,33
+website/docs/plugin-registry/react-email.md
+  s_cf42658bca07f9::t_2c82169705a196 27-29
+  s_cf42658bca07f9::t_3a738568114bee 13,26
+website/docs/eslint.md
+  s_cf42658bca07f9::t_3a738568114bee 13
+website/docs/nx-migration.md
+  s_cf42658bca07f9::t_3a738568114bee 12
+website/docs/playwright.md
+  s_cf42658bca07f9::t_3a738568114bee 12,20-21
+  s_cf42658bca07f9::t_58a960dc320aae 22
+website/docs/affected-and-ci.md
+  s_cf42658bca07f9::t_1fbf6d62b81d19 10-11,166-168,172-173,177-178,182-183
+website/docs/rspack.md
+  s_cf42658bca07f9::t_3a738568114bee 11,18-20,45
+website/docs/getting-started.md
+  s_cf42658bca07f9::t_3a738568114bee 17,22,28,36,87,102,163
+website/docs/typescript.md
+  s_cf42658bca07f9::t_3a738568114bee 17
+  s_cf42658bca07f9::t_1fbf6d62b81d19 25,32-34
+website/docs/configuration.md
+  s_cf42658bca07f9::t_2c82169705a196 223,225-226
+  s_cf42658bca07f9::t_1fbf6d62b81d19 181-183,187-188,192-193,197-198,202-204,208-210,214-215,219-221,246-248
+website/docs/introduction.mdx
+  s_cf42658bca07f9::t_1fbf6d62b81d19 11,91-92,97-99
+website/docs/core-api.md
+  s_cf42658bca07f9::t_3a738568114bee 18,22
+website/docs/plugin-registry/pulumi.md
+  s_cf42658bca07f9::t_3a738568114bee 15
+website/docs/plugin-registry/gcp-cloud-run.md
+  s_cf42658bca07f9::t_1fbf6d62b81d19 24,50-52
+  s_cf42658bca07f9::t_3a738568114bee 15,30
+website/docs/submit-plugin.md
+  s_cf42658bca07f9::t_3a738568114bee 40
+website/docs/plugin-quickstart.md
+  s_cf42658bca07f9::t_3a738568114bee 20
+website/docs/semver.md
+  s_cf42658bca07f9::t_3a738568114bee 15
+website/docs/troubleshooting.mdx
+  s_cf42658bca07f9::t_3a738568114bee 23,97,100
+website/docs/typescript-packages.md
+  s_cf42658bca07f9::t_3a738568114bee 73-81
+website/docs/plugin-registry/gcp-functions.md
+  s_cf42658bca07f9::t_3a738568114bee 14,46-47,52-65
+  s_cf42658bca07f9::t_1fbf6d62b81d19 48
+website/docs/vitest.md
+  s_cf42658bca07f9::t_3a738568114bee 21
+website/docs/plugin-registry/vercel.md
+  s_cf42658bca07f9::t_3a738568114bee 13
+  s_cf42658bca07f9::t_1fbf6d62b81d19 37-38,55-56
+website/index.mdx
+  s_cf42658bca07f9::t_3a738568114bee 18,126
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "60be3c473f449e6b9f6dba338f23e6db95318b08",
+  "prompts": {},
+  "sessions": {
+    "s_cf42658bca07f9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23c0b-26b9-7f01-b931-cbd7a2cf7c4e",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
