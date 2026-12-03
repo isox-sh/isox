@@ -37,7 +37,7 @@ JSON array:
 | `description` | A short explanation of what the package provides. |
 | `url` | The HTTPS URL of its public source repository. |
 | `docs` | Optional HTTPS documentation URL. Isox packages can use a `/docs/` path. |
-| `category` | Prefer an existing category: Build, Lint, Test, Release, Migration, Task execution, or Plugin development. |
+| `category` | Choose an existing category from the registry's Category filter when one fits. |
 | `official` | `false` for community packages. `true` is reserved for packages maintained by the Isox team. |
 
 ## Open a pull request

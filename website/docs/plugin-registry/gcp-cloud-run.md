@@ -1,0 +1,84 @@
+---
+title: "Google Cloud Run"
+description: "Build and serve a TypeScript service locally, then deploy Cloud Run services and jobs from source or an image."
+icon: "cloud-arrow-up"
+---
+
+Use `@isox-sh/gcp-cloud-run` to deploy Cloud Run services and jobs from an
+[Isox workspace](/docs/getting-started). Deployment requires the
+[Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install), authenticated
+with access to the project and region you deploy to.
+
+## Scaffold a service
+
+```sh
+npm install --save-dev @isox-sh/gcp-cloud-run@alpha @isox-sh/js@alpha @types/node@24
+npx isox init @isox-sh/gcp-cloud-run apps/api --project=my-gcp-project --region=europe-west1
+npx isox serve api
+```
+
+The initializer adds `build`, `serve`, and `deploy` targets. The build writes
+compiled JavaScript, a deployment manifest, and a `Procfile` to `apps/api/dist`.
+The local server listens on port 8080 by default and restarts after each
+successful rebuild. Run `npx isox deploy api` to build and deploy that directory.
+
+## Deploy an existing service
+
+For an existing Isox project, install `@isox-sh/gcp-cloud-run@alpha`. This
+`project.json` defines an image-based `deploy` target.
+
+```json
+{
+  "name": "api",
+  "targets": {
+    "deploy": {
+      "executor": "@isox-sh/gcp-cloud-run:deploy",
+      "options": {
+        "project": "my-gcp-project",
+        "region": "europe-west1",
+        "image": "europe-west1-docker.pkg.dev/my-gcp-project/services/api:latest",
+        "allowUnauthenticated": false
+      }
+    }
+  }
+}
+```
+
+Set `source` in place of `image` to build from a workspace-relative directory
+or a `gs://` archive. To use the output of an Isox target, omit both options,
+set `buildTarget` to that target, and declare it in `dependsOn`. The plugin
+uses its `options.outputPath` or its single declared output directory.
+
+`project` and `region` are required. The service name defaults to the Isox
+project name. Set `allowUnauthenticated` to `true` for public invocation or
+`false` to require authentication. Omitting it leaves access to Google Cloud.
+
+## Deploy a job
+
+Use the same image, source, or build output options with
+`@isox-sh/gcp-cloud-run:deploy-job`. This target deploys a job from an image
+and runs up to two tasks at once. Add it to the job project's `targets`.
+
+```json
+{
+  "deploy-job": {
+    "executor": "@isox-sh/gcp-cloud-run:deploy-job",
+    "options": {
+      "project": "my-gcp-project",
+      "region": "europe-west1",
+      "image": "europe-west1-docker.pkg.dev/my-gcp-project/jobs/nightly-export:latest",
+      "tasks": 4,
+      "parallelism": 2
+    }
+  }
+}
+```
+
+For a project named `nightly-export`, run `npx isox run nightly-export:deploy-job`.
+Set `executeNow: true` to start the job after deployment, or `wait: true` to
+start it and wait for completion. Both deploy executors accept `dryRun: true`
+to preview the command with environment values and secret references redacted.
+Any declared build dependencies still run.
+
+See the [package README](https://github.com/isox-sh/plugins/tree/main/packages/gcp-cloud-run)
+for scaling, environment variables, secrets, sidecars, and revision settings.
