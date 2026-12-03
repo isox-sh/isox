@@ -1,0 +1,21 @@
+packages/js/src/executors/tsc/runtime-package/yarn-lock.ts
+  s_b7281c1c374e4b::t_343b949be65b76 106-107
+packages/js/tests/standalone-build.test.mjs
+  s_b7281c1c374e4b::t_bc508e33cfae8d 93,96-99,105-106
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8b8e6e8f78d9820d4afcd78711e8b2d3cb1dead4",
+  "prompts": {},
+  "sessions": {
+    "s_b7281c1c374e4b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23cea-42d0-71d2-a635-d2727ca7e256",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
