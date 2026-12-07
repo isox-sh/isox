@@ -10,6 +10,11 @@
       "pattern": "\\S",
       "description": "Workspace-relative or absolute TypeScript config path. Defaults to the project's tsconfig.build.json."
     },
+    "generateLockFile": {
+      "type": "boolean",
+      "default": false,
+      "description": "Generate a deployment lockfile with the workspace package manager."
+    },
     "assets": {
       "type": "array",
       "items": {

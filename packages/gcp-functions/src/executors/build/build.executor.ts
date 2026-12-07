@@ -8,13 +8,15 @@ import type { AssetPattern } from '@isox-sh/js/executors/tsc/options.js'
 interface BuildOptions {
   tsConfig?: string
   assets?: AssetPattern[]
+  generateLockFile?: boolean
 }
 
 export default defineExecutor<BuildOptions>({
   schema: join(__dirname, 'build.schema.json'),
-  execute({ tsConfig, assets }, context) {
+  execute({ tsConfig, assets, generateLockFile }, context) {
     return tsc({
       generatePackageJson: true,
+      generateLockFile,
       tsConfig: tsConfig ?? join(context.projectRoot, 'tsconfig.build.json'),
       assets
     }, context)

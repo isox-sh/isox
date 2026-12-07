@@ -54,6 +54,9 @@ The build uses `js:tsc` and writes the compiled modules, assets, and generated
 relative to the output directory. Set the deploy target's `entryPoint` to the
 handler exported by that module.
 
+Set `generateLockFile: true` in the build options to resolve a deployment
+lockfile with your workspace package manager.
+
 Use normal package dependencies for shared code that is available to the
 deployment install. Keep any application-specific bundling or template
 generation in a workspace target. Point serve and deploy at that target's

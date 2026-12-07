@@ -4,10 +4,50 @@ import { mkdir, readFile, rm, symlink, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { join } from 'node:path'
 
+import { detectPackageManager } from '@isox-sh/core'
 import { generatePackageJson } from '@isox-sh/js/helpers'
 import { test } from 'vitest'
 
 import { fixture, tsc } from './fixture.mjs'
+
+test('detects the workspace package manager from declarations and lockfiles', async t => {
+  const { root } = await fixture(t)
+  const manifest = join(root, 'package.json')
+
+  assert.equal(await detectPackageManager(root), 'npm')
+  await writeFile(join(root, 'bun.lockb'), '')
+  assert.equal(await detectPackageManager(root), 'bun')
+  await writeFile(join(root, 'yarn.lock'), '')
+  await assert.rejects(detectPackageManager(root), /select a package manager/)
+  await writeFile(manifest, JSON.stringify({ devEngines: { packageManager: { name: 'pnpm' } } }))
+  assert.equal(await detectPackageManager(root), 'pnpm')
+  await writeFile(manifest, JSON.stringify({ packageManager: 'npm@11.0.0' }))
+  assert.equal(await detectPackageManager(root), 'npm')
+})
+
+test('optionally generates an npm lockfile and cleans it when the option is disabled', async t => {
+  const { root, projectRoot, write, read, context } = await fixture(t)
+  const sentinel = '{"name":"workspace-lock","lockfileVersion":3}\n'
+  await writeFile(join(root, 'package-lock.json'), sentinel)
+  await write('package.json', {
+    name: 'fixture-lock',
+    version: '1.0.0'
+  })
+
+  await assert.rejects(tsc({ generateLockFile: true }, context), /requires generatePackageJson/)
+  assert.deepEqual(await tsc({
+    generatePackageJson: true,
+    generateLockFile: true
+  }, context), { success: true })
+  const lock = JSON.parse(await read('dist/package-lock.json'))
+  assert.equal(lock.packages[''].name, 'fixture-lock')
+  assert.equal(lock.packages[''].version, '1.0.0')
+  await assert.rejects(readFile(join(projectRoot, 'dist/node_modules/.package-lock.json')), { code: 'ENOENT' })
+  assert.equal(await readFile(join(root, 'package-lock.json'), 'utf8'), sentinel)
+
+  assert.deepEqual(await tsc({ generatePackageJson: true }, context), { success: true })
+  await assert.rejects(read('dist/package-lock.json'), { code: 'ENOENT' })
+})
 
 test('generates package metadata, workspace versions, exports, and additional entry points', async t => {
   const { root, projectRoot, write, read, context } = await fixture(t)

@@ -33,6 +33,10 @@ export function validateOptions(options: unknown): asserts options is TscOptions
     throw new Error('generateExportsField and additionalEntryPoints require generatePackageJson: true.')
   }
 
+  if (options.generateLockFile && !options.generatePackageJson) {
+    throw new Error('generateLockFile requires generatePackageJson: true.')
+  }
+
   if (options.additionalEntryPoints && !options.generateExportsField) {
     throw new Error('additionalEntryPoints requires generateExportsField: true.')
   }
