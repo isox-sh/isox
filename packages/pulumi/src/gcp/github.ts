@@ -3,7 +3,8 @@ import * as pulumi from '@pulumi/pulumi'
 
 import { GCP_PROJECT_ID } from './config'
 import { iamRoles } from './iam-roles'
-import { ServiceAccountResource } from './resources/service-account.resource'
+
+import type { ServiceAccountResource } from './resources/service-account.resource'
 
 export interface GithubRepositoryIdentity {
   repo: string
@@ -12,20 +13,30 @@ export interface GithubRepositoryIdentity {
 
 /**
  * Creates one GitHub identity provider for the listed `owner/repo` repositories.
- * String entries use the shared service account, which giveSaRoles can configure.
- * Object entries use the supplied service account and its own roles.
+ * Each repository can impersonate its supplied service account.
  */
 export function createGithubIdentityProvider(
-  repos: readonly (string | GithubRepositoryIdentity)[],
-  giveSaRoles?: (sa: ServiceAccountResource) => void
+  repos: ReadonlyArray<GithubRepositoryIdentity>,
+  poolOpts: pulumi.CustomResourceOptions = {},
+  providerOpts: pulumi.CustomResourceOptions = {}
 ): pulumi.Output<string> {
   if (repos.length === 0) {
     throw new Error('Provide at least one GitHub repository in owner/repo form.')
   }
 
-  const repositoryNames = repos.map((entry) => typeof entry === 'string' ? entry : entry.repo)
+  const repositoryNames = repos.map((entry) => entry.repo)
+  if (repositoryNames.some((repo) => !/^[^/\s]+\/[^/\s]+$/.test(repo))) {
+    throw new Error('GitHub repositories must use owner/repo form.')
+  }
+
   if (new Set(repositoryNames.map((repo) => repo.toLowerCase())).size !== repositoryNames.length) {
     throw new Error('GitHub repositories in the identity provider must be unique.')
+  }
+
+  const attributeCondition = `assertion.repository in ${JSON.stringify(repositoryNames)}`
+  const maxAttributeConditionLength = 4096
+  if (attributeCondition.length > maxAttributeConditionLength) {
+    throw new Error(`The GitHub repository list produces an attribute condition longer than ${maxAttributeConditionLength} characters.`)
   }
 
   const githubPool = new gcp.iam.WorkloadIdentityPool('github-pool', {
@@ -33,7 +44,8 @@ export function createGithubIdentityProvider(
     displayName: 'Github Pool',
     workloadIdentityPoolId: 'github-pool'
   }, {
-    protect: true
+    protect: true,
+    ...poolOpts
   })
 
   const githubPoolProvider = new gcp.iam.WorkloadIdentityPoolProvider('github-provider', {
@@ -44,7 +56,7 @@ export function createGithubIdentityProvider(
     oidc: {
       issuerUri: 'https://token.actions.githubusercontent.com'
     },
-    attributeCondition: `assertion.repository in ${JSON.stringify(repositoryNames)}`,
+    attributeCondition,
     attributeMapping: {
       'google.subject': 'assertion.sub',
       'attribute.aud': 'assertion.aud',
@@ -52,33 +64,16 @@ export function createGithubIdentityProvider(
       'attribute.repository': 'assertion.repository'
     }
   }, {
-    protect: true
+    protect: true,
+    ...providerOpts
   })
 
-  const grantRepositoryAccess = (repo: string, sa: ServiceAccountResource) => {
+  for (const { repo, sa } of repos) {
     new gcp.serviceaccount.IAMMember(`workload-identity-user-${repo}`, {
       serviceAccountId: sa.id,
       role: iamRoles.iam.workloadIdentityUser,
       member: pulumi.interpolate`principalSet://iam.googleapis.com/${githubPool.name}/attribute.repository/${repo}`
     })
-  }
-
-  const sharedRepos = repos.filter((entry) => typeof entry === 'string')
-
-  if (sharedRepos.length > 0) {
-    const sharedAccount = new ServiceAccountResource('github-ci', 'Github', { protect: true })
-
-    giveSaRoles?.(sharedAccount)
-
-    for (const repo of sharedRepos) {
-      grantRepositoryAccess(repo, sharedAccount)
-    }
-  }
-
-  for (const entry of repos) {
-    if (typeof entry !== 'string') {
-      grantRepositoryAccess(entry.repo, entry.sa)
-    }
   }
 
   return githubPoolProvider.name
