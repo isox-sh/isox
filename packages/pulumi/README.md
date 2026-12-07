@@ -81,8 +81,12 @@ configuration keys. For an existing stack, change imports from
 
 ### GitHub Actions service accounts
 
-Pass `{ repo, sa }` entries to give each repository its own service account and
-roles. The helper creates one workload identity provider for the whole list.
+Pass a `{ repo, sa }` entry for each GitHub repository. Use `owner/repo` for
+`repo` and a `ServiceAccountResource` for `sa`. Provide at least one entry and
+use unique repository names, ignoring case. Assign deployment roles to the
+service accounts separately. The helper creates one workload identity pool and
+provider for the list and grants each repository `roles/iam.workloadIdentityUser`
+on its supplied account.
 
 ```ts
 import { createGithubIdentityProvider, iamRoles, ServiceAccountResource } from '@isox-sh/pulumi/gcp'
@@ -96,14 +100,19 @@ export const githubProvider = createGithubIdentityProvider([
 ])
 ```
 
-You can mix object entries with `owner/repo` strings. String entries use the
-shared `github-ci` account and the optional second argument configures its
-additional roles. Each repository gets an individual IAM member grant. When
-moving a repository to a dedicated account, update the workflow to use its new
-service account email.
+Use the returned provider name and the matching service account's email in each
+GitHub Actions workflow. Pass optional Pulumi `CustomResourceOptions` as the
+second argument for the pool and the third for the provider. Both resources
+default to `protect: true`.
+
+To migrate from the shared-account API, replace each repository string with a
+`{ repo, sa }` entry and move role assignments from the callback onto the explicit
+service accounts. To keep the `github-ci` account, declare it explicitly with
+its existing resource name and pass it to the entries that use it. If you retire
+the account, switch the workflows to their replacement service account emails
+and unprotect `github-ci` before deleting it.
 
 If a deployed stack still manages the old protected `workload-identity-user`
 IAM binding, migrate it separately before applying the individual grants.
 Deleting the old binding can revoke repository access until the grants are in
-place. Removing the last string entry also requires unprotecting the shared
-service account before Pulumi can delete it.
+place.
