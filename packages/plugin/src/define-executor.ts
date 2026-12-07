@@ -8,11 +8,12 @@ import type { AnySchemaObject } from 'ajv'
 export interface ExecutorDefinition<Options> {
   /** A JSON Schema object or the path to a JSON Schema file. */
   schema: AnySchemaObject | string
+  shouldCache?: Executor<Options>['shouldCache']
   execute: Executor<Options>
 }
 
 /** Define a native executor whose JSON Schema is applied before the task cache is consulted. */
-export function defineExecutor<Options>({ schema: source, execute }: ExecutorDefinition<Options>): Executor<Options> {
+export function defineExecutor<Options>({ schema: source, shouldCache, execute }: ExecutorDefinition<Options>): Executor<Options> {
   const schema: AnySchemaObject = typeof source === 'string' ? JSON.parse(readFileSync(source, 'utf8')) : source
   // Use a fresh validator for each definition so independent plugins may use the same schema ID.
   const ajv = new Ajv({
@@ -71,6 +72,10 @@ export function defineExecutor<Options>({ schema: source, execute }: ExecutorDef
     validateOptions(normalized, context)
 
     return normalized
+  }
+
+  if (shouldCache) {
+    executor.shouldCache = shouldCache
   }
 
   return executor

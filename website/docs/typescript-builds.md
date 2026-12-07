@@ -63,6 +63,7 @@ files, so new declarations trigger a rebuild after dependencies are compiled.
 | `clean` | `true` | Remove stale, unchanged files recorded by previous compilations |
 | `assets` | `[]` | Asset patterns with `input`, `glob`, optional `output`, and `ignore` |
 | `generatePackageJson` | `false` | Generate a distributable manifest in `outDir` |
+| `generateLockFile` | `false` | Resolve a lockfile from the generated manifest. Requires `generatePackageJson: true`. |
 | `removePackageManager` | `false` | Omit `packageManager` from the generated manifest |
 | `generateExportsField` | `false` | Add inferred root and configured subpath exports |
 | `additionalEntryPoints` | None | Map export subpaths to output-relative paths or condition maps. Requires `generateExportsField` and `generatePackageJson`. |
@@ -72,6 +73,17 @@ files, so new declarations trigger a rebuild after dependencies are compiled.
 Unknown options fail with a migration error. Nx `main`, `outputPath`, `rootDir`,
 and transformer options are not accepted as executor options: move compiler
 settings into tsconfig and explicitly migrate packaging requirements.
+
+With `generateLockFile` enabled, Isox selects npm, pnpm, Yarn, or Bun from the
+workspace's `packageManager`, `devEngines.packageManager`, or lockfile. If none
+is present, it uses npm. The executable must be on `PATH`. The package manager
+resolves the generated manifest in a temporary directory with lifecycle scripts
+disabled. It uses user-level and environment registry settings and may need
+network access.
+The new lockfile records the deployment package's own resolutions. Its versions
+can differ from the workspace lockfile. The manifest inherits the workspace's
+`packageManager` pin when it has none, unless `removePackageManager` is enabled.
+Bun skips the lockfile for packages with no dependencies.
 
 ### Output cleanup
 

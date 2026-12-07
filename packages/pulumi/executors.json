@@ -1,0 +1,29 @@
+{
+  "executors": {
+    "up": {
+      "implementation": "../../dist/pulumi/executors/up/up.executor.js",
+      "schema": "../../dist/pulumi/executors/up/up.schema.json",
+      "description": "Apply changes to a Pulumi stack."
+    },
+    "preview": {
+      "implementation": "../../dist/pulumi/executors/preview/preview.executor.js",
+      "schema": "../../dist/pulumi/executors/preview/preview.schema.json",
+      "description": "Preview changes to a Pulumi stack."
+    },
+    "refresh": {
+      "implementation": "../../dist/pulumi/executors/refresh/refresh.executor.js",
+      "schema": "../../dist/pulumi/executors/refresh/refresh.schema.json",
+      "description": "Refresh the state of a Pulumi stack."
+    },
+    "import": {
+      "implementation": "../../dist/pulumi/executors/import/import.executor.js",
+      "schema": "../../dist/pulumi/executors/import/import.schema.json",
+      "description": "Import an existing resource into a Pulumi stack."
+    },
+    "config": {
+      "implementation": "../../dist/pulumi/executors/config/config.executor.js",
+      "schema": "../../dist/pulumi/executors/config/config.schema.json",
+      "description": "Manage Pulumi stack configuration."
+    }
+  }
+}

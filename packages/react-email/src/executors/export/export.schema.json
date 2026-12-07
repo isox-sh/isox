@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Export React Email templates",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["outputPath"],
+  "properties": {
+    "directory": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Template directory relative to the project. Defaults to sourceRoot when configured, or emails."
+    },
+    "outputPath": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Directory for generated files, relative to the workspace. React Email replaces its contents on export."
+    },
+    "pretty": {
+      "type": "boolean",
+      "default": false,
+      "description": "Format generated HTML for readability."
+    },
+    "plainText": {
+      "type": "boolean",
+      "default": false,
+      "description": "Generate plain text instead of HTML."
+    }
+  }
+}

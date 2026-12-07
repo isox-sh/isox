@@ -6,13 +6,15 @@ import fg from 'fast-glob'
 
 import { canonical, existingFile, inside, slash } from './files'
 import { inferDependencies, workspaceDependencies } from './package-dependencies'
+import { generatePackageLockfile } from './package-lockfile'
 import { defaultManifest, optionalManifest, readManifest, versionPattern } from './package-manifest'
 
 import type { Json } from './package-manifest'
 import type { ExecutorContext } from '@isox-sh/core'
 
 export interface PackageJsonOptions {
-/** Config path relative to the workspace root, or absolute. */
+  generateLockFile?: boolean
+  /** Config path relative to the workspace root, or absolute. */
   tsConfig?: string
   /** Absolute paths of the sources included in the compilation. */
   sourceFiles?: string[]
@@ -22,7 +24,7 @@ export interface PackageJsonOptions {
   removePackageManager?: boolean
 }
 
-export type PackageJsonContext = Pick<ExecutorContext, 'workspaceRoot' | 'projectRoot' | 'workspace'>
+export type PackageJsonContext = Pick<ExecutorContext, 'workspaceRoot' | 'projectRoot' | 'workspace' | 'signal'>
 
 /** Assemble everything in memory before publishing any generated package metadata. */
 export async function generatePackageJson(
@@ -395,6 +397,8 @@ export async function generatePackageJson(
 
   if (options.removePackageManager === true) {
     delete manifest.packageManager
+  } else if (options.generateLockFile && manifest.packageManager === undefined && typeof root.packageManager === 'string') {
+    manifest.packageManager = root.packageManager
   }
 
   if (publishConfig) {
@@ -403,6 +407,12 @@ export async function generatePackageJson(
   }
 
   extra.set(resolve(outDir, 'package.json'), Buffer.from(json(manifest)))
+  if (options.generateLockFile) {
+    const lockfile = await generatePackageLockfile(manifest, root, context.workspaceRoot, context.signal)
+    if (lockfile) {
+      extra.set(resolve(outDir, lockfile.file), lockfile.contents)
+    }
+  }
 
   return extra
 }

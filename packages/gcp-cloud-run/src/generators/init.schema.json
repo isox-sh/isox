@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "title": "Create a TypeScript Cloud Run service",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z](?:[a-z0-9-]*[a-z0-9])?$",
+      "maxLength": 49,
+      "description": "Cloud Run service name. Defaults to a name derived from the project."
+    },
+    "project": {
+      "type": "string",
+      "pattern": "^\\S+$",
+      "description": "Google Cloud project ID."
+    },
+    "region": {
+      "type": "string",
+      "pattern": "^\\S+$",
+      "description": "Cloud Run region."
+    }
+  }
+}

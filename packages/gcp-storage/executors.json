@@ -1,0 +1,9 @@
+{
+  "executors": {
+    "upload": {
+      "implementation": "../../dist/gcp-storage/executors/upload/upload.executor.js",
+      "schema": "../../dist/gcp-storage/executors/upload/upload.schema.json",
+      "description": "Synchronize local directories to a Cloud Storage bucket."
+    }
+  }
+}

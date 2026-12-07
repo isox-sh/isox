@@ -49,6 +49,11 @@
       "type": "boolean",
       "default": false
     },
+    "generateLockFile": {
+      "type": "boolean",
+      "default": false,
+      "description": "Generate a lockfile from the generated package.json using the workspace package manager."
+    },
     "removePackageManager": {
       "type": "boolean",
       "default": false,

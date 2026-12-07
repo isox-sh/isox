@@ -1,0 +1,29 @@
+{
+  "name": "@isox-sh/gcp-cloud-run",
+  "version": "0.0.1",
+  "description": "Deploy Cloud Run services and jobs from an Isox workspace.",
+  "license": "MIT",
+  "main": "../../dist/gcp-cloud-run/index.js",
+  "types": "../../dist/gcp-cloud-run/index.d.ts",
+  "executors": "./executors.json",
+  "generators": "./generators.json",
+  "migrations": "./migrations.json",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isox-sh/isox.git",
+    "directory": "packages/gcp-cloud-run"
+  },
+  "homepage": "https://isox.sh",
+  "bugs": {
+    "url": "https://github.com/isox-sh/isox/issues"
+  },
+  "engines": {
+    "node": "^24.0.0 || >=26.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "directory": "../../dist/gcp-cloud-run",
+    "linkDirectory": true
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Deploy to Vercel",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "projectId": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Vercel project ID."
+    },
+    "orgId": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Vercel organization ID."
+    },
+    "deployment": {
+      "enum": [
+        "preview",
+        "production"
+      ],
+      "description": "Environment for the prebuilt deployment."
+    },
+    "config": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Workspace-relative path to a Vercel JSON configuration file."
+    },
+    "debug": {
+      "type": "boolean",
+      "description": "Enable Vercel CLI debug output."
+    },
+    "regions": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Function regions to pass to the Vercel CLI."
+    },
+    "archive": {
+      "const": "tgz",
+      "description": "Compress the deployment into a tgz archive."
+    }
+  }
+}

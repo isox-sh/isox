@@ -1,3 +1,12 @@
 packages:
   - 'packages/*'
   - 'e2e/next'
+
+allowBuilds:
+  protobufjs: false
+
+overrides:
+  # ESLint uses TypeScript 6. The native compiler is installed for builds.
+  '@typescript-eslint/typescript-estree@8.74.0>@typescript/native': '-'
+  # Pulumi 3.273.0's telemetry libraries require an API version below 1.10.
+  '@pulumi/pulumi@3.273.0>@opentelemetry/api': '~1.9.0'

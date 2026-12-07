@@ -266,3 +266,46 @@ test('cached lint targets still apply fixes each time source files need them', a
   }
 
 })
+
+test('custom lint paths bypass generated defaults and cache when their inputs are declared', async t => {
+  const { root, write, run } = await fixture(t)
+  const inputs = ['default', '{workspaceRoot}/eslint.config.*']
+  const configureCache = async patterns => {
+    await write('isox.json', {
+      targetDefaults: {
+        'eslint:lint': {
+          cache: true,
+          inputs: patterns
+        }
+      }
+    })
+    await rm(join(root, '.isox/workspace.json'), { force: true })
+  }
+
+  const allowDebugger = 'export default []'
+  const rejectDebugger = "export default [{ rules: { 'no-debugger': 'error' } }]"
+  const runCustomConfig = () => run('--config-file=config/custom.mjs')
+  const runCustomFile = () => run('--options', JSON.stringify({ lintFilePatterns: ['unrelated/index.js'] }))
+
+  await configureCache(inputs)
+  await write('apps/demo project/index.js', 'debugger\n')
+  await write('config/custom.mjs', allowDebugger)
+  assert.equal(runCustomConfig().status, 0)
+  await write('config/custom.mjs', rejectDebugger)
+  assert.equal(runCustomConfig().status, 1)
+
+  await write('unrelated/index.js', 'export const value = 1\n')
+  assert.equal(runCustomFile().status, 0)
+  await write('unrelated/index.js', 'debugger\n')
+  assert.equal(runCustomFile().status, 1)
+
+  await configureCache([...inputs, '{workspaceRoot}/config/custom.mjs'])
+  await write('config/custom.mjs', allowDebugger)
+  assert.equal(runCustomConfig().status, 0)
+  const cached = runCustomConfig()
+
+  assert.equal(cached.status, 0, cached.stderr + cached.stdout)
+  assert.match(cached.stdout, /Cache hit/)
+  await write('config/custom.mjs', rejectDebugger)
+  assert.equal(runCustomConfig().status, 1)
+})

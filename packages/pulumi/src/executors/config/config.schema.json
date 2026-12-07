@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Manage Pulumi stack configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "root": { "type": "string", "pattern": "\\S", "description": "Working directory relative to the workspace." },
+    "stack": { "type": "string", "pattern": "\\S" },
+    "action": { "enum": ["list", "get", "set", "remove", "rm"], "default": "list" },
+    "name": { "type": "string", "pattern": "\\S", "description": "Configuration key for get, set or remove." },
+    "value": { "type": "string", "description": "Value for set. Pulumi can read an omitted value from standard input." },
+    "path": { "type": "boolean", "description": "Interpret the key as a path in a map or list." },
+    "secret": { "type": "boolean", "description": "Encrypt the value when setting a key." },
+    "showSecrets": { "type": "boolean", "description": "Display decrypted values when listing configuration." }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "action": { "const": "list" } } },
+      "then": {
+        "properties": {
+          "name": false,
+          "value": false,
+          "path": { "const": false },
+          "secret": { "const": false }
+        }
+      },
+      "else": {
+        "required": ["name"],
+        "properties": { "showSecrets": { "const": false } }
+      }
+    },
+    {
+      "if": { "properties": { "action": { "enum": ["get", "remove", "rm"] } }, "required": ["action"] },
+      "then": {
+        "properties": { "value": false, "secret": { "const": false } }
+      }
+    }
+  ]
+}

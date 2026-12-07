@@ -28,6 +28,8 @@ export interface Executor<Options = Record<string, unknown>> {
   (options: Options, context: ExecutorContext): ExecutorOutput | Promise<ExecutorOutput>
   /** Normalize effective options before execution and cache lookup. */
   prepareOptions?: (options: Record<string, unknown>, context: ExecutorContext) => Record<string, unknown>
+  /** Opt out of task caching for effective options the executor cannot cache safely. */
+  shouldCache?: (options: Options, context: ExecutorContext) => boolean
 }
 
 export interface ExecutorPlannerContext {

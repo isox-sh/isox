@@ -10,7 +10,7 @@ static files from an [Isox workspace](/docs/getting-started).
 ## Scaffold a template project
 
 ```sh
-npm install --save-dev @isox-sh/react-email
+npm install --save-dev @isox-sh/react-email@alpha
 npx isox init @isox-sh/react-email apps/emails
 npm install
 npx isox serve emails --port=3333
@@ -50,4 +50,4 @@ which resolves from the workspace root. Choose a directory dedicated to exports
 because React Email replaces it on each run. Set `plainText: true` for `.txt`
 files or `pretty: true` to format the default HTML.
 
-See the [package README](https://github.com/isox-sh/plugins/tree/main/packages/react-email).
+See the [package README](https://github.com/isox-sh/isox/tree/main/packages/react-email).

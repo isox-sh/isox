@@ -1,0 +1,19 @@
+{
+  "executors": {
+    "build": {
+      "implementation": "../../dist/gcp-functions/executors/build/build.executor.js",
+      "schema": "../../dist/gcp-functions/executors/build/build.schema.json",
+      "description": "Compile a TypeScript function and generate its deployment package."
+    },
+    "deploy": {
+      "implementation": "../../dist/gcp-functions/executors/deploy/deploy.executor.js",
+      "schema": "../../dist/gcp-functions/executors/deploy/deploy.schema.json",
+      "description": "Deploy a function to Google Cloud."
+    },
+    "serve": {
+      "implementation": "../../dist/gcp-functions/executors/serve/serve.executor.js",
+      "schema": "../../dist/gcp-functions/executors/serve/serve.schema.json",
+      "description": "Serve a function locally with the Google Cloud Functions Framework."
+    }
+  }
+}

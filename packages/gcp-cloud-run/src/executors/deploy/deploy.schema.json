@@ -1,0 +1,428 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Deploy to Cloud Run",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project",
+    "region"
+  ],
+  "properties": {
+    "project": {
+      "type": "string",
+      "pattern": "^\\S+$",
+      "description": "Google Cloud project ID."
+    },
+    "region": {
+      "type": "string",
+      "pattern": "^\\S+$",
+      "description": "Cloud Run region."
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z](?:[a-z0-9-]*[a-z0-9])?$",
+      "maxLength": 49,
+      "description": "Cloud Run service name. Defaults to the Isox project name."
+    },
+    "source": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Source directory relative to the workspace, absolute path, or Cloud Storage archive URI."
+    },
+    "buildTarget": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Target whose output is used as the source when image and source are omitted."
+    },
+    "dockerFile": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Workspace-relative or absolute Dockerfile to include at the local source root."
+    },
+    "allowUnauthenticated": {
+      "type": "boolean",
+      "description": "Enable or disable unauthenticated invocations."
+    },
+    "concurrency": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "const": "default"
+        }
+      ]
+    },
+    "minInstances": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "const": "default"
+        }
+      ]
+    },
+    "maxInstances": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "const": "default"
+        }
+      ]
+    },
+    "timeout": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      ],
+      "description": "Request timeout in seconds or as a gcloud duration."
+    },
+    "noTraffic": {
+      "type": "boolean",
+      "description": "Deploy this revision without routing traffic to it."
+    },
+    "tag": {
+      "type": "string",
+      "pattern": "^[a-z](?:[a-z0-9-]*[a-z0-9])?$",
+      "description": "Traffic tag for the new revision."
+    },
+    "tagWithVersion": {
+      "type": "boolean",
+      "description": "Derive a traffic tag from the version in the project package.json."
+    },
+    "revisionSuffix": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Suffix of the new revision name."
+    },
+    "cloudSqlInstance": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Cloud SQL instance connection name."
+    },
+    "serviceAccount": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Service account for the Cloud Run service."
+    },
+    "cpuBoost": {
+      "type": "boolean"
+    },
+    "ingress": {
+      "enum": [
+        "all",
+        "internal",
+        "internal-and-cloud-load-balancing"
+      ]
+    },
+    "executionEnvironment": {
+      "enum": [
+        "gen1",
+        "gen2"
+      ]
+    },
+    "vpcConnector": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "vpcEgress": {
+      "enum": [
+        "all-traffic",
+        "private-ranges-only"
+      ]
+    },
+    "volumeName": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Volume definition, for example name=cache,type=in-memory,size-limit=128Mi."
+    },
+    "port": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        {
+          "const": "default"
+        }
+      ]
+    },
+    "labels": {
+      "$ref": "#/definitions/labels"
+    },
+    "clearLabels": {
+      "type": "boolean",
+      "description": "Clear existing service labels before applying any supplied labels."
+    },
+    "sidecars": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "container",
+          "image"
+        ],
+        "allOf": [{ "$ref": "#/definitions/envOptions" }],
+        "properties": {
+          "container": {
+            "type": "string",
+            "pattern": "^[a-z](?:[a-z0-9-]*[a-z0-9])?$",
+            "description": "Name used to identify the container in the service."
+          },
+          "image": {
+            "type": "string",
+            "pattern": "\\S",
+            "description": "Container image URI."
+          },
+          "args": {
+            "$ref": "#/definitions/argumentList",
+            "description": "Container arguments as an array or a gcloud list value."
+          },
+          "command": {
+            "$ref": "#/definitions/argumentList",
+            "description": "Entrypoint command as an array or a gcloud list value."
+          },
+          "cpu": {
+            "oneOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            ]
+          },
+          "dependsOn": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z](?:[a-z0-9-]*[a-z0-9])?$"
+            },
+            "description": "Names of containers to start first."
+          },
+          "memory": {
+            "type": "string",
+            "pattern": "\\S",
+            "description": "Memory limit, for example 512Mi."
+          },
+          "http2": {
+            "type": "boolean",
+            "description": "Whether to use HTTP/2 end to end."
+          },
+          "clearEnvVars": {
+            "type": "boolean",
+            "description": "Clear environment variables in this container."
+          },
+          "envVarsFile": {
+            "type": "string",
+            "pattern": "\\S",
+            "description": "Workspace-relative or absolute YAML environment file."
+          },
+          "envVars": {
+            "type": "object",
+            "propertyNames": {
+              "pattern": "^[^=\\s]+$"
+            },
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Environment variables for this container."
+          },
+          "secrets": {
+            "$ref": "#/definitions/secrets",
+            "description": "Secret Manager references, supplied as a map or KEY=SECRET:VERSION entries."
+          },
+          "volumeMount": {
+            "type": "string",
+            "pattern": "\\S",
+            "description": "Volume and mount path, for example volume=cache,mount-path=/mnt/cache."
+          }
+        }
+      }
+    },
+    "dryRun": {
+      "type": "boolean",
+      "description": "Print the gcloud invocation without deploying."
+    },
+    "container": {
+      "type": "string",
+      "pattern": "^[a-z](?:[a-z0-9-]*[a-z0-9])?$",
+      "description": "Name used to identify the container in the service."
+    },
+    "image": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Container image URI."
+    },
+    "args": {
+      "$ref": "#/definitions/argumentList",
+      "description": "Container arguments as an array or a gcloud list value."
+    },
+    "command": {
+      "$ref": "#/definitions/argumentList",
+      "description": "Entrypoint command as an array or a gcloud list value."
+    },
+    "cpu": {
+      "oneOf": [
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      ]
+    },
+    "dependsOn": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z](?:[a-z0-9-]*[a-z0-9])?$"
+      },
+      "description": "Names of containers to start first."
+    },
+    "memory": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Memory limit, for example 512Mi."
+    },
+    "http2": {
+      "type": "boolean",
+      "description": "Whether to use HTTP/2 end to end."
+    },
+    "clearEnvVars": {
+      "type": "boolean",
+      "description": "Clear environment variables in this container."
+    },
+    "envVarsFile": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Workspace-relative or absolute YAML environment file."
+    },
+    "envVars": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[^=\\s]+$"
+      },
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Environment variables for this container."
+    },
+    "secrets": {
+      "$ref": "#/definitions/secrets",
+      "description": "Secret Manager references, supplied as a map or KEY=SECRET:VERSION entries."
+    },
+    "volumeMount": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Volume and mount path, for example volume=cache,mount-path=/mnt/cache."
+    }
+  },
+  "allOf": [
+    { "not": { "required": ["image", "source"] } },
+    { "not": { "required": ["image", "buildTarget"] } },
+    { "not": { "required": ["source", "buildTarget"] } },
+    {
+      "if": { "required": ["tagWithVersion"], "properties": { "tagWithVersion": { "const": true } } },
+      "then": { "not": { "required": ["tag"] } }
+    },
+    {
+      "if": { "required": ["sidecars"], "properties": { "sidecars": { "type": "array", "minItems": 1 } } },
+      "then": { "required": ["container", "port"], "properties": { "port": { "type": "integer" } } }
+    },
+    { "not": { "required": ["dockerFile", "image"] } },
+    {
+      "if": { "required": ["source"], "properties": { "source": { "type": "string", "pattern": "^gs://" } } },
+      "then": { "not": { "required": ["dockerFile"] } }
+    },
+    { "$ref": "#/definitions/envOptions" }
+  ],
+  "definitions": {
+    "envOptions": {
+      "type": "object",
+      "not": {
+        "required": ["envVarsFile", "clearEnvVars"],
+        "properties": { "clearEnvVars": { "const": true } }
+      },
+      "if": {
+        "anyOf": [
+          { "required": ["envVarsFile"] },
+          { "required": ["clearEnvVars"], "properties": { "clearEnvVars": { "const": true } } }
+        ]
+      },
+      "then": { "properties": { "envVars": { "type": "object", "maxProperties": 0 } } }
+    },
+    "argumentList": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "secrets": {
+      "oneOf": [
+        {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[^=\\s]+$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[^=\\s]+:[^:=\\s]+$"
+          }
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[^=\\s]+=[^=\\s]+:[^:=\\s]+$"
+          }
+        }
+      ]
+    },
+    "labels": {
+      "oneOf": [
+        {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[^=\\s]+$"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[^=\\s]+=.*$"
+          }
+        }
+      ]
+    }
+  }
+}

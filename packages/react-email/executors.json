@@ -1,0 +1,14 @@
+{
+  "executors": {
+    "serve": {
+      "implementation": "../../dist/react-email/executors/serve/serve.executor.js",
+      "schema": "../../dist/react-email/executors/serve/serve.schema.json",
+      "description": "Start the React Email preview server."
+    },
+    "export": {
+      "implementation": "../../dist/react-email/executors/export/export.executor.js",
+      "schema": "../../dist/react-email/executors/export/export.schema.json",
+      "description": "Render React Email templates to static HTML or plain text."
+    }
+  }
+}

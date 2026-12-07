@@ -144,8 +144,16 @@ async function build(options: TscOptions, context: ExecutorContext, tsConfig: st
         ...options,
         tsConfig,
         sourceFiles: config.files?.map(file => resolve(dirname(tsConfig), file)),
-      }, context, outDir, emitted, assets, declarationDir)
+      }, {
+        ...context,
+        signal
+      }, outDir, emitted, assets, declarationDir)
       : new Map<string, Buffer>()
+
+    if (signal?.aborted) {
+      return { success: false }
+    }
+
     const additions = new Map(assets)
 
     for (const [file, content] of generated) {
