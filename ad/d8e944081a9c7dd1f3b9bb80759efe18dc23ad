@@ -1,0 +1,57 @@
+packages/js/src/executors/tsc/tsc.schema.json
+  s_b7281c1c374e4b::t_43c8e1922b6876 52-56
+packages/js/src/helpers/package-lockfile.ts
+  s_b7281c1c374e4b::t_5dfc0922c33f89 95,98-101
+  s_b7281c1c374e4b::t_43c8e1922b6876 1-62,64-70,72-76,79-82,84-86,92-94,96-97,102-117
+  s_b7281c1c374e4b::t_0d9d580933c0ee 63,71,77-78,83,87-91
+packages/gcp-functions/src/executors/build/build.schema.json
+  s_b7281c1c374e4b::t_dc52536d2b48a5 13-17
+packages/js/src/helpers/package-json.ts
+  s_b7281c1c374e4b::t_5dfc0922c33f89 17
+  s_b7281c1c374e4b::t_0d9d580933c0ee 400-401,411-414
+  s_b7281c1c374e4b::t_43c8e1922b6876 9,16,27,410,415
+packages/gcp-functions/README.md
+  s_b7281c1c374e4b::t_dc52536d2b48a5 57-59
+website/docs/typescript-builds.md
+  s_b7281c1c374e4b::t_dc52536d2b48a5 66,77-80,83
+  s_b7281c1c374e4b::t_fe6170d7573319 81-82
+  s_b7281c1c374e4b::t_0d9d580933c0ee 84-86
+  s_b7281c1c374e4b::t_7c665bc67d9d2d 87
+packages/js/tests/package-json.test.mjs
+  s_b7281c1c374e4b::t_9c7e4db8723c8b 7,13-37,42-50
+  s_b7281c1c374e4b::t_e061171d881e5a 38-41
+  s_b7281c1c374e4b::t_3389c3a2408c3e 51
+packages/js/src/executors/tsc/tsc.executor.ts
+  s_b7281c1c374e4b::t_9c7e4db8723c8b 152-156
+  s_b7281c1c374e4b::t_5dfc0922c33f89 147-150
+packages/core/src/utils/detect-package-manager.ts
+  s_b7281c1c374e4b::t_43c8e1922b6876 1-16,26-50,52-68
+  s_b7281c1c374e4b::t_9c7e4db8723c8b 17-25,51
+packages/core/src/index.ts
+  s_b7281c1c374e4b::t_43c8e1922b6876 14
+packages/gcp-functions/src/executors/build/build.executor.ts
+  s_b7281c1c374e4b::t_dc52536d2b48a5 11,16,19
+packages/js/src/executors/tsc/options.ts
+  s_b7281c1c374e4b::t_43c8e1922b6876 36-39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "add8e944081a9c7dd1f3b9bb80759efe18dc23ad",
+  "prompts": {},
+  "humans": {
+    "h_b13471b77746e9": {
+      "author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  },
+  "sessions": {
+    "s_b7281c1c374e4b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23cea-42d0-71d2-a635-d2727ca7e256",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
