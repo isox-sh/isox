@@ -1,0 +1,15 @@
+packages/pulumi/src/gcp/github.ts
+  h_b13471b77746e9 7,16,19-21,27-29,36-41,47-48,67-68,71
+  h_b13471b77746e9 6,30-31,59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8c63a47327927405564097529218e8af55a70adf",
+  "prompts": {},
+  "humans": {
+    "h_b13471b77746e9": {
+      "author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
